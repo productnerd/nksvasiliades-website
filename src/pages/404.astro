@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import { notFound } from '../data/site.js';
+import { href } from '../lib/site.js';
+---
+<Base lang="en" path="" title={notFound.title.en} description={notFound.text.en}>
+  <section class="phead nf">
+    <div class="drafting" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="label" data-reveal>404</p>
+      <h1 class="display" data-lines><span class="ln"><span>404</span></span></h1>
+      <div class="nf__cols">
+        <div data-reveal><p class="lede">{notFound.text.en}</p><a class="btn" href={href('', 'en')}>{notFound.home.en} <Arrow /></a></div>
+        <div data-reveal style="--i:1" lang="el"><p class="lede">{notFound.text.el}</p><a class="btn btn--ghost" href={href('', 'el')}>{notFound.home.el} <Arrow /></a></div>
+      </div>
+    </div>
+  </section>
+</Base>

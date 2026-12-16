@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { ui } from '../../data/site.js';
+import { langPaths, langOf, href, caps } from '../../lib/site.js';
+import { Content as En } from '../../content/privacy.en.md';
+import { Content as El } from '../../content/privacy.el.md';
+
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.params.lang);
+const title = lang === 'el' ? 'Πολιτική απορρήτου' : 'Privacy policy';
+---
+<Base lang={lang} path="privacy/" title={title} description={title}>
+  <PageHead lang={lang} sheet="08" crumbs={[{ href: href('', lang), text: 'N.K.S.' }, { text: ui.privacy[lang] }]} lines={[caps(title, lang)]} />
+  <section class="wrap pad-sm">
+    <article class="prose legal" data-reveal>{lang === 'el' ? <El /> : <En />}</article>
+  </section>
+</Base>

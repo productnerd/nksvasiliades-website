@@ -1,0 +1,26 @@
+---
+// Top of every inner page: sheet number + breadcrumb, big title with masked line reveal, lede.
+import { company } from '../data/site.js';
+const { lang, sheet, crumbs = [], lines, lede, kicker } = Astro.props;
+---
+<section class="phead">
+  <div class="drafting" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="phead__meta mono" data-reveal="fade">
+      <span class="phead__crumbs">
+        {crumbs.map((c, i) => (
+          <>{i > 0 && <i aria-hidden="true"> / </i>}{c.href ? <a href={c.href}>{c.text}</a> : <span aria-current="page">{c.text}</span>}</>
+        ))}
+      </span>
+      <span>{lang === 'el' ? 'Φύλλο' : 'Sheet'} {sheet} / 08</span>
+    </div>
+    {kicker && <p class="label phead__kicker" data-reveal>{kicker}</p>}
+    <h1 class="h1 phead__title" data-lines>
+      {lines.map((l, i) => <span class="ln" style={`--i:${i}`}><span>{l}</span></span>)}
+    </h1>
+    <div class="phead__row">
+      {lede && <p class="lede" data-reveal style="--i:2">{lede}</p>}
+      <slot />
+    </div>
+  </div>
+</section>

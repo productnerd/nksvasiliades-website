@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+# raw backup media (272 MB): source for scripts/images.mjs, kept local only
+archive/media/

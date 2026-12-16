@@ -1,0 +1,10 @@
+---
+import Arrow from './Arrow.astro';
+const { no, title, link, linkText, as: Tag = 'h2' } = Astro.props;
+---
+<header class="shead">
+  <span class="shead__no">{no}</span>
+  <Tag class="h2" data-lines><span class="ln"><span>{title}</span></span></Tag>
+  {link ? <a class="link shead__link" href={link}>{linkText} <Arrow /></a> : <span></span>}
+  <span class="shead__rule" data-reveal="rule"></span>
+</header>

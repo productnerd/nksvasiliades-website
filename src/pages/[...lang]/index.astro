@@ -1,0 +1,172 @@
+---
+import Base from '../../layouts/Base.astro';
+import Img from '../../components/Img.astro';
+import Figure from '../../components/Figure.astro';
+import Arrow from '../../components/Arrow.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import CTA from '../../components/CTA.astro';
+import { home, products, projects, clients, company, ui } from '../../data/site.js';
+import { langPaths, langOf, href, caps, img, pad } from '../../lib/site.js';
+
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.params.lang);
+const T = (o) => o[lang];
+const C = (s) => caps(s, lang);
+const photos = (slug) => img[`products/${slug}`].length - 1;
+const art = img['products/works-of-art'];
+const logos = clients.map((c) => ({ ...c, im: img.clients[c.logo] }));
+const rowA = logos.filter((_, i) => i % 2 === 0), rowB = logos.filter((_, i) => i % 2 === 1);
+const materials = T(home.materials);
+const somfyPicks = [23, 19, 12].map((i) => img.somfy[i]);
+
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'LocalBusiness',
+  name: company.en, alternateName: company.el, email: company.email,
+  telephone: company.phones.map((p) => p.tel), faxNumber: company.fax,
+  address: { '@type': 'PostalAddress', streetAddress: 'Isaia 10, Agios Spyridonas', postalCode: '3048', addressLocality: 'Limassol', addressCountry: 'CY' },
+  geo: { '@type': 'GeoCoordinates', latitude: company.geo.lat, longitude: company.geo.lng },
+  foundingDate: '2001', url: Astro.site?.href,
+};
+---
+<Base lang={lang} path="" title={T(home.title)} description={T(home.description)} jsonld={jsonld}>
+  <section class="hero">
+    <div class="drafting" aria-hidden="true"></div>
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <p class="label" data-reveal>{C(T(home.eyebrow))}</p>
+        <h1 class="display hero__title" data-lines>
+          {T(home.headline).map((l, i, all) => <span class="ln" style={`--i:${i}`}><span>{C(i === all.length - 1 ? l.replace(/\.$/, '') : l)}</span></span>)}
+        </h1>
+        <p class="lede" data-reveal style="--i:3">{T(home.lede)}</p>
+        <div class="hero__ctas" data-reveal style="--i:4">
+          <a class="btn" href={href('projects/', lang)}>{C(T(home.ctaWork))} <Arrow /></a>
+          <a class="btn btn--ghost" href={href('contact/', lang)}>{C(T(ui.quote))}</a>
+        </div>
+      </div>
+      <Figure class="hero__fig" im={img.features['spiral-stair']} lang={lang} no="01" caption={T(home.heroFig)}
+        meta={company.geo.label} ratio="4 / 5" pos="50% 40%" eager sizes="(max-width: 860px) 92vw, 38vw" />
+    </div>
+    <div class="wrap">
+      <dl class="specs">
+        {home.specs.map((s, i) => {
+          const n = parseInt(s.value, 10);
+          const isYear = n > 1900;
+          return (
+            <div class="specs__cell" data-reveal style={`--i:${i}`}>
+              <dt class="mono">{pad(i + 1)}</dt>
+              <dd class="specs__v" {...(!isYear && { 'data-count': n, 'data-pad': s.value.length - (s.value.endsWith('+') ? 1 : 0), 'data-suffix': s.value.endsWith('+') ? '+' : '' })}>{s.value}</dd>
+              <dd class="mono specs__l">{T(s.label)}</dd>
+            </div>
+          );
+        })}
+      </dl>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true" data-marquee>
+    <div class="marquee__track">
+      {[0, 1].map(() => (
+        <div class="marquee__set">{materials.map((m) => <span class="marquee__item">{C(m)}</span>)}</div>
+      ))}
+    </div>
+  </div>
+
+  <section class="pad">
+    <div class="wrap">
+      <SectionHead no="01" title={C(T(home.sections.make))} link={href('products/', lang)} linkText={C(T(home.sections.makeLink))} />
+      <div class="make__intro">
+        <p class="big" data-reveal>{T(home.statement)}</p>
+      </div>
+      <ol class="plist" data-plist>
+        {products.map((p, i) => (
+          <li data-reveal style={`--i:${i % 4}`}>
+            <a class="plist__row" href={href(`products/${p.slug}/`, lang)} data-preview={i}>
+              <span class="mono plist__no">{pad(i + 1)}</span>
+              <span class="plist__name">{C(p[lang])}</span>
+              <span class="plist__blurb">{p.blurb[lang]}</span>
+              <span class="mono plist__count">{pad(photos(p.slug))} {T(ui.photos)}</span>
+              <span class="plist__go"><Arrow /></span>
+              <Img class="plist__thumb" im={img[`products/${p.slug}`][0]} alt="" sizes="92vw" />
+            </a>
+          </li>
+        ))}
+      </ol>
+      <div class="plist__preview" aria-hidden="true" data-preview-box>
+        {products.map((p) => <Img im={img[`products/${p.slug}`][0]} alt="" sizes="380px" clean />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="pad projects-sec">
+    <div class="wrap">
+      <SectionHead no="02" title={C(T(home.sections.projects))} link={href('projects/', lang)} linkText={C(T(ui.allProjects))} />
+      <div class="pgrid">
+        {projects.map((p, i) => (
+          <a class:list={['pcard', i < 2 ? 'pcard--half' : 'pcard--third']} href={href(`projects/${p.slug}/`, lang)} data-reveal style={`--i:${i % 3}`}>
+            <div class="fig__frame">
+              <Img im={img[`projects/${p.slug}`][0]} alt={`${p.title[lang]}, ${p.place[lang]}`} sizes="(max-width: 760px) 92vw, 46vw" style={`view-transition-name:pr-${p.slug}`} />
+            </div>
+            <div class="pcard__meta">
+              <span class="mono">{pad(i + 1)} · {C(p.place[lang])}</span>
+              <h3 class="h3">{C(p.title[lang])}</h3>
+              <span class="mono pcard__tags">{p.tags[lang].join(' / ')}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="pad art">
+    <div class="wrap art__grid">
+      <div class="art__text">
+        <SectionHead no="03" title={C(T(home.sections.art))} />
+        <p class="big" data-reveal>{T(home.art)}</p>
+        <ol class="art__places">
+          {home.artPlaces.map((pl, i) => (
+            <li data-reveal style={`--i:${i}`}><span class="mono">{pad(i + 1)}</span>{pl[lang]}</li>
+          ))}
+        </ol>
+        <a class="link" href={href('products/works-of-art/', lang)} data-reveal>{C(T(ui.view))}: {C(products[9][lang])} <Arrow /></a>
+      </div>
+      <div class="art__collage">
+        <div class="art__a"><div data-parallax="0.18"><Figure im={art[3]} lang={lang} no="02" caption={lang === 'el' ? 'Γλυπτό δίπλα στη θάλασσα' : 'Sculpture by the sea'} sizes="(max-width: 860px) 70vw, 30vw" /></div></div>
+        <div class="art__b"><div data-parallax="-0.12"><Figure im={art[14]} lang={lang} no="03" caption={lang === 'el' ? 'Αεροδρόμιο Πάφου' : 'Paphos airport'} sizes="(max-width: 860px) 80vw, 28vw" /></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad clients-sec">
+    <div class="wrap">
+      <SectionHead no="04" title={C(T(home.sections.clients))} link={href('clients/', lang)} linkText={C(T(ui.nav.clients))} />
+      <p class="lede" data-reveal>{T(home.clients)}</p>
+    </div>
+    <div class="logos" data-marquee>
+      {[rowA, rowB].map((row, r) => (
+        <div class:list={['logos__row', r && 'logos__row--rev']}>
+          {[0, 1].map((dup) => (
+            <ul class="logos__set" aria-hidden={dup ? 'true' : undefined}>
+              {row.map((c) => <li class="logo-tile"><Img im={c.im} alt={dup ? '' : c.name} sizes="200px" contain clean ratio="16 / 9" /></li>)}
+            </ul>
+          ))}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="pad-sm somfy-band">
+    <div class="wrap somfy-band__in" data-reveal>
+      <div>
+        <p class="label">Somfy · Home motion</p>
+        <h2 class="h2">{C(T(home.sections.somfy))}</h2>
+        <p class="lede">{T(home.somfy)}</p>
+        <a class="btn btn--ghost" href={href('somfy/', lang)}>{C(T(ui.view))} <Arrow /></a>
+      </div>
+      <ul class="somfy-band__imgs">
+        {somfyPicks.map((im) => <li class="logo-tile"><Img im={im} alt="" sizes="200px" contain clean ratio="1 / 1" /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <CTA lang={lang} />
+</Base>

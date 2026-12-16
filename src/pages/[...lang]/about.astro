@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Img from '../../components/Img.astro';
+import Figure from '../../components/Figure.astro';
+import Arrow from '../../components/Arrow.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import CTA from '../../components/CTA.astro';
+import { about, home, products, ui } from '../../data/site.js';
+import { langPaths, langOf, href, caps, img, imgSrc, pad } from '../../lib/site.js';
+
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.params.lang);
+const T = (o) => o[lang];
+const C = (s) => caps(s, lang);
+const shop = img.workshop;
+const L = (en, el) => (lang === 'el' ? el : en);
+---
+<Base lang={lang} path="about/" title={T(about.title)} description={T(about.description)} image={shop[1]}>
+  <PageHead lang={lang} sheet="04" crumbs={[{ href: href('', lang), text: 'N.K.S.' }, { text: T(about.title) }]}
+    kicker={C(T(about.kicker))} lines={[C(T(about.opening))]} />
+
+  <section class="wrap pad-sm story">
+    <div class="prose story__prose" data-reveal>{T(about.story).map((p) => <p>{p}</p>)}</div>
+  </section>
+
+  <section class="wrap pad-sm">
+    <ol class="ruler" aria-label={L('Timeline', 'Χρονολόγιο')}>
+      {about.timeline.map((t, i) => (
+        <li class="ruler__tick" data-reveal style={`--i:${i}`}>
+          <span class="ruler__when">{C(t.when[lang])}</span>
+          <span class="ruler__what">{t.what[lang]}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="pad">
+    <div class="wrap director">
+      <SectionHead no="01" title={C(T(about.directorTitle))} />
+      <div class="director__grid">
+        <Figure class="director__fig" im={img.about[0]} lang={lang} no="01" caption={L('Kyriakos Vassiliades', 'Κυριάκος Βασιλειάδης')} ratio="338 / 454" sizes="340px" />
+        <div class="prose director__text" data-reveal>{T(about.director).map((p) => <p>{p}</p>)}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad-sm workshop" data-rail>
+    <div class="wrap">
+      <SectionHead no="02" title={C(T(about.workshopTitle))} />
+      <div class="workshop__head">
+        <p class="lede" data-reveal>{T(about.workshop)}</p>
+        <div class="rail__btns" data-reveal>
+          <button class="lb__btn" type="button" data-rail-prev aria-label={T(ui.lightbox.prev)}><Arrow dir="left" /></button>
+          <button class="lb__btn" type="button" data-rail-next aria-label={T(ui.lightbox.next)}><Arrow /></button>
+        </div>
+      </div>
+    </div>
+    <ul class="rail" data-rail-track data-gallery data-label={T(about.workshopTitle)}>
+      {shop.map((im, i) => (
+        <li data-reveal style={`--i:${Math.min(i, 3)}`}>
+          <button type="button" data-full={imgSrc(im)} data-w={im.w} data-h={im.h} aria-label={`${T(ui.lightbox.open)} ${i + 1} / ${shop.length}`}>
+            <Img im={im} alt={`${T(about.workshopTitle)}, ${i + 1}`} sizes="(max-width: 760px) 84vw, 40vw" ratio="16 / 10" />
+          </button>
+          <span class="mono">{ui.fig[lang]} {pad(i + 1)}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="pad">
+    <div class="wrap">
+      <SectionHead no="03" title={C(T(home.sections.art))} link={href('products/works-of-art/', lang)} linkText={C(T(ui.view))} />
+      <ol class="art__places art__places--wide">
+        {home.artPlaces.map((pl, i) => (
+          <li data-reveal style={`--i:${i}`}><span class="mono">{pad(i + 1)}</span>{pl[lang]}</li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <CTA lang={lang} />
+</Base>

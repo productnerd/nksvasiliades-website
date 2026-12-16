@@ -1,0 +1,11 @@
+---
+// Responsive WebP with a tinted placeholder (dominant colour) that the photo fades in over.
+import { imgSrc, imgSrcset } from '../lib/site.js';
+const { im, alt = '', sizes = '100vw', eager = false, ratio, contain = false, clean = false, pos, class: cls, style: extra = '', ...rest } = Astro.props;
+const style = `--c:${im.c};aspect-ratio:${ratio ?? `${im.w} / ${im.h}`};${extra}`;
+---
+<span class:list={['img', cls, { 'img--contain': contain, 'img--clean': clean }]} style={style} {...rest}>
+  <img src={imgSrc(im)} srcset={imgSrcset(im)} sizes={sizes} width={im.w} height={im.h} alt={alt}
+    loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined}
+    style={pos ? `object-position:${pos}` : undefined} />
+</span>

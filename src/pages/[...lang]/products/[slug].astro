@@ -1,0 +1,43 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Img from '../../../components/Img.astro';
+import Gallery from '../../../components/Gallery.astro';
+import Arrow from '../../../components/Arrow.astro';
+import CTA from '../../../components/CTA.astro';
+import { products, productsPage, ui } from '../../../data/site.js';
+import { langOf, href, caps, img, pad } from '../../../lib/site.js';
+
+export function getStaticPaths() {
+  return products.flatMap((p) => [undefined, 'el'].map((lang) => ({ params: { lang, slug: p.slug } })));
+}
+const lang = langOf(Astro.params.lang);
+const T = (o) => o[lang];
+const C = (s) => caps(s, lang);
+const i = products.findIndex((p) => p.slug === Astro.params.slug);
+const p = products[i];
+const next = products[(i + 1) % products.length];
+const set = img[`products/${p.slug}`];
+const photos = set.slice(1);
+---
+<Base lang={lang} path={`products/${p.slug}/`} title={p[lang]} description={`${p.blurb[lang]} ${T(productsPage.description)}`} image={photos[0]}>
+  <PageHead lang={lang} sheet="02" crumbs={[{ href: href('', lang), text: 'N.K.S.' }, { href: href('products/', lang), text: T(productsPage.title) }, { text: p[lang] }]}
+    lines={[C(p[lang])]} lede={p.blurb[lang]}>
+    <figure class="phead__cover fig" data-reveal>
+      <div class="fig__frame"><Img class="img--now" im={set[0]} alt="" sizes="(max-width: 760px) 92vw, 44vw" eager style={`view-transition-name:p-${p.slug}`} /></div>
+      <figcaption class="mono"><span>{ui.fig[lang]} {pad(i + 1)} · <b>{pad(photos.length)} {T(ui.photos)}</b></span></figcaption>
+    </figure>
+  </PageHead>
+  <section class="wrap pad-sm">
+    <Gallery items={photos} lang={lang} label={p[lang]} />
+  </section>
+  <nav class="wrap nextnav" aria-label={T(ui.next)}>
+    <a class="nextnav__link" href={href(`products/${next.slug}/`, lang)}>
+      <span class="mono">{T(ui.next)} · {pad(products.indexOf(next) + 1)}</span>
+      <span class="h1">{C(next[lang])}</span>
+      <Arrow />
+    </a>
+    <a class="link" href={href('products/', lang)}>{C(T(ui.allProducts))}</a>
+  </nav>
+  <CTA lang={lang} />
+</Base>

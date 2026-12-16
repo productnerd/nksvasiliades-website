@@ -1,0 +1,69 @@
+---
+import '@fontsource-variable/sofia-sans-extra-condensed';
+import '@fontsource-variable/commissioner';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import Intro from '../components/Intro.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { company, ui } from '../data/site.js';
+import { href, asset, img, imgSrc } from '../lib/site.js';
+
+const { lang, path, title, description, image = img.features['spiral-stair'], jsonld } = Astro.props;
+const site = Astro.site;
+const abs = (p) => new URL(p, site).href;
+const fullTitle = path === '' ? `${company[lang]} · ${title}` : `${title} · ${company[lang]}`;
+// Indexing stays off until the client approves the new site (build with INDEX=1 to allow it).
+const indexable = process.env.INDEX === '1';
+---
+<!doctype html>
+<html lang={lang} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {!indexable && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={abs(href(path, lang))} />
+    <link rel="alternate" hreflang="en" href={abs(href(path, 'en'))} />
+    <link rel="alternate" hreflang="el" href={abs(href(path, 'el'))} />
+    <link rel="alternate" hreflang="x-default" href={abs(href(path, 'en'))} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={company[lang]} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={abs(imgSrc(image))} />
+    <meta property="og:locale" content={lang === 'el' ? 'el_GR' : 'en_GB'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#12110f" />
+    <link rel="icon" type="image/png" href={asset('favicon.png')} />
+    <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
+    {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+    <script is:inline>
+      (function (h) {
+        var q = location.search, nomo = q.indexOf('nomotion') > -1;
+        h.className = h.className.replace('no-js', 'js') + (nomo ? ' no-motion' : '');
+        try {
+          var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (!rm && !nomo && (q.indexOf('intro') > -1 || !sessionStorage.getItem('nks-intro'))) h.className += ' intro-on';
+        } catch (e) {}
+      })(document.documentElement);
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{ui.skip[lang]}</a>
+    <Intro lang={lang} />
+    <Header lang={lang} path={path} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} path={path} />
+    <Lightbox lang={lang} />
+    <div class="grain" aria-hidden="true" style={`background-image:url(${asset('grain.png')})`}></div>
+    <div class="guides" aria-hidden="true"></div>
+    <script>
+      import '../scripts/motion.js';
+    </script>
+  </body>
+</html>

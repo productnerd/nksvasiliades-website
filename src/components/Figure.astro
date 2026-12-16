@@ -1,0 +1,15 @@
+---
+// A photo framed like a drawing sheet: corner crop marks and a FIG. caption.
+import Img from './Img.astro';
+import { ui } from '../data/site.js';
+const { im, lang, no, caption, meta, alt, sizes, ratio, eager, pos, class: cls, ...rest } = Astro.props;
+---
+<figure class:list={['fig', cls]} data-reveal {...rest}>
+  <div class="fig__frame"><Img im={im} alt={alt ?? caption ?? ''} sizes={sizes} ratio={ratio} eager={eager} pos={pos} /></div>
+  {(caption || meta) && (
+    <figcaption class="mono">
+      <span>{ui.fig[lang]} {no} · <b>{caption}</b></span>
+      {meta && <span>{meta}</span>}
+    </figcaption>
+  )}
+</figure>

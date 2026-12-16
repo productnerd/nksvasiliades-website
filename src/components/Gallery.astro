@@ -1,0 +1,19 @@
+---
+// Masonry gallery; every photo opens in the shared lightbox (see Lightbox.astro + motion.js).
+import Img from './Img.astro';
+import { imgSrc, pad } from '../lib/site.js';
+import { ui } from '../data/site.js';
+const { items, lang, label } = Astro.props;
+const n = items.length;
+---
+<ul class="gallery" data-gallery data-label={label}>
+  {items.map((im, i) => (
+    <li data-reveal style={`--i:${i % 3}`}>
+      <button type="button" data-full={imgSrc(im)} data-w={im.w} data-h={im.h}
+        aria-label={`${ui.lightbox.open[lang]} ${i + 1} / ${n}: ${label}`}>
+        <span class="gallery__no mono">{pad(i + 1)} / {pad(n)}</span>
+        <Img im={im} alt={`${label}, ${i + 1}`} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 31vw" />
+      </button>
+    </li>
+  ))}
+</ul>

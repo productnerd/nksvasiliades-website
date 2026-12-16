@@ -1,0 +1,46 @@
+# N.K.S. Vassiliades: website
+
+Rebuild of nksvasiliades.com, a family stainless steel and metalwork business in Limassol. Bilingual: English at `/`, Greek at `/el/`.
+
+Static site built with [Astro](https://astro.build). No CMS, no cookies, no analytics.
+
+## Run it
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # static site in dist/
+```
+
+Add `?nomotion=1` to any URL to skip animations, or `?intro=1` to replay the first-visit intro.
+
+## Where things live
+
+| Path | What |
+| --- | --- |
+| `src/data/site.js` | All copy, English and Greek, plus contact details, products, projects, clients, partners |
+| `src/pages/[...lang]/` | One file per page; each builds twice (EN and EL) |
+| `src/components/` | Header, footer title block, intro, gallery, lightbox, image with placeholder |
+| `src/styles/global.css` | Design tokens, layout, every component style |
+| `src/scripts/motion.js` | Intro, scroll reveals, header, lightbox, cursor preview, parallax, map, contact form |
+| `src/content/privacy.*.md` | Privacy policy |
+| `public/img/` | Web images (WebP), made by `npm run images` |
+| `public/docs/` | Somfy catalogues and data sheets (PDF) |
+| `scripts/images.mjs` | Turns the backup's photos into web images and writes `src/data/images.json` |
+| `archive/` | Content audit of the old WordPress site (`AUDIT.md`), extracted text and media manifest. `archive/media/` (272 MB of originals) is kept local only |
+| `astro.config.mjs` | Redirects from every old WordPress URL (EN and EL) to the new pages |
+
+## Design notes
+
+- Warm graphite, brand red `#b9231b` taken from the logo, static film grain.
+- Technical drawing details: crop marks on photos, FIG. captions, sheet numbers, a ruler timeline, and the footer as a drawing title block.
+- Type: Sofia Sans Extra Condensed (display), Commissioner (text), JetBrains Mono (labels). All self-hosted, all with Greek.
+- Motion animates only opacity and transform. Everything respects `prefers-reduced-motion`.
+
+## Deploy
+
+`.github/workflows/pages.yml` publishes a preview to GitHub Pages on every push to `main`. Pages carry `noindex` until the client approves; build with `INDEX=1` to allow indexing. For the real domain, build with no `BASE_PATH` and point nksvasiliades.com at the host.
+
+## The contact form
+
+It opens the visitor's email app with the message filled in (no server needed). To receive messages directly instead, point the form at a service such as Formspree or Web3Forms in `src/pages/[...lang]/contact.astro`.

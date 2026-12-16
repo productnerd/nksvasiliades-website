@@ -1,0 +1,27 @@
+---
+import Arrow from './Arrow.astro';
+import { home, company } from '../data/site.js';
+import { href, caps } from '../lib/site.js';
+const { lang } = Astro.props;
+const t = home.cta;
+---
+<section class="cta pad">
+  <div class="drafting" aria-hidden="true" style="transform:scaleY(-1)"></div>
+  <div class="wrap cta__in">
+    <h2 class="display cta__title" data-lines>
+      {caps(t.title[lang], lang).split(' ').reduce((acc, w, i, all) => {
+        const half = Math.ceil(all.length / 2);
+        (acc[i < half ? 0 : 1] ??= []).push(w);
+        return acc;
+      }, []).map((ws, i) => <span class="ln" style={`--i:${i}`}><span>{ws.join(' ')}</span></span>)}
+    </h2>
+    <div class="cta__side" data-reveal style="--i:2">
+      <p class="lede">{t.text[lang]}</p>
+      <a class="btn" href={href('contact/', lang)}>{t.button[lang]} <Arrow /></a>
+      <div class="cta__phones">
+        {company.phones.map((p) => <a href={`tel:${p.tel}`}>{p.display}</a>)}
+        <a href={`mailto:${company.email}`}>{company.email}</a>
+      </div>
+    </div>
+  </div>
+</section>

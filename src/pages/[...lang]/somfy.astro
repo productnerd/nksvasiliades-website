@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Img from '../../components/Img.astro';
+import Arrow from '../../components/Arrow.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import CTA from '../../components/CTA.astro';
+import { somfyPage, home } from '../../data/site.js';
+import { langPaths, langOf, href, asset, caps, img, imgSrc, pad } from '../../lib/site.js';
+
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.params.lang);
+const T = (o) => o[lang];
+const C = (s) => caps(s, lang);
+// product photos in file order; the two logo images (8, 10) are left out
+const NAMES = ['Visiophone', 'Visiophone', 'Visiophone', 'Telis 16 RTS', 'Telis 6 Chronis RTS', 'Telis 4 RTS', 'Smoove RTS', null,
+  'Wall remote control', null, 'Levixo', 'Levixo', 'Keytis 4 RTS', 'Keytis 2 RTS', 'Wired keypad', 'Keypad RTS, plastic',
+  'Keypad RTS, metal', 'Keygo RTS', 'Key switch', 'Ixengo comfort pack', 'Ixengo comfort pack', 'GSM receiver',
+  'Fingerprint reader', 'Elixo comfort pack', 'Elixo comfort pack', 'Battery back-up'];
+const items = img.somfy.map((im, i) => ({ im, name: NAMES[i] })).filter((x) => x.name);
+const docs = img.docs;
+---
+<Base lang={lang} path="somfy/" title={T(somfyPage.title)} description={T(somfyPage.description)}>
+  <PageHead lang={lang} sheet="06" crumbs={[{ href: href('', lang), text: 'N.K.S.' }, { text: 'Somfy' }]}
+    kicker={C(T(somfyPage.kicker))} lines={['Somfy']} lede={T(home.somfy)}>
+    <p class="phead__aside mono" data-reveal style="--i:3">{pad(somfyPage.docs.length)} PDF · {items.length} {lang === 'el' ? 'προϊόντα' : 'products'}</p>
+  </PageHead>
+  <section class="wrap pad-sm">
+    <SectionHead no="01" title={C(T(somfyPage.docsTitle))} />
+    <ul class="docs">
+      {somfyPage.docs.map((d, i) => (
+        <li data-reveal style={`--i:${i % 4}`}>
+          <a class="docs__row" href={asset(`docs/${d.file}`)} target="_blank" rel="noopener">
+            <span class="mono docs__no">{pad(i + 1)}</span>
+            <span class="docs__lang mono">{d.lang}</span>
+            <span class="docs__title">{d.title[lang]}</span>
+            <span class="mono docs__kb">PDF · {docs[d.file].kb} KB</span>
+            <Arrow dir="down" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section class="wrap pad">
+    <SectionHead no="02" title={C(T(somfyPage.productsTitle))} />
+    <ul class="sgrid" data-gallery data-label="Somfy">
+      {items.map((x, i) => (
+        <li data-reveal style={`--i:${i % 6}`}>
+          <button type="button" data-full={imgSrc(x.im)} data-w={x.im.w} data-h={x.im.h} class="logo-tile sgrid__tile" aria-label={x.name}>
+            <Img im={x.im} alt={`Somfy ${x.name}`} sizes="220px" contain clean ratio="1 / 1" />
+          </button>
+          <span class="mono">{x.name}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <CTA lang={lang} />
+</Base>

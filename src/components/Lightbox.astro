@@ -1,0 +1,19 @@
+---
+import Arrow from './Arrow.astro';
+import { ui } from '../data/site.js';
+const { lang } = Astro.props;
+---
+<dialog class="lb" data-lb aria-label={ui.lightbox.open[lang]}>
+  <div class="lb__bar">
+    <span class="mono lb__count" data-lb-count>01 / 01</span>
+    <button class="lb__btn" type="button" data-lb-close aria-label={ui.lightbox.close[lang]}>
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.4"/></svg>
+    </button>
+  </div>
+  <div class="lb__stage" data-lb-stage><img alt="" data-lb-img /></div>
+  <span class="mono lb__cap" data-lb-cap></span>
+  <div class="lb__nav">
+    <button class="lb__btn" type="button" data-lb-prev aria-label={ui.lightbox.prev[lang]}><Arrow dir="left" /></button>
+    <button class="lb__btn" type="button" data-lb-next aria-label={ui.lightbox.next[lang]}><Arrow /></button>
+  </div>
+</dialog>

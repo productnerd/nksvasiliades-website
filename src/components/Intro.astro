@@ -1,0 +1,22 @@
+---
+// First visit in a session: the logo is set down, a red cut runs across, the sheet splits open.
+import { company } from '../data/site.js';
+import { asset } from '../lib/site.js';
+const { lang } = Astro.props;
+---
+<div class="intro" aria-hidden="true" data-intro>
+  <div class="intro__half intro__half--top"><div class="drafting"></div></div>
+  <div class="intro__half intro__half--bot"><div class="drafting" style="transform:scaleY(-1)"></div></div>
+  <div class="intro__cut"></div>
+  <div class="intro__mid">
+    <div class="intro__logo">
+      <img src={asset('img/brand/logo.png')} width="300" height="171" alt="" />
+      <div class="intro__bar"></div>
+    </div>
+  </div>
+  <div class="intro__meta mono">
+    <span>{company[lang]}</span>
+    <span class="intro__count" data-intro-count>000</span>
+    <span>{company.geo.label}</span>
+  </div>
+</div>

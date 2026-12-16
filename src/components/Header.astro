@@ -1,0 +1,46 @@
+---
+import Arrow from './Arrow.astro';
+import { ui, company } from '../data/site.js';
+import { href, asset, caps, pad } from '../lib/site.js';
+const { lang, path } = Astro.props;
+const items = ['products', 'projects', 'about', 'clients', 'somfy', 'contact'].map((k) => ({
+  key: k, text: ui.nav[k][lang], href: href(`${k}/`, lang), current: path.startsWith(`${k}/`),
+}));
+const other = lang === 'el' ? 'en' : 'el';
+---
+<header class="head" data-head>
+  <div class="wrap head__in">
+    <a class="head__logo" href={href('', lang)} aria-label={`${company[lang]}, ${lang === 'el' ? 'αρχική' : 'home'}`}>
+      <img src={asset('img/brand/logo.png')} width="300" height="171" alt={company[lang]} />
+    </a>
+    <nav class="nav" aria-label={lang === 'el' ? 'Κύριο μενού' : 'Main'}>
+      {items.map((it) => <a href={it.href} aria-current={it.current ? 'page' : undefined}>{caps(it.text, lang)}</a>)}
+    </nav>
+    <div class="lang" aria-label={lang === 'el' ? 'Γλώσσα' : 'Language'}>
+      {lang === 'en' ? <span aria-current="true">EN</span> : <a href={href(path, 'en')} hreflang="en" lang="en">EN</a>}
+      <i>/</i>
+      {lang === 'el' ? <span aria-current="true">ΕΛ</span> : <a href={href(path, 'el')} hreflang="el" lang="el">ΕΛ</a>}
+    </div>
+    <a class="btn btn--sm head__cta" href={href('contact/', lang)}>{caps(ui.quote[lang], lang)} <Arrow /></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" data-burger>
+      <span></span><span></span><b class="sr">{ui.menu[lang]}</b>
+    </button>
+  </div>
+  <div class="progress" data-progress></div>
+</header>
+<div class="drawer" id="drawer" data-drawer>
+  <nav class="drawer__nav" aria-label={ui.menu[lang]}>
+    {items.map((it, i) => (
+      <a href={it.href} style={`--i:${i}`} aria-current={it.current ? 'page' : undefined}><small>{pad(i + 1)}</small>{caps(it.text, lang)}</a>
+    ))}
+  </nav>
+  <div class="drawer__foot mono">
+    <div class="lang">
+      {lang === 'en' ? <span aria-current="true">English</span> : <a href={href(path, 'en')} lang="en">English</a>}
+      <i>/</i>
+      {lang === 'el' ? <span aria-current="true">Ελληνικά</span> : <a href={href(path, 'el')} lang="el">Ελληνικά</a>}
+    </div>
+    <a href={`tel:${company.phones[0].tel}`}>{company.phones[0].display}</a>
+    <a href={`mailto:${company.email}`}>{company.email}</a>
+  </div>
+</div>

@@ -1,0 +1,38 @@
+---
+// The footer is a drawing title block: who drew it, where, which sheet.
+import Arrow from './Arrow.astro';
+import { ui, company } from '../data/site.js';
+import { href, asset, sheetOf } from '../lib/site.js';
+const { lang, path } = Astro.props;
+const el = lang === 'el';
+const L = (en, gr) => (el ? gr : en);
+---
+<footer class="foot">
+  <div class="wrap">
+    <div class="tblock">
+      <div class="foot__brand">
+        <img src={asset('img/brand/logo.png')} width="300" height="171" alt={company[lang]} loading="lazy" />
+        <p class="mono">{L('Metal & stainless steel constructions', 'Μεταλλικές & ανοξείδωτες κατασκευές')}</p>
+      </div>
+      <dl><dt class="mono">{L('Workshop & offices', 'Εργαστήριο & γραφεία')}</dt>
+        <dd>{company.address[lang].map((l) => <>{l}<br /></>)}</dd></dl>
+      <dl><dt class="mono">{L('Telephone', 'Τηλέφωνα')}</dt>
+        <dd>{company.phones.map((p) => <><a href={`tel:${p.tel}`}>{p.display}</a><br /></>)}{L('Fax', 'Φαξ')} {company.fax}</dd></dl>
+      <dl><dt class="mono">Email</dt>
+        <dd><a href={`mailto:${company.email}`}>{company.email}</a></dd>
+        <dt class="mono" style="margin-top:16px">{L('Pages', 'Σελίδες')}</dt>
+        <dd><a href={href('privacy/', lang)}>{ui.privacy[lang]}</a><br /><a href={href(path, el ? 'en' : 'el')} lang={el ? 'en' : 'el'}>{el ? 'English' : 'Ελληνικά'}</a></dd></dl>
+      <div class="tblock__row2 mono">
+        <div>{L('Drawn', 'Σχέδιο')}<span class="v">{L('Limassol, CY', 'Λεμεσός, ΚΥ')}</span></div>
+        <div>{L('Sheet', 'Φύλλο')}<span class="v">{sheetOf(path)} / 08</span></div>
+        <div>{L('Scale', 'Κλίμακα')}<span class="v">1:1</span></div>
+        <div>{L('Material', 'Υλικό')}<span class="v">{L('Stainless steel', 'Ανοξείδωτο')}</span></div>
+        <div>{L('Datum', 'Στίγμα')}<span class="v">{company.geo.label}</span></div>
+      </div>
+    </div>
+    <div class="foot__bottom mono">
+      <span>© {new Date().getFullYear()} {company[lang]}. {ui.rights[lang]}</span>
+      <a href="#main" data-top>{ui.backToTop[lang]} <Arrow dir="up" /></a>
+    </div>
+  </div>
+</footer>
