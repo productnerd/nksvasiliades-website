@@ -5,7 +5,8 @@ import PageHead from '../../../components/PageHead.astro';
 import ProductGrid from '../../../components/ProductGrid.astro';
 import SectionHead from '../../../components/SectionHead.astro';
 import Img from '../../../components/Img.astro';
-import { products, productsPage, projects, projectsPage, ui } from '../../../data/site.js';
+import Arrow from '../../../components/Arrow.astro';
+import { products, productsPage, projects, projectsPage, ui, home } from '../../../data/site.js';
 import { langPaths, langOf, href, caps, img, imgSrc, pad } from '../../../lib/site.js';
 
 export const getStaticPaths = langPaths;
@@ -13,6 +14,7 @@ const lang = langOf(Astro.params.lang);
 const T = (o) => o[lang];
 const C = (s) => caps(s, lang);
 const title = T(ui.nav.products);
+const somfyPicks = [23, 19, 12].map((i) => img.somfy[i]);
 ---
 <Base lang={lang} path="products/" title={title} description={T(productsPage.description)}>
   <PageHead lang={lang} sheet="02" crumbs={[{ href: href('', lang), text: 'N.K.S.' }, { text: title }]}
@@ -61,5 +63,19 @@ const title = T(ui.nav.products);
         </article>
       );
     })}
+  </section>
+
+  <section class="pad-sm somfy-band">
+    <div class="wrap somfy-band__in" data-reveal>
+      <div>
+        <p class="label">Somfy · Home motion</p>
+        <h2 class="h2">{C(T(home.sections.somfy))}</h2>
+        <p class="lede">{T(home.somfy)}</p>
+        <a class="btn btn--ghost" href={href('somfy/', lang)}>{C(T(ui.view))} <Arrow /></a>
+      </div>
+      <ul class="somfy-band__imgs">
+        {somfyPicks.map((im) => <li class="logo-tile"><Img im={im} alt="" sizes="200px" contain clean ratio="1 / 1" /></li>)}
+      </ul>
+    </div>
   </section>
 </Base>

@@ -107,8 +107,8 @@ export const home = {
     somfy: { en: 'Somfy gate motors', el: 'Μηχανισμοί Somfy' },
   },
   art: {
-    en: 'Our sculptures stand in public: on the Limassol Molos, at Paphos airport, at the offices of the Cyprus Sport Organisation and at the Hellenic Bank headquarters.',
-    el: 'Έργα μας στέκονται σε δημόσιους χώρους: στον Μώλο της Λεμεσού, στο αεροδρόμιο Πάφου, στα γραφεία του Κυπριακού Οργανισμού Αθλητισμού και στα κεντρικά γραφεία της Ελληνικής Τράπεζας.',
+    en: 'Some of what we make holds nothing up. It is there to be looked at. Kyriakos has always loved a challenge, and that is how sculpture found its way into a workshop of railings and gates. Every piece was cut, bent and welded by hand in Limassol, and now stands in a public place for everyone to enjoy.',
+    el: 'Κάποια από όσα φτιάχνουμε δεν στηρίζουν τίποτα. Υπάρχουν για να τα κοιτάζεις. Ο Κυριάκος αγαπούσε πάντα τις προκλήσεις, και έτσι η γλυπτική βρήκε θέση σε ένα εργαστήριο για κάγκελα και καγκελόπορτες. Κάθε έργο κόπηκε, λύγισε και συγκολλήθηκε με το χέρι στη Λεμεσό, και σήμερα στέκεται σε δημόσιο χώρο, για να το χαίρονται όλοι.',
   },
   artPlaces: [
     { en: 'Limassol Molos', el: 'Μώλος Λεμεσού', logo: 'limassol-municipality.png' },

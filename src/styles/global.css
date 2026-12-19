@@ -846,3 +846,15 @@ section { position: relative; }
 .case__photos button:hover .img, .art__photos button:hover .img { outline: 2px solid rgba(239, 235, 228, .85); outline-offset: 4px; }
 .art-print button:hover { box-shadow: 0 0 0 2px rgba(239, 235, 228, .85); }
 .pcard:hover .fig__frame::before, .pcat__card:hover .fig__frame::before { --m: rgba(239, 235, 228, .85); }
+
+/* landscape prints sit in the middle of the pile */
+.print--land { top: 16%; }
+/* "see more" links close each section at the bottom right */
+.sec-more { display: flex; width: fit-content; margin-left: auto; }
+
+/* client logos: four to a row, bigger */
+.logo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.logo-grid .logo-tile { padding: 16px 26px; }
+@media (max-width: 760px) { .logo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* intro bar mirrors the logo's own red rule: same width and weight, the same 4px gap to the text (measured on the 300px logo) */
+.intro__bar { width: 92%; height: auto; aspect-ratio: 276 / 2; margin: -0.34% 4% 0; }

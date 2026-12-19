@@ -4,17 +4,17 @@
 import Img from './Img.astro';
 const { prints, label } = Astro.props; // [{ im, caption }]
 // resting place of each depth in the pile: x, y (px), rotation (deg). Mirrored in motion.js.
-const SLOTS = [[0, 0, -2], [20, -16, 3.5], [-18, -26, -5.5], [28, -36, 6.5], [-8, -44, -1.5]];
+const SLOTS = [[0, 0, -2], [20, -16, 3.5], [-18, -26, -5.5], [28, -36, 6.5], [-8, -44, -1.5], [14, -52, 2.5]];
 ---
 <div class="stack" data-stack data-reveal="stack" role="img" aria-label={label}>
   <div class="stack__deck">
     {prints.map((p, i) => {
       const [x, y, r] = SLOTS[i];
       return (
-        <figure class="print" data-print aria-label={p.caption} style={`--k:${i};--x:${x}px;--y:${y}px;--r:${r}deg;z-index:${prints.length - i}`}>
+        <figure class:list={['print', { 'print--land': p.land }]} data-print aria-label={p.caption} style={`--k:${i};--x:${x}px;--y:${y}px;--r:${r}deg;z-index:${prints.length - i}`}>
           <span class="print__shadow" aria-hidden="true"></span>
           <div class="print__paper">
-            <Img im={p.im} alt="" ratio="4 / 5" sizes="(max-width: 860px) 86vw, 36vw" eager={i < 2} clean />
+            <Img im={p.im} alt="" ratio={p.land ? '4 / 3' : '4 / 5'} sizes="(max-width: 860px) 86vw, 36vw" eager={i < 2} clean />
           </div>
         </figure>
       );

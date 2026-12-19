@@ -24,15 +24,16 @@ const FEATURED = ['Louis Hotels', 'Amathina Luxury Hotels', 'Aphrodite Hills', '
   'Cybarco', 'Lanitis Aristophanous', 'Interlink', 'GCC General Construction Company', 'Iacovou Bros', 'Pantheo Eye Center'];
 const logos = FEATURED.map((n) => clients.find((c) => c.name === n)).map((c) => ({ ...c, im: img.clients[c.logo] }));
 const materials = T(home.materials);
-const somfyPicks = [23, 19, 12].map((i) => img.somfy[i]);
 // the stack of prints beside the title, top print first
+// portrait and landscape prints mixed, like a real pile of photos
 const prints = [
-  { im: img.features['spiral-stair'], caption: { en: 'Spiral staircase', el: 'Ελικοειδής σκάλα' } },
-  { im: img.features['floating-stair'], caption: { en: 'Outdoor staircase', el: 'Εξωτερική σκάλα' } },
-  { im: img.features['black-gate'], caption: { en: 'Metal gate', el: 'Μεταλλική καγκελόπορτα' } },
-  { im: img.features['shop-display'], caption: { en: 'Shop display', el: 'Βιτρίνα καταστήματος' } },
-  { im: img.features['column-stair'], caption: { en: 'Staircase', el: 'Σκάλα' } },
-].map((p) => ({ im: p.im, caption: p.caption[lang] }));
+  { im: img.features['spiral-stair'], land: false, caption: { en: 'Spiral staircase', el: 'Ελικοειδής σκάλα' } },
+  { im: img.features['pergola'], land: true, caption: { en: 'Pergola', el: 'Πέργκολα' } },
+  { im: img.features['black-gate'], land: false, caption: { en: 'Metal gate', el: 'Μεταλλική καγκελόπορτα' } },
+  { im: img.features['floating-stair'], land: true, caption: { en: 'Outdoor staircase', el: 'Εξωτερική σκάλα' } },
+  { im: img.features['shop-display'], land: false, caption: { en: 'Shop display', el: 'Βιτρίνα καταστήματος' } },
+  { im: img.features['perforated-facade'], land: true, caption: { en: 'Perforated metal facade', el: 'Διάτρητη μεταλλική πρόσοψη' } },
+].map((p) => ({ im: p.im, land: p.land, caption: p.caption[lang] }));
 
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'LocalBusiness',
@@ -172,17 +173,4 @@ const jsonld = {
     </div>
   </section>
 
-  <section class="pad-sm somfy-band">
-    <div class="wrap somfy-band__in" data-reveal>
-      <div>
-        <p class="label">Somfy · Home motion</p>
-        <h2 class="h2">{C(T(home.sections.somfy))}</h2>
-        <p class="lede">{T(home.somfy)}</p>
-        <a class="btn btn--ghost" href={href('somfy/', lang)}>{C(T(ui.view))} <Arrow /></a>
-      </div>
-      <ul class="somfy-band__imgs">
-        {somfyPicks.map((im) => <li class="logo-tile"><Img im={im} alt="" sizes="200px" contain clean ratio="1 / 1" /></li>)}
-      </ul>
-    </div>
-  </section>
 </Base>
