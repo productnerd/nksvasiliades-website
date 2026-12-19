@@ -25,6 +25,15 @@ export const company = {
   geo: { lat: 34.66353, lng: 33.01178, label: '34.6635° N, 33.0118° E' },
 };
 
+// how the site appears when a link is shared (WhatsApp, Facebook, Messenger, LinkedIn...)
+export const share = {
+  title: { en: 'N.K.S. Vassiliades · Stainless steel, shaped by hand', el: 'Ν.Κ.Σ Βασιλειάδη · Ανοξείδωτο ατσάλι, με μεράκι' },
+  description: {
+    en: 'A family metal workshop in Limassol since 2001. Railings, staircases, gates and works of art, made by hand with meraki and philotimo.',
+    el: 'Οικογενειακό εργαστήριο μεταλλικών κατασκευών στη Λεμεσό από το 2001. Κάγκελα, σκάλες, καγκελόπορτες και έργα τέχνης, φτιαγμένα στο χέρι με μεράκι και φιλότιμο.',
+  },
+};
+
 export const ui = {
   nav: {
     products: { en: 'Products & projects', el: 'Προϊόντα & έργα' },

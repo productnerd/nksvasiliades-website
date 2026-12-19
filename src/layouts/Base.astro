@@ -8,10 +8,10 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Lightbox from '../components/Lightbox.astro';
 import WaIcon from '../components/WaIcon.astro';
-import { company, ui } from '../data/site.js';
-import { href, asset, img, imgSrc, waHref } from '../lib/site.js';
+import { company, ui, share } from '../data/site.js';
+import { href, asset, waHref } from '../lib/site.js';
 
-const { lang, path, title, description, image = img.features['spiral-stair'], jsonld } = Astro.props;
+const { lang, path, title, description, jsonld } = Astro.props;
 const site = Astro.site;
 const abs = (p) => new URL(p, site).href;
 const fullTitle = path === '' ? `${company[lang]} · ${title}` : `${title} · ${company[lang]}`;
@@ -32,10 +32,15 @@ const indexable = process.env.INDEX === '1';
     <link rel="alternate" hreflang="x-default" href={abs(href(path, 'en'))} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={company[lang]} />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={abs(imgSrc(image))} />
+    <meta property="og:url" content={abs(href(path, lang))} />
+    <meta property="og:title" content={path === '' ? share.title[lang] : `${title} · ${share.title[lang]}`} />
+    <meta property="og:description" content={path === '' ? share.description[lang] : description} />
+    <meta property="og:image" content={abs(asset('og.jpg'))} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={company[lang]} />
     <meta property="og:locale" content={lang === 'el' ? 'el_GR' : 'en_GB'} />
+    <meta property="og:locale:alternate" content={lang === 'el' ? 'en_GB' : 'el_GR'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#22507f" />
     <link rel="icon" type="image/png" href={asset('favicon.png')} />

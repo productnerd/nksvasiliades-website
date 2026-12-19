@@ -19,7 +19,7 @@ const next = products[(i + 1) % products.length];
 const set = img[`products/${p.slug}`];
 const photos = set.slice(1);
 ---
-<Base lang={lang} path={`products/${p.slug}/`} title={p[lang]} description={`${p.blurb[lang]} ${T(productsPage.description)}`} image={photos[0]}>
+<Base lang={lang} path={`products/${p.slug}/`} title={p[lang]} description={`${p.blurb[lang]} ${T(productsPage.description)}`}>
   <PageHead lang={lang} sheet="02" crumbs={[{ href: href('', lang), text: 'N.K.S.' }, { href: href('products/', lang), text: T(productsPage.title) }, { text: p[lang] }]}
     lines={[C(p[lang])]} lede={p.blurb[lang]}>
     <figure class="phead__cover fig" data-reveal>
