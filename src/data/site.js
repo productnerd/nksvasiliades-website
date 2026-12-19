@@ -66,27 +66,27 @@ export const ui = {
 };
 
 export const home = {
-  title: { en: 'Stainless steel constructions in Cyprus', el: 'Ανοξείδωτες κατασκευές στην Κύπρο' },
+  title: { en: 'Stainless steel and metalwork in Limassol', el: 'Ανοξείδωτες και μεταλλικές κατασκευές στη Λεμεσό' },
   description: {
-    en: 'N.K.S. Vassiliades is a family business in Limassol making stainless steel and metal constructions: railings, staircases, doors, furniture and works of art, across Cyprus and abroad.',
-    el: 'Η Ν.Κ.Σ Βασιλειάδη είναι οικογενειακή επιχείρηση στη Λεμεσό με μεταλλικές και ανοξείδωτες κατασκευές: κάγκελα, σκάλες, πόρτες, έπιπλα και έργα τέχνης, σε όλη την Κύπρο και στο εξωτερικό.',
+    en: 'We\'re a family metal workshop in Limassol. Railings, staircases, doors, furniture and works of art in stainless steel and metal, for homes and businesses in Cyprus and abroad.',
+    el: 'Είμαστε ένα οικογενειακό εργαστήριο μεταλλικών κατασκευών στη Λεμεσό. Κάγκελα, σκάλες, πόρτες, έπιπλα και έργα τέχνης από ανοξείδωτο και μέταλλο, για σπίτια και επιχειρήσεις στην Κύπρο και στο εξωτερικό.',
   },
   eyebrow: { en: 'Metal & stainless steel · Limassol, Cyprus', el: 'Μεταλλικές & ανοξείδωτες κατασκευές · Λεμεσός' },
   headline: { en: ['Stainless steel,', 'shaped by hand.'], el: ['Ανοξείδωτο ατσάλι,', 'με μεράκι.'] },
   lede: {
-    en: 'A family workshop in Limassol, run by a man who has worked since he was twelve. Railings, staircases, doors, furniture and works of art, made to measure.',
-    el: 'Οικογενειακό εργαστήριο στη Λεμεσό, με επικεφαλής έναν άνθρωπο που δουλεύει από τα δώδεκά του. Κάγκελα, σκάλες, πόρτες, έπιπλα και έργα τέχνης, στα μέτρα σας.',
+    en: 'We\'re a family workshop in Limassol. Kyriakos, who runs it, has been working since he was twelve. Tell us what you need and we\'ll make it to measure: a railing, a staircase, a door, a table, even a sculpture.',
+    el: 'Είμαστε ένα οικογενειακό εργαστήριο στη Λεμεσό. Ο Κυριάκος, που το τρέχει, δουλεύει από τα δώδεκά του. Πείτε μας τι χρειάζεστε και θα σας το φτιάξουμε στα μέτρα σας: κάγκελο, σκάλα, πόρτα, τραπέζι, ακόμα και γλυπτό.',
   },
   story: {
     title: { en: 'A family affair', el: 'Οικογενειακή υπόθεση' },
     text: {
       en: [
-        'At twelve, Kyriakos Vassiliades left his village, Agia Marina Kelokedaron in Paphos, to look for work in Limassol. He started with odd jobs, with his mind and eyes always open. By eighteen he was one of three partners running S.K.S. Vassiliades Ltd, and in 2001 he founded N.K.S. Vassiliades.',
-        'He is self-taught and tireless, and he still loves the hard jobs. After more than forty years in metal, every railing, staircase and sculpture leaves the family workshop the same way: with meraki, the love of making a thing well, and philotimo, the pride of keeping your word.',
+        'Kyriakos was twelve when he left Agia Marina Kelokedaron, his village in Paphos, to find work in Limassol. Odd jobs at first. He kept his eyes open and learned whatever he could, and by eighteen he was one of three partners at S.K.S. Vassiliades Ltd. In 2001 he opened his own place, N.K.S. Vassiliades.',
+        'Nobody taught him the trade, and a difficult job still makes his day. After more than forty years in metal, everything that leaves our workshop is made the way he likes it: with meraki, the love of doing a thing properly, and philotimo, the pride of keeping your word.',
       ],
       el: [
-        'Στα δώδεκά του, ο Κυριάκος Βασιλειάδης έφυγε από το χωριό του, την Αγία Μαρίνα Κελοκεδάρων της Πάφου, για να βρει δουλειά στη Λεμεσό. Ξεκίνησε από δουλειές του ποδαριού, με το μυαλό και τα μάτια πάντα ανοιχτά. Στα δεκαοχτώ ήταν ένας από τους τρεις μετόχους της Σ.Κ.Σ Βασιλειάδη Λτδ και το 2001 ίδρυσε τη Ν.Κ.Σ Βασιλειάδη.',
-        'Είναι αυτοδίδακτος και ακούραστος, και του αρέσουν ακόμα οι δύσκολες δουλειές. Μετά από σαράντα και πλέον χρόνια στο μέταλλο, κάθε κάγκελο, κάθε σκάλα και κάθε γλυπτό φεύγει από το οικογενειακό εργαστήριο με τον ίδιο τρόπο: με μεράκι και φιλότιμο.',
+        'Ο Κυριάκος ήταν δώδεκα χρονών όταν έφυγε από την Αγία Μαρίνα Κελοκεδάρων, το χωριό του στην Πάφο, για να βρει δουλειά στη Λεμεσό. Στην αρχή δουλειές του ποδαριού. Είχε τα μάτια του ανοιχτά και μάθαινε ό,τι μπορούσε, και στα δεκαοχτώ ήταν ένας από τους τρεις μετόχους της Σ.Κ.Σ Βασιλειάδη Λτδ. Το 2001 άνοιξε το δικό του, τη Ν.Κ.Σ Βασιλειάδη.',
+        'Τη δουλειά δεν του τη δίδαξε κανείς, και μια δύσκολη δουλειά ακόμα του φτιάχνει τη μέρα. Μετά από σαράντα και πλέον χρόνια στο μέταλλο, ό,τι βγαίνει από το εργαστήριό μας φτιάχνεται όπως του αρέσει: με μεράκι και φιλότιμο.',
       ],
     },
     link: { en: 'Read our story', el: 'Η ιστορία μας' },
@@ -102,21 +102,21 @@ export const home = {
     { value: '04', label: { en: 'public works of art', el: 'δημόσια έργα τέχνης' } },
   ],
   statement: {
-    en: 'A family business that takes on every kind of metal construction, with a clear leaning towards stainless steel.',
-    el: 'Οικογενειακή επιχείρηση που αναλαμβάνει παντός είδους μεταλλικές κατασκευές, με σαφή ροπή προς το ανοξείδωτο ατσάλι.',
+    en: 'Bring us any metal job and we\'ll take it on. Stainless steel is our favourite.',
+    el: 'Αναλαμβάνουμε κάθε μεταλλική κατασκευή. Το ανοξείδωτο είναι η αδυναμία μας.',
   },
   materials: { en: ['Stainless steel', 'Metal', 'Safety glass', 'Wood', 'Wire mesh', 'Canvas'], el: ['Ανοξείδωτο', 'Μέταλλο', 'Γυαλί ασφαλείας', 'Ξύλο', 'Πλέγμα', 'Καραβόπανο'] },
   sections: {
     make: { en: 'What we make', el: 'Τι κατασκευάζουμε' },
     makeLink: { en: 'All 11 product lines', el: 'Και οι 11 κατηγορίες' },
-    projects: { en: 'Selected projects', el: 'Επιλεγμένα έργα' },
+    projects: { en: 'Some of our jobs', el: 'Μερικές δουλειές μας' },
     art: { en: 'Works of art', el: 'Έργα τέχνης' },
-    clients: { en: 'Trusted by', el: 'Μας εμπιστεύονται' },
+    clients: { en: 'Who we work with', el: 'Με ποιους δουλεύουμε' },
     somfy: { en: 'Somfy gate motors', el: 'Μηχανισμοί Somfy' },
   },
   art: {
-    en: 'Some of what we make holds nothing up. It is there to be looked at. Kyriakos has always loved a challenge, and that is how sculpture found its way into a workshop of railings and gates. Every piece was cut, bent and welded by hand in Limassol, and now stands in a public place for everyone to enjoy.',
-    el: 'Κάποια από όσα φτιάχνουμε δεν στηρίζουν τίποτα. Υπάρχουν για να τα κοιτάζεις. Ο Κυριάκος αγαπούσε πάντα τις προκλήσεις, και έτσι η γλυπτική βρήκε θέση σε ένα εργαστήριο για κάγκελα και καγκελόπορτες. Κάθε έργο κόπηκε, λύγισε και συγκολλήθηκε με το χέρι στη Λεμεσό, και σήμερα στέκεται σε δημόσιο χώρο, για να το χαίρονται όλοι.',
+    en: 'Some of what we make has no job except to be looked at. Kyriakos loves a challenge, and that is how sculpture ended up in a workshop that mostly makes railings and gates. Each piece was cut, bent and welded by hand in Limassol, and today it stands somewhere public for anyone walking past to enjoy.',
+    el: 'Κάποια από όσα φτιάχνουμε δεν έχουν άλλη δουλειά από το να τα κοιτάς. Ο Κυριάκος αγαπά τις προκλήσεις, και έτσι η γλυπτική μπήκε σε ένα εργαστήριο που φτιάχνει κυρίως κάγκελα και καγκελόπορτες. Κάθε έργο κόπηκε, λύγισε και κολλήθηκε με το χέρι στη Λεμεσό, και σήμερα στέκεται σε δημόσιο χώρο, για να το χαίρεται όποιος περνά.',
   },
   artPlaces: [
     { en: 'Limassol Molos', el: 'Μώλος Λεμεσού', logo: 'limassol-municipality.png' },
@@ -129,46 +129,46 @@ export const home = {
     el: 'Ξενοδοχεία, τράπεζες, κατασκευαστικές εταιρείες, καταστήματα και εστιατόρια σε όλη την Κύπρο.',
   },
   somfy: {
-    en: 'We fit French-made Somfy motors for swinging gates, sliding gates and barriers, with remotes, keypads and accessories.',
-    el: 'Τοποθετούμε γαλλικούς μηχανισμούς Somfy για ανοιγόμενες και συρόμενες καγκελόπορτες και μπάρες, με τηλεχειριστήρια, πληκτρολόγια και αξεσουάρ.',
+    en: 'We also fit Somfy motors, made in France, on swinging gates, sliding gates and barriers. Remotes, keypads and whatever else you need come with them.',
+    el: 'Τοποθετούμε και γαλλικούς μηχανισμούς Somfy σε ανοιγόμενες και συρόμενες καγκελόπορτες και σε μπάρες, μαζί με τηλεχειριστήρια, πληκτρολόγια και ό,τι άλλο χρειαστείτε.',
   },
 };
 
 // Product lines. `from` is the old URL slug (for redirects), `cover` uses the old tile image.
 export const products = [
   { slug: 'staircases', from: 'staircase', en: 'Staircases', el: 'Σκάλες',
-    blurb: { en: 'Indoor and outdoor staircases in metal and stainless steel.', el: 'Εσωτερικές και εξωτερικές σκάλες από μέταλλο και ανοξείδωτο.' } },
+    blurb: { en: 'Staircases for inside and out, in metal or stainless steel.', el: 'Σκάλες για μέσα και έξω, από μέταλλο ή ανοξείδωτο.' } },
   { slug: 'glass-railings', from: 'stainless-steel-rail-with-glass', en: 'Stainless steel & glass railings', el: 'Κάγκελα από ανοξείδωτο και γυαλί',
-    blurb: { en: 'Stainless steel railings with safety glass, for stairs, balconies and terraces.', el: 'Κάγκελα από ανοξείδωτο χάλυβα με γυαλί ασφαλείας, για σκάλες, μπαλκόνια και βεράντες.' } },
+    blurb: { en: 'Stainless steel and safety glass, for stairs, balconies and terraces.', el: 'Ανοξείδωτο με γυαλί ασφαλείας, για σκάλες, μπαλκόνια και βεράντες.' } },
   { slug: 'metal-railings', from: 'metal-rails', en: 'Metal railings', el: 'Μεταλλικά κάγκελα',
-    blurb: { en: 'Railings, fences and gates in steel, made to the line of the house.', el: 'Κάγκελα, περιφράξεις και καγκελόπορτες από μέταλλο, στη γραμμή του σπιτιού.' } },
+    blurb: { en: 'Railings, fences and gates in steel, drawn to suit the house.', el: 'Κάγκελα, περιφράξεις και καγκελόπορτες από μέταλλο, που ταιριάζουν με το σπίτι.' } },
   { slug: 'wood-railings', from: 'stainless-steel-or-steel-rail-with-surface-from-wood', en: 'Railings with wood', el: 'Κάγκελα με ξύλο',
-    blurb: { en: 'Stainless steel or steel railings with a wooden surface.', el: 'Κάγκελα από ανοξείδωτο χάλυβα ή μεταλλικά, με επιφάνεια από ξύλο.' } },
+    blurb: { en: 'Stainless steel or steel, with a warm wooden top.', el: 'Ανοξείδωτο ή μέταλλο, με ζεστή ξύλινη επιφάνεια από πάνω.' } },
   { slug: 'handrails', from: 'handrail', en: 'Handrails', el: 'Χειρολαβές',
-    blurb: { en: 'Handrails for staircases, walls and entrances.', el: 'Χειρολαβές για σκάλες, τοίχους και εισόδους.' } },
+    blurb: { en: 'Something solid to hold on to, for stairs, walls and entrances.', el: 'Κάτι γερό να πιαστείς, σε σκάλες, τοίχους και εισόδους.' } },
   { slug: 'doors', from: 'doors', en: 'Doors', el: 'Πόρτες',
-    blurb: { en: 'Entrance and interior doors in metal, stainless steel and glass.', el: 'Πόρτες εισόδου και εσωτερικές, από μέταλλο, ανοξείδωτο και γυαλί.' } },
+    blurb: { en: 'Front doors and inside doors in metal, stainless steel and glass.', el: 'Εξώπορτες και εσωτερικές πόρτες από μέταλλο, ανοξείδωτο και γυαλί.' } },
   { slug: 'protective', from: 'protective', en: 'Protective grilles', el: 'Προστατευτικά',
-    blurb: { en: 'Window and door guards that keep the house safe and still look good.', el: 'Προστατευτικά για παράθυρα και πόρτες, ασφαλή και όμορφα.' } },
+    blurb: { en: 'Guards for windows and doors that keep you safe without spoiling the look.', el: 'Για παράθυρα και πόρτες. Σας προστατεύουν χωρίς να χαλάνε την εικόνα.' } },
   { slug: 'kitchens', from: 'kitchens', en: 'Kitchens', el: 'Κουζίνες',
-    blurb: { en: 'Stainless steel kitchens, counters and outdoor barbecue stations.', el: 'Κουζίνες, πάγκοι και ψησταριές από ανοξείδωτο χάλυβα.' } },
+    blurb: { en: 'Stainless steel kitchens, counters and outdoor barbecues.', el: 'Κουζίνες, πάγκοι και ψησταριές από ανοξείδωτο.' } },
   { slug: 'furniture', from: 'bases-tables-furniture', en: 'Tables & furniture', el: 'Βάσεις, τραπέζια, έπιπλα',
-    blurb: { en: 'Table bases, dining and coffee tables, and furniture.', el: 'Βάσεις, τραπέζια τραπεζαρίας, τραπεζάκια και έπιπλα.' } },
+    blurb: { en: 'Table bases, dining tables, coffee tables and other furniture.', el: 'Βάσεις, τραπέζια φαγητού, τραπεζάκια και άλλα έπιπλα.' } },
   { slug: 'works-of-art', from: 'works-of-art', en: 'Works of art', el: 'Έργα τέχνης',
-    blurb: { en: 'Sculptures and installations, from the Limassol Molos to Paphos airport.', el: 'Γλυπτά και εγκαταστάσεις, από τον Μώλο της Λεμεσού μέχρι το αεροδρόμιο Πάφου.' } },
+    blurb: { en: 'Sculptures and installations. You\'ll find them on the Limassol Molos and at Paphos airport.', el: 'Γλυπτά και εγκαταστάσεις. Θα τα βρείτε στον Μώλο της Λεμεσού και στο αεροδρόμιο Πάφου.' } },
   { slug: 'brackets', from: 'eum-iure-reprehenderit', en: 'Brackets & fittings', el: 'Διάφορα πρακέττα',
-    blurb: { en: 'Brackets, mounts and small fittings in stainless steel.', el: 'Πρακέττα, βάσεις και μικρά εξαρτήματα από ανοξείδωτο.' } },
+    blurb: { en: 'Brackets, mounts and the small stainless pieces that hold everything in place.', el: 'Πρακέττα, βάσεις και τα μικρά ανοξείδωτα κομμάτια που κρατούν τα πάντα στη θέση τους.' } },
 ];
 
 export const productsPage = {
   title: { en: 'Products', el: 'Προϊόντα' },
   description: {
-    en: 'Railings, staircases, handrails, doors, kitchens, furniture and works of art in metal and stainless steel, made in Limassol.',
+    en: 'Railings, staircases, handrails, doors, kitchens, furniture and works of art in metal and stainless steel, made in our workshop in Limassol.',
     el: 'Κάγκελα, σκάλες, χειρολαβές, πόρτες, κουζίνες, έπιπλα και έργα τέχνης από μέταλλο και ανοξείδωτο, κατασκευασμένα στη Λεμεσό.',
   },
   intro: {
-    en: 'In our workshop we make every kind of metal and stainless steel construction, to measure.',
-    el: 'Στο εργαστήριό μας γίνονται παντός είδους μεταλλικές και ανοξείδωτες κατασκευές, στα μέτρα σας.',
+    en: 'If it\'s made of metal, we can most likely make it. Everything is made to measure, in our workshop in Limassol.',
+    el: 'Αν είναι από μέταλλο, μάλλον μπορούμε να το φτιάξουμε. Όλα γίνονται στα μέτρα σας, στο εργαστήριό μας στη Λεμεσό.',
   },
 };
 
@@ -177,79 +177,61 @@ export const projects = [
     title: { en: 'Modern house', el: 'Μοντέρνα κατοικία' }, place: { en: 'Anthoupoli', el: 'Ανθούπολη' },
     tags: { en: ['Bridge', 'Staircase', 'Canopy'], el: ['Γέφυρα', 'Σκάλα', 'Στέγαστρο'] },
     text: {
-      en: 'An internal bridge on a stainless steel frame, with tube railings and a wooden handrail, joins the central staircase of stainless steel and safety-glass treads. Outside, a canopy of metal tube and canvas.',
-      el: 'Εσωτερική γέφυρα με σκελετό από ανοξείδωτο χάλυβα, κάγκελα με ανοξείδωτους σωλήνες και ξύλινη χειρολαβή, που ενώνεται με την κεντρική σκάλα από ανοξείδωτο με σκαλοπάτια από γυαλί ασφαλείας. Εξωτερικά, στέγαστρο από μεταλλικά στοιχεία και καραβόπανο.',
+      en: 'Inside, a bridge on a stainless steel frame, with tube railings and a wooden handrail, meets the main staircase. The stairs are stainless too, with treads of safety glass. Outside, a canopy of metal tube and canvas.',
+      el: 'Μέσα, μια γέφυρα με σκελετό από ανοξείδωτο, κάγκελα από σωλήνα και ξύλινη χειρολαβή, συναντά την κεντρική σκάλα. Η σκάλα είναι κι αυτή από ανοξείδωτο, με σκαλοπάτια από γυαλί ασφαλείας. Έξω, ένα στέγαστρο από μεταλλικό σωλήνα και καραβόπανο.',
     } },
   { slug: 'latsia', from: 'modern-residence-in-latsia',
     title: { en: 'Modern residence', el: 'Μοντέρνα κατοικία' }, place: { en: 'Latsia', el: 'Λατσιά' },
     tags: { en: ['Glass railings', 'Canopy', 'Barbecue'], el: ['Κάγκελα με γυαλί', 'Στέγαστρο', 'Ψησταριά'] },
     text: {
-      en: 'Modern railings with a stainless steel handrail and safety glass. A canopy on stainless steel posts with canvas on top, and a stainless steel barbecue with an extractor hood.',
-      el: 'Μοντέρνα κάγκελα με χειρολαβή από ανοξείδωτο χάλυβα και γυαλί ασφαλείας. Στέγαστρο με πασσάλους από ανοξείδωτο και καραβόπανο, και ψησταριά από ανοξείδωτο χάλυβα με εξαερισμό.',
+      en: 'Railings in stainless steel and safety glass, a canopy on stainless posts with canvas on top, and a stainless barbecue with its own extractor hood.',
+      el: 'Κάγκελα από ανοξείδωτο και γυαλί ασφαλείας, ένα στέγαστρο σε ανοξείδωτους πασσάλους με καραβόπανο από πάνω, και μια ανοξείδωτη ψησταριά με δικό της απορροφητήρα.',
     } },
   { slug: 'piano-gallery-nicosia', from: 'piano-gallery-in-nicosia',
     title: { en: 'Piano gallery', el: 'Γκαλερί πιάνου' }, place: { en: 'Nicosia', el: 'Λευκωσία' },
     tags: { en: ['Staircase railings'], el: ['Κάγκελα σκάλας'] },
-    text: { en: 'Modern-line metal railings for the staircase.', el: 'Μεταλλικά κάγκελα σκάλας μοντέρνας γραμμής.' } },
+    text: { en: 'Clean, modern metal railings for the gallery staircase.', el: 'Λιτά, μοντέρνα μεταλλικά κάγκελα για τη σκάλα της γκαλερί.' } },
   { slug: 'ekali', from: 'modern-residence-in-ekali',
     title: { en: 'Modern residence', el: 'Μοντέρνα κατοικία' }, place: { en: 'Ekali', el: 'Εκάλη' },
     tags: { en: ['Metal railings', 'Wire mesh'], el: ['Μεταλλικά κάγκελα', 'Πλέγμα'] },
-    text: { en: 'Modern metal railings with stainless steel wire mesh.', el: 'Μοντέρνα μεταλλικά κάγκελα με πλέγμα από ανοξείδωτο χάλυβα.' } },
+    text: { en: 'Modern metal railings, filled in with stainless steel wire mesh.', el: 'Μοντέρνα μεταλλικά κάγκελα, γεμισμένα με πλέγμα από ανοξείδωτο.' } },
   { slug: 'trachoni', from: 'house-in-trachoni',
     title: { en: 'House', el: 'Οικία' }, place: { en: 'Trachoni', el: 'Τραχώνι' },
     tags: { en: ['Railings', 'Gates', 'Somfy'], el: ['Κάγκελα', 'Καγκελόπορτες', 'Somfy'] },
-    text: { en: 'Exterior stainless steel railings, with Somfy motors for the swinging gates.', el: 'Εξωτερικά κάγκελα από ανοξείδωτο χάλυβα, με μηχανισμούς Somfy για ανοιγόμενες καγκελόπορτες.' } },
+    text: { en: 'Stainless steel railings outside, and Somfy motors on the swinging gates.', el: 'Εξωτερικά κάγκελα από ανοξείδωτο και μηχανισμοί Somfy στις ανοιγόμενες καγκελόπορτες.' } },
 ];
 
 export const projectsPage = {
   title: { en: 'Projects', el: 'Έργα' },
   description: { en: 'Selected projects by N.K.S. Vassiliades, from private homes to a piano gallery in Nicosia.', el: 'Επιλεγμένα έργα της Ν.Κ.Σ Βασιλειάδη, από ιδιωτικές κατοικίες μέχρι μια γκαλερί πιάνου στη Λευκωσία.' },
-  intro: { en: 'Selected jobs, from private homes to a piano gallery in Nicosia.', el: 'Επιλεγμένα έργα, από ιδιωτικές κατοικίες μέχρι μια γκαλερί πιάνου στη Λευκωσία.' },
+  intro: { en: 'A few jobs we\'re proud of. Mostly family homes, and one piano gallery in Nicosia.', el: 'Μερικές δουλειές που μας κάνουν περήφανους. Κυρίως σπίτια, και μια γκαλερί πιάνου στη Λευκωσία.' },
 };
 
 export const about = {
   title: { en: 'Our story', el: 'Η ιστορία μας' },
   description: { en: 'The story of N.K.S. Vassiliades Ltd, a family metalwork business in Limassol founded by Kyriakos Vassiliades.', el: 'Η ιστορία της Ν.Κ.Σ Βασιλειάδη Λτδ, οικογενειακής επιχείρησης μεταλλικών κατασκευών στη Λεμεσό, που ίδρυσε ο Κυριάκος Βασιλειάδης.' },
   opening: { en: 'It all started with a twelve-year-old boy.', el: 'Όλα ξεκίνησαν από ένα αγόρι δώδεκα χρόνων.' },
-  story: {
-    en: [
-      'Kyriakos Vassiliades left his village in the Paphos district to look for work in Limassol. He started with odd jobs, but with his mind and eyes always open, and by eighteen he was one of the three shareholders and managers of S.K.S. Vassiliades Ltd. In 2001, by then an accomplished professional, he left that company and founded N.K.S. Vassiliades Ltd.',
-      'N.K.S. Vassiliades Ltd is a family business that takes on every kind of metal construction, with a clear leaning towards stainless steel, across the free areas of Cyprus and abroad. We make railings for homes, inside and out, shop displays and fit-outs, dividers, doors, staircases, workbenches, tables and works of art. You can see our artwork on the Limassol Molos, at Paphos airport, at the offices of the Cyprus Sport Organisation and at the Hellenic Bank headquarters.',
-      'After more than forty years working in metal, we can stand behind the quality of our work and our service, and behind the creative, imaginative pieces we make to each client’s taste.',
-    ],
-    el: [
-      'Ο Κυριάκος Βασιλειάδης ξεκίνησε από το χωριό του στην επαρχία Πάφου για να βρει δουλειά στην πόλη της Λεμεσού. Ξεκινώντας από δουλειές του ποδαριού, αλλά με το μυαλό και τα μάτια πάντα ανοιχτά, κατέληξε στα δεκαοχτώ του να είναι ένας εκ των τριών μετόχων της εταιρείας Σ.Κ.Σ Βασιλειάδη Λτδ. Το 2001, φτασμένος πλέον επαγγελματικά, αφού αποχώρησε από την εν λόγω εταιρεία, προχώρησε στην ίδρυση της εταιρείας Ν.Κ.Σ Βασιλειάδη Λτδ.',
-      'Η εταιρεία Ν.Κ.Σ Βασιλειάδη Λτδ είναι μια οικογενειακή επιχείρηση η οποία αναλαμβάνει παντός είδους μεταλλικές κατασκευές με σαφή ροπή προς τις κατασκευές με ανοξείδωτο ατσάλι σε όλη την επικράτεια της ελεύθερης Κύπρου αλλά και στο εξωτερικό. Συγκεκριμένα κατασκευάζονται κάγκελα σπιτιών (εσωτερικά και εξωτερικά), προθήκες και διακοσμήσεις καταστημάτων, διαχωριστικά, πόρτες, σκάλες, πάγκοι εργασίας, τραπέζια, τραπεζάκια αλλά και έργα τέχνης, με αντιπροσωπευτικά δείγματα στον Μώλο Λεμεσού, στο αεροδρόμιο Πάφου, στα γραφεία του Κυπριακού Οργανισμού Αθλητισμού και στα κεντρικά γραφεία της Ελληνικής Τράπεζας.',
-      'Μετά από σαράντα και πλέον χρόνια εξειδίκευσης στις μεταλλικές κατασκευές μπορούμε να εγγυηθούμε την ποιότητα των κατασκευών μας, την άριστη εξυπηρέτηση αλλά και τη δημιουργική και ευφάνταστη δημιουργία που ανταποκρίνεται στα ατομικά γούστα του πελάτη.',
-    ],
-  },
-  timeline: [
-    { when: { en: 'Age 12', el: '12 ετών' }, what: { en: 'Leaves Agia Marina Kelokedaron for work in Limassol', el: 'Φεύγει από την Αγία Μαρίνα Κελοκεδάρων για δουλειά στη Λεμεσό' } },
-    { when: { en: '1967', el: '1967' }, what: { en: 'Settles in Limassol for good', el: 'Εγκαθίσταται μόνιμα στη Λεμεσό' } },
-    { when: { en: 'Age 18', el: '18 ετών' }, what: { en: 'Shareholder and manager of S.K.S. Vassiliades Ltd', el: 'Μέτοχος και διαχειριστής της Σ.Κ.Σ Βασιλειάδη Λτδ' } },
-    { when: { en: '2001', el: '2001' }, what: { en: 'Founds N.K.S. Vassiliades Ltd', el: 'Ιδρύει τη Ν.Κ.Σ Βασιλειάδη Λτδ' } },
-  ],
   kicker: { en: 'Our story', el: 'Η ιστορία μας' },
   chapters: [
     { when: '12', unit: { en: 'years old', el: 'χρονών' }, title: { en: 'Leaving the village', el: 'Φεύγοντας από το χωριό' },
-      text: { en: 'Kyriakos Vassiliades left his village, Agia Marina Kelokedaron in the Paphos district, to look for work in Limassol. He started with odd jobs, but with his mind and eyes always open.',
-        el: 'Ο Κυριάκος Βασιλειάδης ξεκίνησε από το χωριό του, την Αγία Μαρίνα Κελοκεδάρων της επαρχίας Πάφου, για να βρει δουλειά στη Λεμεσό. Ξεκίνησε από δουλειές του ποδαριού, αλλά με το μυαλό και τα μάτια πάντα ανοιχτά.' } },
+      text: { en: 'Kyriakos left his village, Agia Marina Kelokedaron in Paphos, to look for work in Limassol. He started with odd jobs, with his mind and his eyes wide open.',
+        el: 'Ο Κυριάκος έφυγε από το χωριό του, την Αγία Μαρίνα Κελοκεδάρων στην Πάφο, για να βρει δουλειά στη Λεμεσό. Ξεκίνησε με δουλειές του ποδαριού, με το μυαλό και τα μάτια ορθάνοιχτα.' } },
     { when: '1967', unit: { en: '', el: '' }, title: { en: 'Limassol, for good', el: 'Λεμεσός, για πάντα' },
-      text: { en: 'From 1967 Limassol became home, and he has lived there ever since.',
-        el: 'Από το 1967 η Λεμεσός έγινε το σπίτι του, και ζει εκεί από τότε.' } },
+      text: { en: 'In 1967 he settled in Limassol for good. It has been home ever since.',
+        el: 'Το 1967 εγκαταστάθηκε για τα καλά στη Λεμεσό. Από τότε είναι το σπίτι του.' } },
     { when: '18', unit: { en: 'years old', el: 'χρονών' }, title: { en: 'A partner at eighteen', el: 'Μέτοχος στα δεκαοχτώ' },
-      text: { en: 'By eighteen he was one of the three shareholders and managers of S.K.S. Vassiliades Ltd. Self-taught and tireless, he learned the trade by doing it.',
-        el: 'Στα δεκαοχτώ του ήταν ένας από τους τρεις μετόχους και διαχειριστές της Σ.Κ.Σ Βασιλειάδη Λτδ. Αυτοδίδακτος και ακούραστος, έμαθε τη δουλειά κάνοντάς τη.' } },
+      text: { en: 'At eighteen he was already one of three partners running S.K.S. Vassiliades Ltd. Nobody taught him the trade. He learned it by doing it, day after day.',
+        el: 'Στα δεκαοχτώ ήταν ήδη ένας από τους τρεις μετόχους που έτρεχαν τη Σ.Κ.Σ Βασιλειάδη Λτδ. Τη δουλειά δεν του τη δίδαξε κανείς. Την έμαθε κάνοντάς τη, μέρα με τη μέρα.' } },
     { when: '2001', unit: { en: '', el: '' }, title: { en: 'His own workshop', el: 'Το δικό του εργαστήριο' },
-      text: { en: 'In March 2001, by then an accomplished professional, he founded N.K.S. Vassiliades Ltd: a family business that takes on every kind of metal construction, with a clear leaning towards stainless steel.',
-        el: 'Τον Μάρτιο του 2001, φτασμένος πλέον επαγγελματικά, ίδρυσε τη Ν.Κ.Σ Βασιλειάδη Λτδ: μια οικογενειακή επιχείρηση που αναλαμβάνει παντός είδους μεταλλικές κατασκευές, με σαφή ροπή προς το ανοξείδωτο ατσάλι.' } },
-    { when: { en: 'Today', el: 'Σήμερα' }, unit: { en: '', el: '' }, title: { en: 'From railings to sculpture', el: 'Από κάγκελα μέχρι γλυπτά' },
-      text: { en: 'Railings for homes inside and out, shop displays, dividers, doors, staircases, workbenches, tables and works of art, across Cyprus and abroad. He still loves the challenges of the work and keeps looking for new ways to do it better.',
-        el: 'Κάγκελα σπιτιών, εσωτερικά και εξωτερικά, προθήκες καταστημάτων, διαχωριστικά, πόρτες, σκάλες, πάγκοι εργασίας, τραπέζια και έργα τέχνης, σε όλη την Κύπρο και στο εξωτερικό. Του αρέσουν ακόμα οι προκλήσεις της δουλειάς και ψάχνει συνεχώς καινούργιους τρόπους να την κάνει καλύτερα.' } },
+      text: { en: 'In March 2001 he went out on his own and founded N.K.S. Vassiliades Ltd: a family business that will take on any metal job, with a soft spot for stainless steel.',
+        el: 'Τον Μάρτιο του 2001 ανοίχτηκε μόνος του και ίδρυσε τη Ν.Κ.Σ Βασιλειάδη Λτδ: μια οικογενειακή επιχείρηση που αναλαμβάνει κάθε μεταλλική κατασκευή, με αδυναμία στο ανοξείδωτο.' } },
+    { when: { en: 'Today', el: 'Σήμερα' }, unit: { en: '', el: '' }, title: { en: 'Railings, and the odd sculpture', el: 'Κάγκελα, και κάπου κάπου γλυπτά' },
+      text: { en: 'Railings for homes, inside and out. Shop displays, dividers, doors, staircases, workbenches and tables, and now and then a sculpture, all over Cyprus and abroad. He still loves a hard job and is always looking for a better way to do it.',
+        el: 'Κάγκελα για σπίτια, μέσα και έξω. Προθήκες καταστημάτων, διαχωριστικά, πόρτες, σκάλες, πάγκοι εργασίας και τραπέζια, και κάπου κάπου ένα γλυπτό, σε όλη την Κύπρο και στο εξωτερικό. Ακόμα αγαπά τις δύσκολες δουλειές και ψάχνει πάντα έναν καλύτερο τρόπο.' } },
   ],
   quote: {
-    en: 'After more than forty years working in metal, we can stand behind the quality of our work and our service, and behind the creative, imaginative pieces we make to each client’s taste.',
-    el: 'Μετά από σαράντα και πλέον χρόνια στις μεταλλικές κατασκευές, μπορούμε να εγγυηθούμε την ποιότητα των κατασκευών μας, την άριστη εξυπηρέτηση και τη δημιουργική, ευφάνταστη δουλειά που ανταποκρίνεται στο γούστο κάθε πελάτη.',
+    en: 'After more than forty years in metal, we stand behind everything we make and the way we look after you. Bring us an idea and we\'ll make it the way you want it.',
+    el: 'Μετά από σαράντα και πλέον χρόνια στο μέταλλο, στεκόμαστε πίσω από ό,τι φτιάχνουμε και από τον τρόπο που σας εξυπηρετούμε. Φέρτε μας μια ιδέα και θα τη φτιάξουμε όπως τη θέλετε.',
   },
   route: { from: { en: 'Agia Marina Kelokedaron', el: 'Αγία Μαρίνα Κελοκεδάρων' }, fromNote: { en: 'Paphos district', el: 'επαρχία Πάφου' }, to: { en: 'Limassol', el: 'Λεμεσός' } },
   stamp: { en: 'N.K.S. VASSILIADES · LIMASSOL · SINCE 2001 · ', el: 'Ν.Κ.Σ ΒΑΣΙΛΕΙΑΔΗ · ΛΕΜΕΣΟΣ · ΑΠΟ ΤΟ 2001 · ' },
@@ -257,16 +239,16 @@ export const about = {
   directorTitle: { en: 'The director', el: 'Ο διευθυντής' },
   director: {
     en: [
-      'Kyriakos Vassiliades, director of N.K.S. Vassiliades Ltd, comes from the village of Agia Marina Kelokedaron in Paphos and has lived in Limassol since 1967. He is married to Thekla Kantari Vassiliadou, and together they have five daughters who have given them, so far, nine grandchildren.',
-      'He has worked since the age of twelve, and since March 2001 he has been the founder and director of N.K.S. Vassiliades Ltd, a Limassol company specialising in metal constructions. He is self-taught and tireless. He loves the challenges of the work and keeps looking for new methods to improve and enrich it.',
+      'Kyriakos Vassiliades runs N.K.S. Vassiliades Ltd. He comes from Agia Marina Kelokedaron in Paphos and has lived in Limassol since 1967. He is married to Thekla Kantari Vassiliadou. They have five daughters and, so far, nine grandchildren.',
+      'He has worked since he was twelve and has run his own company since March 2001. He\'s self-taught and he doesn\'t tire. A difficult job makes his day, and he keeps finding new ways to do the work better.',
     ],
     el: [
-      'Ο Κυριάκος Βασιλειάδης, διευθυντής της εταιρείας Ν.Κ.Σ Βασιλειάδη Λτδ, κατάγεται από το χωριό Αγία Μαρίνα Κελοκεδάρων στην Πάφο αλλά διαμένει μόνιμα στη Λεμεσό από το 1967. Είναι νυμφευμένος με τη Θέκλα Κανταρή Βασιλειάδου και έχουν αποκτήσει μαζί πέντε κόρες, οι οποίες τους έχουν χαρίσει, προς το παρόν, εννιά εγγονάκια.',
-      'Εργάζεται από τα δώδεκά του χρόνια και από τον Μάρτιο του 2001 είναι ο ιδρυτής και διευθυντής της εταιρείας Ν.Κ.Σ Βασιλειάδη Λτδ, η οποία ειδικεύεται σε μεταλλικές κατασκευές, με έδρα τη Λεμεσό. Είναι αυτοδίδακτος και ακούραστος επαγγελματίας. Του αρέσουν οι προκλήσεις της δουλειάς και ανακαλύπτει συνεχώς καινούργιες μεθόδους για να βελτιώνει και να εμπλουτίζει την εργασία του.',
+      'Ο Κυριάκος Βασιλειάδης είναι ο διευθυντής της Ν.Κ.Σ Βασιλειάδη Λτδ. Κατάγεται από την Αγία Μαρίνα Κελοκεδάρων στην Πάφο και ζει στη Λεμεσό από το 1967. Είναι παντρεμένος με τη Θέκλα Κανταρή Βασιλειάδου. Έχουν πέντε κόρες και, προς το παρόν, εννιά εγγόνια.',
+      'Δουλεύει από τα δώδεκά του και έχει τη δική του εταιρεία από τον Μάρτιο του 2001. Είναι αυτοδίδακτος και δεν κουράζεται. Μια δύσκολη δουλειά του φτιάχνει τη μέρα, και βρίσκει συνέχεια νέους τρόπους να κάνει τη δουλειά καλύτερα.',
     ],
   },
   workshopTitle: { en: 'The workshop', el: 'Το εργαστήριο' },
-  workshop: { en: 'Our offices and workshop in Limassol: where every piece is cut, bent, welded and finished.', el: 'Τα γραφεία και το εργαστήριό μας στη Λεμεσό: εκεί όπου κάθε κομμάτι κόβεται, λυγίζει, συγκολλάται και φινιρίζεται.' },
+  workshop: { en: 'Our offices and workshop in Limassol. Everything is cut, bent, welded and finished right here.', el: 'Τα γραφεία και το εργαστήριό μας στη Λεμεσό. Εδώ κόβονται, λυγίζουν, κολλιούνται και φινιρίζονται όλα.' },
 };
 
 // logo file names refer to archive/media/clients (processed into public/img/clients)
@@ -355,7 +337,7 @@ export const contactPage = {
   title: { en: 'Contact', el: 'Επικοινωνία' },
   description: { en: 'Contact N.K.S. Vassiliades Ltd in Limassol: Isaia 10, Agios Spyridonas. Phone +357 25 575025, info@nksvasiliades.com.', el: 'Επικοινωνήστε με τη Ν.Κ.Σ Βασιλειάδη Λτδ στη Λεμεσό: Ησαΐα 10, Άγιος Σπυρίδωνας. Τηλ. 25 575025, info@nksvasiliades.com.' },
   headline: { en: ['Let’s make', 'something.'], el: ['Ας φτιάξουμε', 'κάτι μαζί.'] },
-  lede: { en: 'Tell us about your project: a railing, a staircase, a table, a gate.', el: 'Πείτε μας για το έργο σας: κάγκελα, σκάλα, τραπέζι, καγκελόπορτα.' },
+  lede: { en: 'Tell us what you have in mind: a railing, a staircase, a table, a gate. We\'ll take it from there.', el: 'Πείτε μας τι έχετε στο μυαλό σας: κάγκελο, σκάλα, τραπέζι, καγκελόπορτα. Τα υπόλοιπα τα αναλαμβάνουμε εμείς.' },
   visit: { en: 'Visit', el: 'Διεύθυνση' },
   call: { en: 'Call', el: 'Τηλέφωνα' },
   write: { en: 'Write', el: 'Email' },
@@ -379,6 +361,6 @@ export const contactPage = {
 
 export const notFound = {
   title: { en: 'Page not found', el: 'Η σελίδα δεν βρέθηκε' },
-  text: { en: 'This page has moved or no longer exists. The site was rebuilt, so old links may point nowhere.', el: 'Η σελίδα μετακινήθηκε ή δεν υπάρχει πια. Η ιστοσελίδα ανανεώθηκε, οπότε παλιοί σύνδεσμοι ίσως δεν οδηγούν πουθενά.' },
+  text: { en: 'Sorry, this page isn\'t here any more. We rebuilt the site, so a few old links lead nowhere.', el: 'Συγγνώμη, αυτή η σελίδα δεν υπάρχει πια. Φτιάξαμε την ιστοσελίδα από την αρχή, οπότε κάποιοι παλιοί σύνδεσμοι δεν οδηγούν πουθενά.' },
   home: { en: 'Back to the homepage', el: 'Πίσω στην αρχική' },
 };
