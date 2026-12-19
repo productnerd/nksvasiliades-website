@@ -36,9 +36,8 @@ Add `?nomotion=1` to any URL to skip animations, or `?intro=1` to replay the fir
 - Titles in brushed stainless steel: a grey metal gradient clipped to the letters.
 - Technical drawing details: crop marks on photos, FIG. captions, sheet numbers, a ruler timeline, and the footer as a drawing title block.
 - Type: Literata for titles and labels, its italic for phone numbers, emails and addresses (letterhead style); Commissioner for text. All self-hosted, all with Greek.
-- WhatsApp (+357 99 652187, message pre-filled) is the main call to action: pinned top right and the first button in the hero.
+- WhatsApp (+357 99 652187, message pre-filled) is the main call to action: a floating WhatsApp logo bottom right on every page and the first button in the hero.
 - Projects live on one page, each with a sentence or two and its photos; there are no separate project pages.
-- `/type/` (not linked) opens the site with a typeface switcher across the top (five options, all with Greek); the choice holds while browsing. Close it with the ×.
 - Traditional and simple on purpose: plain photo grids, a header that stays put, click a photo to enlarge it. Motion is limited to the first-visit intro, gentle fade-ins and hover states.
 - Motion animates only opacity and transform. Everything respects `prefers-reduced-motion`.
 
