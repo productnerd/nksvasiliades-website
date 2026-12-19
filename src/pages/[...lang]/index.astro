@@ -3,11 +3,12 @@ import Base from '../../layouts/Base.astro';
 import Img from '../../components/Img.astro';
 import Figure from '../../components/Figure.astro';
 import Arrow from '../../components/Arrow.astro';
+import WaIcon from '../../components/WaIcon.astro';
+import HeroStack from '../../components/HeroStack.astro';
 import SectionHead from '../../components/SectionHead.astro';
-import CTA from '../../components/CTA.astro';
 import ProductGrid from '../../components/ProductGrid.astro';
 import { home, products, projects, clients, company, ui } from '../../data/site.js';
-import { langPaths, langOf, href, caps, img, pad } from '../../lib/site.js';
+import { langPaths, langOf, href, caps, img, pad, waHref } from '../../lib/site.js';
 
 export const getStaticPaths = langPaths;
 const lang = langOf(Astro.params.lang);
@@ -20,6 +21,14 @@ const FEATURED = ['Louis Hotels', 'Amathina Luxury Hotels', 'Aphrodite Hills', '
 const logos = FEATURED.map((n) => clients.find((c) => c.name === n)).map((c) => ({ ...c, im: img.clients[c.logo] }));
 const materials = T(home.materials);
 const somfyPicks = [23, 19, 12].map((i) => img.somfy[i]);
+// the stack of prints beside the title, top print first
+const prints = [
+  { im: img.features['spiral-stair'], caption: { en: 'Spiral staircase', el: 'Ελικοειδής σκάλα' } },
+  { im: art[3], caption: { en: 'Sculpture by the sea', el: 'Γλυπτό δίπλα στη θάλασσα' } },
+  { im: img.features['black-gate'], caption: { en: 'Metal gate', el: 'Μεταλλική καγκελόπορτα' } },
+  { im: img.features['shop-display'], caption: { en: 'Shop display', el: 'Βιτρίνα καταστήματος' } },
+  { im: img.features['column-stair'], caption: { en: 'Staircase', el: 'Σκάλα' } },
+].map((p) => ({ im: p.im, caption: p.caption[lang] }));
 
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'LocalBusiness',
@@ -32,7 +41,6 @@ const jsonld = {
 ---
 <Base lang={lang} path="" title={T(home.title)} description={T(home.description)} jsonld={jsonld}>
   <section class="hero">
-    <div class="drafting" aria-hidden="true"></div>
     <div class="wrap hero__grid">
       <div class="hero__text">
         <p class="label" data-reveal>{C(T(home.eyebrow))}</p>
@@ -41,12 +49,11 @@ const jsonld = {
         </h1>
         <p class="lede" data-reveal style="--i:3">{T(home.lede)}</p>
         <div class="hero__ctas" data-reveal style="--i:4">
-          <a class="btn" href={href('projects/', lang)}>{C(T(home.ctaWork))} <Arrow /></a>
-          <a class="btn btn--ghost" href={href('contact/', lang)}>{C(T(ui.quote))}</a>
+          <a class="btn" href={waHref(lang)} target="_blank" rel="noopener"><WaIcon /> {C(T(ui.whatsapp))}</a>
+          <a class="btn btn--ghost" href={href('projects/', lang)}>{C(T(home.ctaWork))} <Arrow /></a>
         </div>
       </div>
-      <Figure class="hero__fig" im={img.features['spiral-stair']} lang={lang} no="01" caption={T(home.heroFig)}
-        meta={company.geo.label} ratio="4 / 5" pos="50% 40%" eager sizes="(max-width: 860px) 92vw, 38vw" />
+      <HeroStack prints={prints} label={T(home.heroStack)} />
     </div>
     <div class="wrap">
       <dl class="specs">
@@ -69,20 +76,19 @@ const jsonld = {
 
   <section class="pad">
     <div class="wrap">
-      <SectionHead no="01" title={C(T(home.sections.make))} link={href('products/', lang)} linkText={C(T(home.sections.makeLink))} />
-      <div class="make__intro">
-        <p class="big" data-reveal>{T(home.statement)}</p>
-      </div>
+      <SectionHead no="01" title={C(T(home.sections.make))} />
+      <p class="big make__statement" data-reveal>{T(home.statement)}</p>
       <ProductGrid lang={lang} cols={3} />
+      <a class="link sec-more" href={href('products/', lang)}>{C(T(home.sections.makeLink))} <Arrow /></a>
     </div>
   </section>
 
   <section class="pad projects-sec">
     <div class="wrap">
-      <SectionHead no="02" title={C(T(home.sections.projects))} link={href('projects/', lang)} linkText={C(T(ui.allProjects))} />
+      <SectionHead no="02" title={C(T(home.sections.projects))} />
       <div class="pgrid">
         {projects.map((p, i) => (
-          <a class:list={['pcard', i < 2 ? 'pcard--half' : 'pcard--third']} href={href(`projects/${p.slug}/`, lang)} data-reveal style={`--i:${i % 3}`}>
+          <a class:list={['pcard', i < 2 ? 'pcard--half' : 'pcard--third']} href={href(`projects/#${p.slug}`, lang)} data-reveal style={`--i:${i % 3}`}>
             <div class="fig__frame">
               <Img im={img[`projects/${p.slug}`][0]} alt={`${p.title[lang]}, ${p.place[lang]}`} sizes="(max-width: 760px) 92vw, 46vw" />
             </div>
@@ -94,6 +100,7 @@ const jsonld = {
           </a>
         ))}
       </div>
+      <a class="link sec-more" href={href('projects/', lang)}>{C(T(ui.allProjects))} <Arrow /></a>
     </div>
   </section>
 
@@ -118,12 +125,13 @@ const jsonld = {
 
   <section class="pad clients-sec">
     <div class="wrap">
-      <SectionHead no="04" title={C(T(home.sections.clients))} link={href('clients/', lang)} linkText={C(T(ui.nav.clients))} />
+      <SectionHead no="04" title={C(T(home.sections.clients))} />
       <p class="lede" data-reveal>{T(home.clients)}</p>
+      <ul class="logo-grid">
+        {logos.map((c, i) => <li class="logo-tile" data-reveal style={`--i:${i % 6}`}><Img im={c.im} alt={c.name} sizes="220px" contain clean ratio="16 / 9" /></li>)}
+      </ul>
+      <a class="link sec-more" href={href('clients/', lang)}>{C(T(home.sections.clientsLink))} <Arrow /></a>
     </div>
-    <ul class="wrap logo-grid">
-      {logos.map((c, i) => <li class="logo-tile" data-reveal style={`--i:${i % 6}`}><Img im={c.im} alt={c.name} sizes="220px" contain clean ratio="16 / 9" /></li>)}
-    </ul>
   </section>
 
   <section class="pad-sm somfy-band">
@@ -139,6 +147,4 @@ const jsonld = {
       </ul>
     </div>
   </section>
-
-  <CTA lang={lang} />
 </Base>

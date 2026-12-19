@@ -3,7 +3,6 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Img from '../../components/Img.astro';
 import SectionHead from '../../components/SectionHead.astro';
-import CTA from '../../components/CTA.astro';
 import { clients, clientsPage, partners } from '../../data/site.js';
 import { langPaths, langOf, href, caps, img, pad } from '../../lib/site.js';
 
@@ -39,5 +38,4 @@ const C = (s) => caps(s, lang);
       ))}
     </div>
   </section>
-  <CTA lang={lang} />
 </Base>

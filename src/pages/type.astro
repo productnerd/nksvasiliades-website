@@ -1,0 +1,62 @@
+---
+// Typeface options for Maria to choose from. Not linked from the site. Each block renders the same
+// samples in one option; "See the whole site" opens the home page in that option (kept while browsing).
+import Base from '../layouts/Base.astro';
+import WaIcon from '../components/WaIcon.astro';
+import Arrow from '../components/Arrow.astro';
+import { home, company, products } from '../data/site.js';
+import { href, caps, waHref } from '../lib/site.js';
+
+const OPTIONS = [
+  { key: 'literata', name: 'Literata', note: 'Sturdy book serif. The current choice.' },
+  { key: 'garamond', name: 'EB Garamond', note: 'Classic old-style serif, the most traditional and bookish.' },
+  { key: 'noto', name: 'Noto Serif Display', note: 'Elegant high-contrast serif, like engraved lettering.' },
+  { key: 'alegreya', name: 'Alegreya', note: 'Warm calligraphic serif with a handmade rhythm.' },
+  { key: 'slab', name: 'Roboto Slab', note: 'Square slab serif, like workshop signage. Contact details in Literata italic.' },
+];
+const el = (s) => caps(s, 'el');
+---
+<Base lang="en" path="type/" title="Typeface options" description="Typeface options for the new site.">
+  <section class="phead">
+    <div class="wrap">
+      <p class="label">Pick a typeface</p>
+      <h1 class="h1 phead__title">Five typefaces, same site.</h1>
+      <div class="phead__row">
+        <p class="lede">All five have full Greek. Each block below shows the hero title, a section title, product names and the contact details. Open any of them as the whole site: the choice stays while you browse, until you pick another.</p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap typeopts">
+    {OPTIONS.map((o, i) => (
+      <article class="typeopt" data-type={o.key}>
+        <header class="typeopt__head">
+          <span class="mono">Option {i + 1}</span>
+          <h2 class="typeopt__name">{o.name}</h2>
+          <p class="typeopt__note">{o.note}</p>
+          <a class="btn btn--ghost btn--sm" href={`${href('', 'en')}?type=${o.key}`}>See the whole site <Arrow /></a>
+        </header>
+        <div class="typeopt__body">
+          <p class="label">{home.eyebrow.en}</p>
+          <p class="display typeopt__hero">{home.headline.en.map((l) => <span class="ln"><span>{l}</span></span>)}</p>
+          <p class="display typeopt__hero typeopt__hero--el" lang="el">{home.headline.el.map((l) => <span class="ln"><span>{el(l)}</span></span>)}</p>
+          <div class="typeopt__row">
+            <p class="h2"><span class="ln"><span>{home.sections.make.en}</span></span></p>
+            <p class="h2" lang="el"><span class="ln"><span>{el(home.sections.make.el)}</span></span></p>
+          </div>
+          <ul class="typeopt__products">
+            {products.slice(0, 4).map((p) => <li class="h3">{p.en}<br /><span lang="el">{el(p.el)}</span></li>)}
+          </ul>
+          <div class="typeopt__contact">
+            {company.phones.map((p) => <span>{p.display}</span>)}
+            <span>{company.email}</span>
+            <span lang="el">{company.address.el[0]}</span>
+          </div>
+          <p class="typeopt__ctas">
+            <a class="btn" href={waHref('en')} target="_blank" rel="noopener"><WaIcon /> Contact us on WhatsApp</a>
+            <span class="mono">Products · Projects · About · Clients · Contact</span>
+          </p>
+        </div>
+      </article>
+    ))}
+  </section>
+</Base>

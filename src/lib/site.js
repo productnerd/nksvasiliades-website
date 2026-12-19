@@ -1,4 +1,5 @@
 import images from '../data/images.json';
+import { company } from '../data/site.js';
 
 export const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
@@ -24,3 +25,6 @@ export const sheetOf = (path) => {
   return String(i + 1).padStart(2, '0');
 };
 export const pad = (n) => String(n).padStart(2, '0');
+
+/** WhatsApp chat with the business, message pre-filled in the page's language. */
+export const waHref = (lang) => `https://wa.me/${company.whatsapp.number}?text=${encodeURIComponent(company.whatsapp.message[lang])}`;

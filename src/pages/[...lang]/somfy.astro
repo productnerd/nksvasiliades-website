@@ -4,7 +4,6 @@ import PageHead from '../../components/PageHead.astro';
 import Img from '../../components/Img.astro';
 import Arrow from '../../components/Arrow.astro';
 import SectionHead from '../../components/SectionHead.astro';
-import CTA from '../../components/CTA.astro';
 import { somfyPage, home } from '../../data/site.js';
 import { langPaths, langOf, href, asset, caps, img, imgSrc, pad } from '../../lib/site.js';
 
@@ -54,5 +53,4 @@ const docs = img.docs;
       ))}
     </ul>
   </section>
-  <CTA lang={lang} />
 </Base>

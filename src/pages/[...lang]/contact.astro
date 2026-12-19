@@ -2,8 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Arrow from '../../components/Arrow.astro';
-import { company, contactPage } from '../../data/site.js';
-import { langPaths, langOf, href, caps } from '../../lib/site.js';
+import WaIcon from '../../components/WaIcon.astro';
+import { company, contactPage, ui } from '../../data/site.js';
+import { langPaths, langOf, href, caps, waHref } from '../../lib/site.js';
 
 export const getStaticPaths = langPaths;
 const lang = langOf(Astro.params.lang);
@@ -20,6 +21,8 @@ const open = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
     lines={T(contactPage.headline).map(C)} lede={T(contactPage.lede)} />
 
   <section class="wrap pad-sm contact">
+    <div class="contact__side">
+    <a class="btn contact__wa" href={waHref(lang)} target="_blank" rel="noopener" data-reveal><WaIcon /> {C(T(ui.whatsapp))}</a>
     <dl class="contact__details">
       <div data-reveal><dt class="mono">01 · {T(contactPage.visit)}</dt><dd>{company.address[lang].map((l) => <>{l}<br /></>)}</dd></div>
       <div data-reveal style="--i:1"><dt class="mono">02 · {T(contactPage.call)}</dt>
@@ -27,6 +30,7 @@ const open = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
       <div data-reveal style="--i:2"><dt class="mono">03 · {T(contactPage.write)}</dt><dd><a href={`mailto:${company.email}`}>{company.email}</a></dd></div>
       <div data-reveal style="--i:3"><dt class="mono">04 · {T(contactPage.fax)}</dt><dd>{company.fax}</dd></div>
     </dl>
+    </div>
 
     <form class="form" data-mailto={company.email} data-subject={T(f.subject)} data-reveal style="--i:1">
       <h2 class="h3">{C(T(f.title))}</h2>

@@ -4,7 +4,6 @@ import PageHead from '../../../components/PageHead.astro';
 import Img from '../../../components/Img.astro';
 import Gallery from '../../../components/Gallery.astro';
 import Arrow from '../../../components/Arrow.astro';
-import CTA from '../../../components/CTA.astro';
 import { products, productsPage, ui } from '../../../data/site.js';
 import { langOf, href, caps, img, pad } from '../../../lib/site.js';
 
@@ -39,5 +38,4 @@ const photos = set.slice(1);
     </a>
     <a class="link" href={href('products/', lang)}>{C(T(ui.allProducts))}</a>
   </nav>
-  <CTA lang={lang} />
 </Base>

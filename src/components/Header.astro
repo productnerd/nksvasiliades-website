@@ -1,12 +1,11 @@
 ---
-import Arrow from './Arrow.astro';
+import WaIcon from './WaIcon.astro';
 import { ui, company } from '../data/site.js';
-import { href, asset, caps, pad } from '../lib/site.js';
+import { href, asset, caps, pad, waHref } from '../lib/site.js';
 const { lang, path } = Astro.props;
 const items = ['products', 'projects', 'about', 'clients', 'somfy', 'contact'].map((k) => ({
   key: k, text: ui.nav[k][lang], href: href(`${k}/`, lang), current: path.startsWith(`${k}/`),
 }));
-const other = lang === 'el' ? 'en' : 'el';
 ---
 <header class="head" data-head>
   <div class="wrap head__in">
@@ -21,10 +20,12 @@ const other = lang === 'el' ? 'en' : 'el';
       <i>/</i>
       {lang === 'el' ? <span aria-current="true">ΕΛ</span> : <a href={href(path, 'el')} hreflang="el" lang="el">ΕΛ</a>}
     </div>
-    <a class="btn btn--sm head__cta" href={href('contact/', lang)}>{caps(ui.quote[lang], lang)} <Arrow /></a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" data-burger>
       <span></span><span></span><b class="sr">{ui.menu[lang]}</b>
     </button>
+    <a class="wa-btn" href={waHref(lang)} target="_blank" rel="noopener" aria-label={ui.whatsapp[lang]}>
+      <WaIcon size={18} /><span>WhatsApp</span>
+    </a>
   </div>
 </header>
 <div class="drawer" id="drawer" data-drawer>

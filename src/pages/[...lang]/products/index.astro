@@ -2,7 +2,6 @@
 import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
 import ProductGrid from '../../../components/ProductGrid.astro';
-import CTA from '../../../components/CTA.astro';
 import { products, productsPage } from '../../../data/site.js';
 import { langPaths, langOf, href, caps, pad } from '../../../lib/site.js';
 
@@ -28,5 +27,4 @@ const C = (s) => caps(s, lang);
   <section class="pad wrap">
     <ProductGrid lang={lang} heading="h2" />
   </section>
-  <CTA lang={lang} />
 </Base>

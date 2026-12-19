@@ -69,6 +69,40 @@ function runIntro() {
 
 runIntro().then(startReveals);
 
+/* ── hero: a stack of prints; every few seconds the top one is lifted and tucked under ── */
+const stack = $('[data-stack]');
+if (stack) {
+  const SLOTS = [[0, 0, -2], [20, -16, 3.5], [-18, -26, -5.5], [28, -36, 6.5], [-8, -44, -1.5]]; // as in HeroStack.astro
+  let order = $$('[data-print]', stack);
+  const place = (el, k) => {
+    const [x, y, r] = SLOTS[k];
+    el.style.setProperty('--x', `${x}px`); el.style.setProperty('--y', `${y}px`);
+    el.style.setProperty('--r', `${r}deg`); el.style.setProperty('--k', k);
+    el.style.zIndex = String(order.length - k);
+  };
+  const cycle = () => {
+    const top = order[0];
+    top.classList.add('is-out');
+    setTimeout(() => {
+      order = [...order.slice(1), top];
+      order.forEach(place);
+      top.classList.remove('is-out');
+    }, 650);
+  };
+  let timer = 0, onScreen = true;
+  const run = () => {
+    clearInterval(timer);
+    if (!reduce && onScreen && !document.hidden && stack.classList.contains('is-dealt')) timer = setInterval(cycle, 4200);
+  };
+  new MutationObserver(() => {
+    if (stack.classList.contains('is-in') && !stack.classList.contains('is-dealt')) {
+      setTimeout(() => { stack.classList.add('is-dealt'); run(); }, 1700);
+    }
+  }).observe(stack, { attributes: true, attributeFilter: ['class'] });
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; run(); }).observe(stack);
+  document.addEventListener('visibilitychange', run);
+}
+
 /* ── mobile drawer ────────────────────────────────────────── */
 const burger = $('[data-burger]');
 const setMenu = (open) => {

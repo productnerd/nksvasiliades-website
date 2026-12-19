@@ -12,9 +12,9 @@ const old = {
     'products-view/protective': 'products/protective', 'products-view/staircasе': 'products/staircases',
     'products-view/works-of-art': 'products/works-of-art', 'products-view/stainless-steel-rail-with-glass': 'products/glass-railings',
     'products-view/eum-iure-reprehenderit': 'products/brackets',
-    'portfolio/modern-house-in-anthoupoli': 'projects/anthoupoli', 'portfolio/modern-residence-in-latsia': 'projects/latsia',
-    'portfolio/piano-gallery-in-nicosia': 'projects/piano-gallery-nicosia', 'portfolio/house-in-trachoni': 'projects/trachoni',
-    'portfolio/modern-residence-in-ekali': 'projects/ekali',
+    'portfolio/modern-house-in-anthoupoli': 'projects/#anthoupoli', 'portfolio/modern-residence-in-latsia': 'projects/#latsia',
+    'portfolio/piano-gallery-in-nicosia': 'projects/#piano-gallery-nicosia', 'portfolio/house-in-trachoni': 'projects/#trachoni',
+    'portfolio/modern-residence-in-ekali': 'projects/#ekali',
   },
   el: {
     'υπηρεσίες': 'products', 'η-εταιρεία': 'about', 'η-εταιρεία/τα-γραφεια-μασ': 'about', 'portfolio-gr': 'projects',
@@ -26,12 +26,12 @@ const old = {
     'products-view/προστατευτικα': 'products/protective', 'products-view/σκαλεσ': 'products/staircases',
     'products-view/εργα-τεχνη': 'products/works-of-art', 'products-view/καγγελα-απο-ανοξειδωτο-χαλυβα-και-γυα': 'products/glass-railings',
     'products-view/διαφορα-πρακεττα': 'products/brackets',
-    'portfolio-el/μοντέρνα-κατοικία-στην-ανθούπολη': 'projects/anthoupoli', 'portfolio-el/μοντέρνα-κατοικία-στα-λατσιά': 'projects/latsia',
-    'portfolio-el/γκαλερι-πιάνου-στην-λευκωσία': 'projects/piano-gallery-nicosia', 'portfolio-el/οικία-στο-τραχώνι': 'projects/trachoni',
-    'portfolio-el/μοντέρνα-κατοικία-στην-εκάλη': 'projects/ekali',
+    'portfolio-el/μοντέρνα-κατοικία-στην-ανθούπολη': 'projects/#anthoupoli', 'portfolio-el/μοντέρνα-κατοικία-στα-λατσιά': 'projects/#latsia',
+    'portfolio-el/γκαλερι-πιάνου-στην-λευκωσία': 'projects/#piano-gallery-nicosia', 'portfolio-el/οικία-στο-τραχώνι': 'projects/#trachoni',
+    'portfolio-el/μοντέρνα-κατοικία-στην-εκάλη': 'projects/#ekali',
   },
 };
-const slash = (p) => (p ? `${p}/` : '');
+const slash = (p) => (!p || p.includes('#') ? p : `${p}/`);
 const base = (process.env.BASE_PATH || '').replace(/\/$/, ''); // Astro prefixes sources with the base, not destinations
 const redirects = Object.fromEntries([
   ...Object.entries(old.en).map(([from, to]) => [`/en/${slash(from)}`, `${base}/${slash(to)}`]),

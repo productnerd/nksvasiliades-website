@@ -11,6 +11,12 @@ export const company = {
     { label: { en: 'Mobile', el: 'Κινητό' }, display: '+357 99 652187', tel: '+35799652187' },
   ],
   fax: '+357 25 578970',
+  // WhatsApp on the mobile number; the message is pre-filled in the visitor's language
+  whatsapp: {
+    number: '35799652187',
+    display: '+357 99 652187',
+    message: { en: 'Hello, I am contacting you from your website.', el: 'Γεια σας, επικοινωνώ μαζί σας από την ιστοσελίδα σας.' },
+  },
   address: {
     en: ['Isaia 10, Agios Spyridonas', '3048 Limassol, Cyprus'],
     el: ['Ησαΐα 10, Άγιος Σπυρίδωνας', '3048 Λεμεσός, Κύπρος'],
@@ -28,7 +34,7 @@ export const ui = {
     somfy: { en: 'Somfy', el: 'Somfy' },
     contact: { en: 'Contact', el: 'Επικοινωνία' },
   },
-  quote: { en: 'Get a quote', el: 'Ζητήστε προσφορά' },
+  whatsapp: { en: 'Contact us on WhatsApp', el: 'Επικοινωνήστε στο WhatsApp' },
   menu: { en: 'Menu', el: 'Μενού' },
   close: { en: 'Close', el: 'Κλείσιμο' },
   skip: { en: 'Skip to content', el: 'Μετάβαση στο περιεχόμενο' },
@@ -63,7 +69,7 @@ export const home = {
     el: 'Κάγκελα, σκάλες, πόρτες, έπιπλα και έργα τέχνης, σχεδιασμένα μαζί σας και κατασκευασμένα στο οικογενειακό μας εργαστήριο στη Λεμεσό. Για σπίτια, καταστήματα και δημόσιους χώρους σε όλη την Κύπρο και στο εξωτερικό.',
   },
   ctaWork: { en: 'See our work', el: 'Δείτε τη δουλειά μας' },
-  heroFig: { en: 'Spiral staircase', el: 'Ελικοειδής σκάλα' },
+  heroStack: { en: 'Photos of our work', el: 'Φωτογραφίες από τη δουλειά μας' },
   specs: [
     { value: '40+', label: { en: 'years working in metal', el: 'χρόνια στις μεταλλικές κατασκευές' } },
     { value: '2001', label: { en: 'N.K.S. Vassiliades Ltd founded', el: 'ίδρυση της Ν.Κ.Σ Βασιλειάδη Λτδ' } },
@@ -78,6 +84,7 @@ export const home = {
   sections: {
     make: { en: 'What we make', el: 'Τι κατασκευάζουμε' },
     makeLink: { en: 'All 11 product lines', el: 'Και οι 11 κατηγορίες' },
+    clientsLink: { en: 'All clients and partners', el: 'Όλοι οι πελάτες και συνεργάτες' },
     projects: { en: 'Selected projects', el: 'Επιλεγμένα έργα' },
     art: { en: 'Works of art', el: 'Έργα τέχνης' },
     clients: { en: 'Trusted by', el: 'Μας εμπιστεύονται' },
@@ -100,14 +107,6 @@ export const home = {
   somfy: {
     en: 'We fit French-made Somfy motors for swinging gates, sliding gates and barriers, with remotes, keypads and accessories.',
     el: 'Τοποθετούμε γαλλικούς μηχανισμούς Somfy για ανοιγόμενες και συρόμενες καγκελόπορτες και μπάρες, με τηλεχειριστήρια, πληκτρολόγια και αξεσουάρ.',
-  },
-  cta: {
-    title: { en: 'Have something in mind?', el: 'Έχετε κάτι στο μυαλό σας;' },
-    text: {
-      en: 'Tell us what you would like to build and we will make it to measure.',
-      el: 'Πείτε μας τι θα θέλατε να κατασκευάσουμε και θα το φτιάξουμε στα μέτρα σας.',
-    },
-    button: { en: 'Contact us', el: 'Επικοινωνήστε μαζί μας' },
   },
 };
 
@@ -158,30 +157,28 @@ export const projects = [
     title: { en: 'Modern house', el: 'Μοντέρνα κατοικία' }, place: { en: 'Anthoupoli', el: 'Ανθούπολη' },
     tags: { en: ['Bridge', 'Staircase', 'Canopy'], el: ['Γέφυρα', 'Σκάλα', 'Στέγαστρο'] },
     text: {
-      en: ['An internal bridge with a stainless steel frame, guarded by stainless steel tube railings with a wooden handrail. The bridge joins the central staircase to the upper floor. The staircase is stainless steel too, with safety glass treads.',
-        'Outside, a canopy of metal tube with canvas on top. Part of the roof is also built from steel IPE beams.'],
-      el: ['Εσωτερική γέφυρα με σκελετό από ανοξείδωτο χάλυβα και προστατευτικά κάγκελα με ανοξείδωτους σωλήνες και χειρολαβή από ξύλο. Η γέφυρα ενώνεται με την κεντρική σκάλα προς τον όροφο, κατασκευασμένη επίσης από ανοξείδωτα υλικά, με σκαλοπάτια από γυαλί ασφαλείας.',
-        'Εξωτερικό στέγαστρο με μεταλλικά στοιχεία και καραβόπανο από πάνω. Επίσης ένα μέρος της στέγης είναι κατασκευασμένο από μεταλλικά στοιχεία (IPE).'],
+      en: 'An internal bridge on a stainless steel frame, with tube railings and a wooden handrail, joins the central staircase of stainless steel and safety-glass treads. Outside, a canopy of metal tube and canvas.',
+      el: 'Εσωτερική γέφυρα με σκελετό από ανοξείδωτο χάλυβα, κάγκελα με ανοξείδωτους σωλήνες και ξύλινη χειρολαβή, που ενώνεται με την κεντρική σκάλα από ανοξείδωτο με σκαλοπάτια από γυαλί ασφαλείας. Εξωτερικά, στέγαστρο από μεταλλικά στοιχεία και καραβόπανο.',
     } },
   { slug: 'latsia', from: 'modern-residence-in-latsia',
     title: { en: 'Modern residence', el: 'Μοντέρνα κατοικία' }, place: { en: 'Latsia', el: 'Λατσιά' },
     tags: { en: ['Glass railings', 'Canopy', 'Barbecue'], el: ['Κάγκελα με γυαλί', 'Στέγαστρο', 'Ψησταριά'] },
     text: {
-      en: ['Modern railings with a stainless steel handrail and safety glass.', 'A canopy on stainless steel posts with canvas on top, and a modern stainless steel barbecue with an extractor hood above.'],
-      el: ['Μοντέρνα κάγκελα με χειρολαβή από ανοξείδωτο χάλυβα και γυαλί ασφαλείας.', 'Επίσης στέγαστρο με πασσάλους από ανοξείδωτο χάλυβα και καραβόπανο από πάνω, και μοντέρνα ψησταριά από ανοξείδωτο χάλυβα με εξαερισμό από πάνω.'],
+      en: 'Modern railings with a stainless steel handrail and safety glass. A canopy on stainless steel posts with canvas on top, and a stainless steel barbecue with an extractor hood.',
+      el: 'Μοντέρνα κάγκελα με χειρολαβή από ανοξείδωτο χάλυβα και γυαλί ασφαλείας. Στέγαστρο με πασσάλους από ανοξείδωτο και καραβόπανο, και ψησταριά από ανοξείδωτο χάλυβα με εξαερισμό.',
     } },
   { slug: 'piano-gallery-nicosia', from: 'piano-gallery-in-nicosia',
     title: { en: 'Piano gallery', el: 'Γκαλερί πιάνου' }, place: { en: 'Nicosia', el: 'Λευκωσία' },
     tags: { en: ['Staircase railings'], el: ['Κάγκελα σκάλας'] },
-    text: { en: ['Modern-line metal railings for the staircase.'], el: ['Μεταλλικά κάγκελα σκάλας μοντέρνας γραμμής.'] } },
+    text: { en: 'Modern-line metal railings for the staircase.', el: 'Μεταλλικά κάγκελα σκάλας μοντέρνας γραμμής.' } },
   { slug: 'ekali', from: 'modern-residence-in-ekali',
     title: { en: 'Modern residence', el: 'Μοντέρνα κατοικία' }, place: { en: 'Ekali', el: 'Εκάλη' },
     tags: { en: ['Metal railings', 'Wire mesh'], el: ['Μεταλλικά κάγκελα', 'Πλέγμα'] },
-    text: { en: ['Modern metal railings with stainless steel wire mesh.'], el: ['Μοντέρνα μεταλλικά κάγκελα με πλέγμα από ανοξείδωτο χάλυβα.'] } },
+    text: { en: 'Modern metal railings with stainless steel wire mesh.', el: 'Μοντέρνα μεταλλικά κάγκελα με πλέγμα από ανοξείδωτο χάλυβα.' } },
   { slug: 'trachoni', from: 'house-in-trachoni',
     title: { en: 'House', el: 'Οικία' }, place: { en: 'Trachoni', el: 'Τραχώνι' },
     tags: { en: ['Railings', 'Gates', 'Somfy'], el: ['Κάγκελα', 'Καγκελόπορτες', 'Somfy'] },
-    text: { en: ['Exterior stainless steel railings, with Somfy motors for the swinging gates.'], el: ['Εξωτερικά κάγκελα από ανοξείδωτο χάλυβα, με μηχανισμούς Somfy για ανοιγόμενες καγκελόπορτες.'] } },
+    text: { en: 'Exterior stainless steel railings, with Somfy motors for the swinging gates.', el: 'Εξωτερικά κάγκελα από ανοξείδωτο χάλυβα, με μηχανισμούς Somfy για ανοιγόμενες καγκελόπορτες.' } },
 ];
 
 export const projectsPage = {

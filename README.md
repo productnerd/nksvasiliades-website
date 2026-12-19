@@ -22,7 +22,7 @@ Add `?nomotion=1` to any URL to skip animations, or `?intro=1` to replay the fir
 | `src/pages/[...lang]/` | One file per page; each builds twice (EN and EL) |
 | `src/components/` | Header, footer title block, intro, gallery, lightbox, image with placeholder |
 | `src/styles/global.css` | Design tokens, layout, every component style |
-| `src/scripts/motion.js` | Intro, scroll fade-ins, mobile menu, photo lightbox, map, contact form |
+| `src/scripts/motion.js` | Intro, scroll fade-ins, the hero's stack of prints, mobile menu, photo lightbox, map, contact form |
 | `src/content/privacy.*.md` | Privacy policy |
 | `public/img/` | Web images (WebP), made by `npm run images` |
 | `public/docs/` | Somfy catalogues and data sheets (PDF) |
@@ -36,6 +36,9 @@ Add `?nomotion=1` to any URL to skip animations, or `?intro=1` to replay the fir
 - Titles in brushed stainless steel: a grey metal gradient clipped to the letters.
 - Technical drawing details: crop marks on photos, FIG. captions, sheet numbers, a ruler timeline, and the footer as a drawing title block.
 - Type: Literata for titles and labels, its italic for phone numbers, emails and addresses (letterhead style); Commissioner for text. All self-hosted, all with Greek.
+- WhatsApp (+357 99 652187, message pre-filled) is the main call to action: pinned top right and the first button in the hero.
+- Projects live on one page, each with a sentence or two and its photos; there are no separate project pages.
+- `/type/` (not linked) compares five typefaces; `?type=garamond` (or noto, alegreya, slab) previews the whole site in one, `?type=literata` resets.
 - Traditional and simple on purpose: plain photo grids, a header that stays put, click a photo to enlarge it. Motion is limited to the first-visit intro, gentle fade-ins and hover states.
 - Motion animates only opacity and transform. Everything respects `prefers-reduced-motion`.
 
