@@ -1,0 +1,25 @@
+---
+// A spiral staircase drawn in elevation, like a workshop drawing. Treads in front are solid, those behind dashed.
+const { label = '' } = Astro.props;
+const cx = 150, R = 112, N = 20, top = 70, dy = 25;
+const treads = Array.from({ length: N }, (_, i) => {
+  const a = (i * 24 * Math.PI) / 180;
+  return { x: cx + R * Math.cos(a), y: top + i * dy, front: Math.sin(a) >= 0 };
+});
+const rail = treads.map((t) => `${t.x.toFixed(1)},${(t.y - 34).toFixed(1)}`).join(' ');
+const bottom = top + (N - 1) * dy;
+---
+<svg class="drawing" viewBox="0 0 300 640" aria-hidden="true" fill="none" stroke="currentColor">
+  <line x1={cx} y1="20" x2={cx} y2={bottom + 40} stroke-width="2.2" />
+  {treads.map((t) => <line x1={cx} y1={t.y} x2={t.x} y2={t.y} stroke-width={t.front ? 1.6 : 1} stroke-dasharray={t.front ? undefined : '4 4'} />)}
+  {treads.map((t) => <line x1={t.x} y1={t.y} x2={t.x} y2={t.y - 34} stroke-width=".8" opacity=".7" />)}
+  <polyline points={rail} stroke-width="1.4" />
+  <line x1="40" y1={bottom + 40} x2="260" y2={bottom + 40} stroke-width="1.4" />
+  <g stroke-width=".8" opacity=".8">
+    <line x1="18" y1={top} x2="18" y2={bottom} />
+    <line x1="12" y1={top} x2="24" y2={top} /><line x1="12" y1={bottom} x2="24" y2={bottom} />
+    <line x1={cx - R} y1={bottom + 62} x2={cx + R} y2={bottom + 62} />
+    <line x1={cx - R} y1={bottom + 56} x2={cx - R} y2={bottom + 68} /><line x1={cx + R} y1={bottom + 56} x2={cx + R} y2={bottom + 68} />
+  </g>
+  <text x={cx} y={bottom + 86} text-anchor="middle" fill="currentColor" stroke="none" class="drawing__label">{label}</text>
+</svg>

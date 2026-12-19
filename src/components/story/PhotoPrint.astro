@@ -1,0 +1,8 @@
+---
+// A photo as a physical print: white border, a soft shadow and a slight angle.
+import Img from '../Img.astro';
+const { im, r = 0, alt = '', sizes = '30vw', ratio, class: cls, style = '' } = Astro.props;
+---
+<figure class:list={['pprint', cls]} style={`--r:${r}deg;${style}`} data-reveal>
+  <div class="print__paper"><Img im={im} alt={alt} sizes={sizes} ratio={ratio} clean /></div>
+</figure>

@@ -1,0 +1,15 @@
+---
+// A 1967 Limassol postmark with cancellation waves.
+const { place, year } = Astro.props;
+const id = `pm-${Math.random().toString(36).slice(2, 8)}`;
+---
+<svg class="drawing postmark" viewBox="0 0 420 200" aria-hidden="true" fill="none" stroke="currentColor">
+  <defs><path id={id} d="M100 100 m -66 0 a 66 66 0 1 1 132 0 a 66 66 0 1 1 -132 0" /></defs>
+  <circle cx="100" cy="100" r="88" stroke-width="2" />
+  <circle cx="100" cy="100" r="56" stroke-width="1.2" />
+  <text class="postmark__ring" fill="currentColor" stroke="none"><textPath href={`#${id}`} startOffset="0">{place} · {place} · </textPath></text>
+  <text x="100" y="112" text-anchor="middle" class="postmark__year" fill="currentColor" stroke="none">{year}</text>
+  <g stroke-width="2.2">
+    {[0, 1, 2, 3, 4].map((i) => <path d={`M190 ${52 + i * 24} q22 -14 44 0 t44 0 t44 0 t44 0 t44 0`} />)}
+  </g>
+</svg>

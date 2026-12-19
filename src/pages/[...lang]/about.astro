@@ -1,66 +1,132 @@
 ---
+// Our story: the founder's life as chapters down a timeline, with prints, drawings and a stamp.
 import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/PageHead.astro';
-import Figure from '../../components/Figure.astro';
+import Img from '../../components/Img.astro';
 import Gallery from '../../components/Gallery.astro';
 import Arrow from '../../components/Arrow.astro';
 import SectionHead from '../../components/SectionHead.astro';
-import { about, home, products, ui } from '../../data/site.js';
+import PhotoPrint from '../../components/story/PhotoPrint.astro';
+import SpiralDrawing from '../../components/story/SpiralDrawing.astro';
+import RouteMap from '../../components/story/RouteMap.astro';
+import Postmark from '../../components/story/Postmark.astro';
+import Stamp from '../../components/story/Stamp.astro';
+import { about, home, products, ui, company } from '../../data/site.js';
 import { langPaths, langOf, href, caps, img, pad } from '../../lib/site.js';
 
 export const getStaticPaths = langPaths;
 const lang = langOf(Astro.params.lang);
 const T = (o) => o[lang];
 const C = (s) => caps(s, lang);
-const shop = img.workshop;
 const L = (en, el) => (lang === 'el' ? el : en);
+const shop = img.workshop;
+const heritage = img.heritage;
+const art = img['products/works-of-art'];
+const when = (c) => (typeof c.when === 'string' ? c.when : c.when[lang]);
+// the four public works: photos only where we know which work stands there, otherwise the logo on a print
+const examples = [
+  { place: home.artPlaces[0], im: art[3] },
+  { place: home.artPlaces[1], im: art[30] },
+  { place: home.artPlaces[2], im: null },
+  { place: home.artPlaces[3], im: null },
+];
 ---
-<Base lang={lang} path="about/" title={T(about.title)} description={T(about.description)} image={shop[1]}>
-  <PageHead lang={lang} sheet="04" crumbs={[{ href: href('', lang), text: 'N.K.S.' }, { text: T(about.title) }]}
-    lines={[C(T(about.opening))]} />
-
-  <section class="wrap pad-sm story">
-    <div class="prose story__prose" data-reveal>{T(about.story).map((p) => <p>{p}</p>)}</div>
+<Base lang={lang} path="about/" title={T(about.title)} description={T(about.description)} image={heritage[0]}>
+  <section class="shero">
+    <div class="wrap shero__grid">
+      <div class="shero__text">
+        <p class="label" data-reveal>{C(T(about.kicker))}</p>
+        <h1 class="h1 shero__title" data-lines><span class="ln"><span>{C(T(about.opening))}</span></span></h1>
+        <p class="lede" data-reveal style="--i:2">{L('From a village in Paphos to a family workshop in Limassol: more than forty years of working metal, with meraki and philotimo.', 'Από ένα χωριό της Πάφου σε ένα οικογενειακό εργαστήριο στη Λεμεσό: πάνω από σαράντα χρόνια στο μέταλλο, με μεράκι και φιλότιμο.')}</p>
+      </div>
+      <div class="shero__art" aria-hidden="true">
+        <div class="shero__drawing" data-reveal="fade"><SpiralDrawing label={L('FIG. A · SPIRAL STAIR, ELEVATION', 'ΕΙΚ. Α · ΕΛΙΚΟΕΙΔΗΣ ΣΚΑΛΑ, ΟΨΗ')} /></div>
+        <PhotoPrint class="shero__p1" im={heritage[0]} r={-4} sizes="(max-width: 860px) 60vw, 26vw" />
+        <PhotoPrint class="shero__p2" im={heritage[2]} r={5} sizes="(max-width: 860px) 44vw, 18vw" />
+        <div class="shero__stamp" data-reveal="fade"><Stamp text={T(about.stamp)} /></div>
+      </div>
+    </div>
   </section>
 
-  <section class="wrap pad-sm">
-    <ol class="ruler" aria-label={L('Timeline', 'Χρονολόγιο')}>
-      {about.timeline.map((t, i) => (
-        <li class="ruler__tick" data-reveal style={`--i:${i}`}>
-          <span class="ruler__when">{C(t.when[lang])}</span>
-          <span class="ruler__what">{t.what[lang]}</span>
-        </li>
-      ))}
-    </ol>
+  <section class="wrap chapters" aria-label={L('Timeline', 'Χρονολόγιο')}>
+    {about.chapters.map((c, i) => (
+      <article class:list={['chapter', `chapter--${i + 1}`]}>
+        <div class="chapter__when" data-reveal>
+          <span class:list={['chapter__num', { 'chapter__num--word': typeof c.when !== 'string' }]}>{C(when(c))}</span>
+          {c.unit[lang] && <span class="mono">{c.unit[lang]}</span>}
+        </div>
+        <div class="chapter__text" data-reveal style="--i:1">
+          <h2 class="h3">{C(c.title[lang])}</h2>
+          <p>{c.text[lang]}</p>
+        </div>
+        <div class="chapter__visual">
+          {i === 0 && <div data-reveal="fade"><RouteMap from={T(about.route.from)} fromNote={T(about.route.fromNote)} to={T(about.route.to)} /></div>}
+          {i === 1 && <div data-reveal="fade" class="chapter__postmark"><Postmark place={C(T(about.route.to)).toUpperCase()} year="1967" /></div>}
+          {i === 2 && (
+            <div class="chapter__pair">
+              <PhotoPrint im={heritage[1]} r={-3} sizes="(max-width: 860px) 60vw, 24vw" />
+              <PhotoPrint im={heritage[3]} r={4} sizes="(max-width: 860px) 40vw, 16vw" />
+            </div>
+          )}
+          {i === 3 && (
+            <div class="chapter__plate-wrap">
+              <div class="plate" data-reveal>
+                <span class="plate__rivet"></span><span class="plate__rivet"></span><span class="plate__rivet"></span><span class="plate__rivet"></span>
+                <span class="plate__name">{C(company[lang])}</span>
+                <span class="plate__sub">{L('Est. 2001 · Limassol', 'Από το 2001 · Λεμεσός')}</span>
+              </div>
+              <PhotoPrint class="chapter__shop" im={shop[0]} r={3} sizes="(max-width: 860px) 70vw, 28vw" />
+            </div>
+          )}
+          {i === 4 && (
+            <div class="chapter__trio">
+              <PhotoPrint im={art[23]} r={-4} sizes="(max-width: 860px) 46vw, 18vw" />
+              <PhotoPrint im={art[32]} r={3} sizes="(max-width: 860px) 46vw, 18vw" />
+              <PhotoPrint im={art[46]} r={-2} sizes="(max-width: 860px) 46vw, 18vw" />
+            </div>
+          )}
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="wrap squote">
+    <blockquote data-reveal>
+      <p>{T(about.quote)}</p>
+      <footer class="mono">{C(company[lang])}</footer>
+    </blockquote>
   </section>
 
   <section class="pad">
-    <div class="wrap director">
+    <div class="wrap">
       <SectionHead no="01" title={C(T(about.directorTitle))} />
       <div class="director__grid">
-        <Figure class="director__fig" im={img.about[0]} lang={lang} no="01" caption={L('Kyriakos Vassiliades', 'Κυριάκος Βασιλειάδης')} ratio="338 / 454" sizes="340px" />
+        <PhotoPrint class="director__print" im={img.about[0]} r={-2.5} alt={L('Kyriakos Vassiliades', 'Κυριάκος Βασιλειάδης')} ratio="338 / 454" sizes="340px" />
         <div class="prose director__text" data-reveal>{T(about.director).map((p) => <p>{p}</p>)}</div>
       </div>
     </div>
   </section>
 
-
   <section class="pad-sm">
     <div class="wrap">
       <SectionHead no="02" title={C(T(about.workshopTitle))} />
       <p class="lede workshop__lede" data-reveal>{T(about.workshop)}</p>
-      <Gallery items={shop} lang={lang} label={T(about.workshopTitle)} />
+      <Gallery items={shop.slice(1)} lang={lang} label={T(about.workshopTitle)} />
     </div>
   </section>
 
   <section class="pad">
     <div class="wrap">
-      <SectionHead no="03" title={C(T(home.sections.art))} />
-      <ol class="art__places art__places--wide">
-        {home.artPlaces.map((pl, i) => (
-          <li data-reveal style={`--i:${i}`}><span class="mono">{pad(i + 1)}</span>{pl[lang]}</li>
+      <SectionHead no="03" title={C(T(about.examplesTitle))} />
+      <ul class="examples">
+        {examples.map((ex, i) => (
+          <li class="example" data-reveal style={`--i:${i}`}>
+            {ex.im
+              ? <PhotoPrint im={ex.im} r={i % 2 ? 2.5 : -2.5} ratio="4 / 5" sizes="(max-width: 760px) 46vw, 23vw" alt={ex.place[lang]} />
+              : <figure class="pprint example__logo" style={`--r:${i % 2 ? 2.5 : -2.5}deg`}><div class="print__paper"><Img im={img.artLogos[ex.place.logo]} alt="" contain clean ratio="4 / 5" sizes="240px" /></div></figure>}
+            <p class="example__name"><span class="mono">{pad(i + 1)}</span>{ex.place[lang]}</p>
+          </li>
         ))}
-      </ol>
+      </ul>
       <a class="link sec-more" href={href('products/works-of-art/', lang)}>{C(T(ui.view))}: {C(products[9][lang])} <Arrow /></a>
     </div>
   </section>

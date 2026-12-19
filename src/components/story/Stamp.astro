@@ -1,0 +1,13 @@
+---
+// A round red workshop stamp with the name running around it.
+const { text, year = '2001' } = Astro.props;
+const id = `st-${Math.random().toString(36).slice(2, 8)}`;
+---
+<svg class="stamp" viewBox="0 0 200 200" aria-hidden="true">
+  <defs><path id={id} d="M100 100 m -74 0 a 74 74 0 1 1 148 0 a 74 74 0 1 1 -148 0" /></defs>
+  <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="3" />
+  <circle cx="100" cy="100" r="58" fill="none" stroke="currentColor" stroke-width="1.5" />
+  <text class="stamp__ring" fill="currentColor"><textPath href={`#${id}`}>{text}{text}</textPath></text>
+  <text x="100" y="98" text-anchor="middle" class="stamp__mark" fill="currentColor">ΝΚΣ</text>
+  <text x="100" y="124" text-anchor="middle" class="stamp__year" fill="currentColor">{year}</text>
+</svg>

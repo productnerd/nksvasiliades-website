@@ -1,0 +1,26 @@
+---
+// The road from the village to Limassol, drawn by hand: hills by the village, the sea by the city.
+const { from, fromNote, to } = Astro.props;
+---
+<svg class="drawing route" viewBox="0 0 560 280" aria-hidden="true" fill="none" stroke="currentColor">
+  <g stroke-width="1.2" opacity=".75">
+    <path d="M24 150 l26 -38 l22 30 l18 -24 l30 40" />
+    <path d="M70 176 l20 -26 l16 20 l14 -16 l22 26" />
+  </g>
+  <path d="M96 92 C 210 40, 250 230, 452 190" stroke-width="1.6" stroke-dasharray="7 7" />
+  <circle cx="96" cy="92" r="6" fill="currentColor" stroke="none" />
+  <circle cx="96" cy="92" r="13" stroke-width="1" />
+  <circle cx="452" cy="190" r="7" class="route__end" stroke="none" />
+  <circle cx="452" cy="190" r="15" stroke-width="1" />
+  <g stroke-width="1.1" opacity=".7">
+    <path d="M330 236 q12 -8 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0" />
+    <path d="M354 254 q12 -8 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0" />
+  </g>
+  <g transform="translate(512 52)" stroke-width="1.2">
+    <path d="M0 -24 L7 6 L0 0 L-7 6 Z" fill="currentColor" />
+    <text x="0" y="24" text-anchor="middle" fill="currentColor" stroke="none" class="drawing__label">N</text>
+  </g>
+  <text x="96" y="58" text-anchor="middle" fill="currentColor" stroke="none" class="route__place">{from}</text>
+  <text x="96" y="40" text-anchor="middle" fill="currentColor" stroke="none" class="drawing__label">{fromNote}</text>
+  <text x="452" y="160" text-anchor="middle" fill="currentColor" stroke="none" class="route__place">{to}</text>
+</svg>
