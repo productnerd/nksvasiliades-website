@@ -112,6 +112,29 @@ if (stack) {
   document.addEventListener('visibilitychange', run);
 }
 
+/* ── typeface switcher (only shown while choosing a font) ── */
+const tpick = $('[data-tpick]');
+if (tpick) {
+  const mark = () => {
+    const cur = html.getAttribute('data-type') || 'literata';
+    $$('[data-type-set]', tpick).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.typeSet === cur)));
+  };
+  tpick.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-type-set]');
+    if (b) {
+      const t = b.dataset.typeSet;
+      if (t === 'literata') html.removeAttribute('data-type'); else html.setAttribute('data-type', t);
+      try { sessionStorage.setItem('nks-type', t); } catch {}
+      mark();
+    }
+    if (e.target.closest('[data-tpick-close]')) {
+      html.classList.remove('picker-on');
+      try { sessionStorage.removeItem('nks-picker'); } catch {}
+    }
+  });
+  mark();
+}
+
 /* ── mobile drawer ────────────────────────────────────────── */
 const burger = $('[data-burger]');
 const setMenu = (open) => {

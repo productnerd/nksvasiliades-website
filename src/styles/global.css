@@ -1085,3 +1085,23 @@ main { overflow-x: clip; }
 .stack { grid-column: 9 / -1; }
 .stack__deck { width: min(116%, 520px); margin: 64px 0 0 -9%; }
 @media (max-width: 860px) { .stack { grid-column: 1 / -1; } .stack__deck { width: min(92%, 460px); margin: 48px auto 0; } }
+
+/* ── typeface options (preview only, see /type/) ── */
+[data-type='garamond'] { --f-display: 'EB Garamond Variable', Garamond, serif; --f-label: 'EB Garamond Variable', Garamond, serif; }
+[data-type='source'] { --f-display: 'Source Serif 4 Variable', Georgia, serif; --f-label: 'Source Serif 4 Variable', Georgia, serif; }
+/* slender modern: Commissioner (by the Greek designer Kostas Bartsokas) at a lighter weight, contact details stay in Literata italic */
+[data-type='commissioner'] { --f-display: 'Commissioner Variable', system-ui, sans-serif; }
+[data-type='commissioner'] :is(.display, .h1, .h2, .h3, .specs__v, .ruler__when, .map__addr, .tpick__opt) { font-weight: 500; letter-spacing: .03em; }
+[data-type='slab'] { --f-display: 'Roboto Slab Variable', Rockwell, serif; }
+/* typeface switcher bar, under the header while choosing */
+.tpick { display: none; }
+.picker-on .tpick {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; position: fixed; z-index: 58; left: 0; right: 0; top: var(--head-h);
+  padding: 10px var(--gutter); background: var(--paper); color: #1c2a3a; box-shadow: 0 1px 0 rgba(0, 0, 0, .15);
+}
+.tpick__label { font: 600 11px/1 var(--f-body); text-transform: uppercase; letter-spacing: .12em; margin-right: 8px; color: #5b6573; }
+.tpick__opt { font: 700 17px/1 var(--f-display); padding: 9px 14px; border: 1px solid #c9c3b8; color: #1c2a3a; background: #fff; }
+.tpick__opt[aria-pressed='true'] { background: var(--red); border-color: var(--red); color: #fff; }
+.tpick__opt:hover { border-color: var(--red); }
+.tpick__close { margin-left: auto; font-size: 22px; padding: 4px 10px; color: #1c2a3a; }
+.picker-on main { padding-top: 56px; }

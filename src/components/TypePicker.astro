@@ -1,0 +1,18 @@
+---
+// Font switcher for choosing the typeface. Hidden unless opened from /type/ (or ?picker=1);
+// it then stays on every page while browsing, until closed.
+const OPTIONS = [
+  ['literata', 'Literata'],
+  ['garamond', 'EB Garamond'],
+  ['source', 'Source Serif'],
+  ['slab', 'Roboto Slab'],
+  ['commissioner', 'Commissioner'],
+];
+---
+<div class="tpick" data-tpick aria-label="Typeface">
+  <span class="tpick__label">Typeface</span>
+  {OPTIONS.map(([key, name]) => (
+    <button type="button" class="tpick__opt" data-type={key} data-type-set={key}>{name}</button>
+  ))}
+  <button type="button" class="tpick__close" data-tpick-close aria-label="Close">×</button>
+</div>
