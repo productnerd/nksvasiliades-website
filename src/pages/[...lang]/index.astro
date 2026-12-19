@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Img from '../../components/Img.astro';
-import Figure from '../../components/Figure.astro';
 import Arrow from '../../components/Arrow.astro';
 import WaIcon from '../../components/WaIcon.astro';
 import HeroStack from '../../components/HeroStack.astro';
@@ -87,7 +86,9 @@ const jsonld = {
 
   <section class="pad story-band">
     <div class="wrap story-band__in">
-      <Figure class="story-band__fig" im={img.about[0]} lang={lang} no="01" caption={T(home.story.caption)} ratio="338 / 454" sizes="340px" />
+      <figure class="story-band__fig founder-print" data-reveal>
+        <div class="print__paper"><Img im={img.about[0]} alt={T(home.story.caption)} ratio="338 / 454" sizes="340px" clean /></div>
+      </figure>
       <div class="story-band__text">
         <h2 class="h2" data-lines><span class="ln"><span>{C(T(home.story.title))}</span></span></h2>
         <div class="prose story-band__prose" data-reveal>{T(home.story.text).map((p) => <p>{p}</p>)}</div>
@@ -95,7 +96,6 @@ const jsonld = {
       </div>
     </div>
     <div class="wrap heritage">
-      <p class="label heritage__label" data-reveal>{C(T(home.story.archive))}</p>
       <ul class="heritage__prints" data-gallery data-label={T(home.story.archive)}>
         {heritage.map((im, i) => (
           <li class="art-print heritage__print" data-reveal style={`--i:${i}`}>

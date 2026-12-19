@@ -858,3 +858,17 @@ section { position: relative; }
 @media (max-width: 760px) { .logo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* intro bar mirrors the logo's own red rule: same width and weight, the same 4px gap to the text (measured on the 300px logo) */
 .intro__bar { width: 92%; height: auto; aspect-ratio: 276 / 2; margin: -0.34% 4% 0; }
+
+/* heritage prints sit right under the story; the founder's portrait is a print too */
+.heritage { margin-top: clamp(16px, 2vw, 28px); }
+.founder-print { position: relative; transform: rotate(-2deg); max-width: 340px; }
+.founder-print::after { content: ''; position: absolute; inset: 8% -6% -6% 6%; z-index: -1; transform: translate(10px, 16px);
+  background: radial-gradient(closest-side, rgba(4, 18, 36, .5), rgba(4, 18, 36, 0)); pointer-events: none; }
+.js .founder-print[data-reveal] { opacity: 0; transform: translate(20px, -60px) rotate(-6deg); transition: opacity .8s ease, transform 1.5s cubic-bezier(.22, .9, .3, 1); }
+.js .founder-print[data-reveal].is-in { opacity: 1; transform: rotate(-2deg); }
+/* three-up product grid: a last row of two splits the width in half instead of leaving a gap */
+@media (min-width: 1081px) {
+  .pcat--3 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .pcat--3 > li { grid-column: span 2; }
+  .pcat--3 > li:nth-child(3n + 1):nth-last-child(2), .pcat--3 > li:nth-child(3n + 2):nth-last-child(1) { grid-column: span 3; }
+}
