@@ -1074,3 +1074,14 @@ main { overflow-x: clip; }
 /* placeholder prints: dashed frame and a small note until the real photo arrives */
 .example__todo .print__paper { position: relative; outline: 2px dashed rgba(44, 53, 64, .35); outline-offset: -8px; }
 .example__soon { position: absolute; left: 0; right: 0; bottom: 14%; text-align: center; font: italic 400 14px/1 var(--f-label); color: #5b6573; }
+.art__text .big { max-width: none; }
+
+/* hero stack: dealt slower (one print every 1.3s, each landing over 2s), bigger, nearer the title */
+.js .stack:not(.is-dealt) .print { transition: transform 2.1s cubic-bezier(.22, .9, .3, 1), opacity 1s ease; transition-delay: calc(700ms + (6 - var(--k)) * 1300ms); }
+.stack { grid-column: 8 / -1; }
+.stack__deck { width: min(100%, 520px); margin: 64px auto 0 0; }
+@media (max-width: 860px) { .stack__deck { width: min(92%, 460px); margin-inline: auto; } }
+/* bigger stack, reaching left into the gutter but stopping short of the headline */
+.stack { grid-column: 9 / -1; }
+.stack__deck { width: min(116%, 520px); margin: 64px 0 0 -9%; }
+@media (max-width: 860px) { .stack { grid-column: 1 / -1; } .stack__deck { width: min(92%, 460px); margin: 48px auto 0; } }

@@ -72,7 +72,7 @@ runIntro().then(startReveals);
 /* ── hero: a stack of prints; every few seconds the top one is lifted and tucked under ── */
 const stack = $('[data-stack]');
 if (stack) {
-  const SLOTS = [[0, 0, -2], [20, -16, 3.5], [-18, -26, -5.5], [28, -36, 6.5], [-8, -44, -1.5], [14, -52, 2.5]]; // as in HeroStack.astro
+  const SLOTS = [[0, 0, -2], [20, -16, 3.5], [-18, -26, -5.5], [28, -36, 6.5], [-8, -44, -1.5], [14, -52, 2.5], [-22, -60, -4]]; // as in HeroStack.astro
   let order = $$('[data-print]', stack);
   const place = (el, k) => {
     const [x, y, r] = SLOTS[k];
@@ -96,7 +96,7 @@ if (stack) {
   };
   new MutationObserver(() => {
     if (stack.classList.contains('is-in') && !stack.classList.contains('is-dealt')) {
-      setTimeout(() => { stack.classList.add('is-dealt'); run(); }, 700 + 5 * 1100 + 1700); // after the last print lands
+      setTimeout(() => { stack.classList.add('is-dealt'); run(); }, 700 + 6 * 1300 + 2100); // after the last print lands
     }
   }).observe(stack, { attributes: true, attributeFilter: ['class'] });
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; run(); }).observe(stack);

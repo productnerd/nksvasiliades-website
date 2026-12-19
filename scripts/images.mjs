@@ -37,6 +37,7 @@ const FEATURES = {
   'hotel-canopies': `${UNUSED}/20150429_180023.jpg`,
   'coffee-table': `${UNUSED}/20160208_193701.jpg`,
   'outdoor-kitchen': `${UNUSED}/20150401_122815.jpg`,
+  fireplace: `${UNUSED}/20141216_182751.jpg`,
 };
 
 const data = {};

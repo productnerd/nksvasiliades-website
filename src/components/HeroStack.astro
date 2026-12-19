@@ -4,7 +4,7 @@
 import Img from './Img.astro';
 const { prints, label } = Astro.props; // [{ im, caption }]
 // resting place of each depth in the pile: x, y (px), rotation (deg). Mirrored in motion.js.
-const SLOTS = [[0, 0, -2], [20, -16, 3.5], [-18, -26, -5.5], [28, -36, 6.5], [-8, -44, -1.5], [14, -52, 2.5]];
+const SLOTS = [[0, 0, -2], [20, -16, 3.5], [-18, -26, -5.5], [28, -36, 6.5], [-8, -44, -1.5], [14, -52, 2.5], [-22, -60, -4]];
 ---
 <div class="stack" data-stack data-reveal="stack" role="img" aria-label={label}>
   <div class="stack__deck">

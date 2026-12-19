@@ -21,13 +21,15 @@ const artPicks = [3, 23, 32, 30, 46].map((i) => art[i]); // five, so the collage
 const logos = clients.map((c) => ({ ...c, im: img.clients[c.logo] }));
 const materials = T(home.materials);
 // the stack of prints beside the title, top print first
-// one strong photo of each kind of work, landscape-led, top print first
+// top print first. They are dealt from the bottom up, so on load the outdoor kitchen lands first,
+// then portrait and landscape alternate until the glass bridge settles on top.
 const prints = [
   { im: img['projects/anthoupoli'][2], land: true, caption: { en: 'Glass bridge and railings, Anthoupoli', el: 'Γυάλινη γέφυρα και κάγκελα, Ανθούπολη' } },
+  { im: img.features['spiral-stair'], land: false, caption: { en: 'Spiral staircase', el: 'Ελικοειδής σκάλα' } },
   { im: img.features['hotel-canopies'], land: true, caption: { en: 'Beach canopies for a hotel', el: 'Στέγαστρα παραλίας για ξενοδοχείο' } },
-  { im: img.features['black-gate'], land: false, caption: { en: 'Metal gate', el: 'Μεταλλική καγκελόπορτα' } },
-  { im: img.features['coffee-table'], land: true, caption: { en: 'Glass and steel coffee table', el: 'Τραπεζάκι από γυαλί και ατσάλι' } },
+  { im: img.features['fireplace'], land: false, caption: { en: 'Stainless steel fireplace surround', el: 'Ανοξείδωτο πλαίσιο τζακιού' } },
   { im: img.features['ornate-stair'], land: true, caption: { en: 'Curved staircase with wrought railing', el: 'Καμπύλη σκάλα με σφυρήλατο κάγκελο' } },
+  { im: img.features['black-gate'], land: false, caption: { en: 'Metal gate', el: 'Μεταλλική καγκελόπορτα' } },
   { im: img.features['outdoor-kitchen'], land: true, caption: { en: 'Stainless steel outdoor kitchen', el: 'Εξωτερική κουζίνα από ανοξείδωτο' } },
 ].map((p) => ({ im: p.im, land: p.land, caption: p.caption[lang] }));
 
