@@ -15,9 +15,9 @@ const T = (o) => o[lang];
 const C = (s) => caps(s, lang);
 const art = img['products/works-of-art'];
 const heritage = img.heritage; // old film scans of the workshop and early jobs
-// six different works of art (no photo repeats the hero's): seafront sculpture, Paphos airport figures,
-// lobby wall piece, branch sculpture, stainless star, frames in a park
-const artPicks = [3, 30, 23, 32, 44, 46].map((i) => art[i]);
+// different works of art (no photo repeats the hero's): seafront sculpture, lobby wall piece,
+// branch sculpture, Paphos airport figures, frames in a park
+const artPicks = [3, 23, 32, 30, 46].map((i) => art[i]); // five, so the collage sits in two lines
 // a dozen of the best-known names for the home page; the full list is on /clients/
 const FEATURED = ['Louis Hotels', 'Amathina Luxury Hotels', 'Aphrodite Hills', 'Hellenic Bank', 'Barclays Bank', 'McDonald’s',
   'Cybarco', 'Lanitis Aristophanous', 'Interlink', 'GCC General Construction Company', 'Iacovou Bros', 'Pantheo Eye Center'];

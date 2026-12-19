@@ -898,3 +898,24 @@ section { position: relative; }
 html.js :is(.pcat__card, .pcard, .case__photos, .gallery, .art__photos) .img.is-loaded img {
   transition: opacity .9s ease, transform 1.9s cubic-bezier(.25, .46, .45, .94) .12s;
 }
+
+/* titles sit closer to the text under them */
+.shead { margin-bottom: clamp(18px, 2vw, 28px); row-gap: 10px; }
+.phead__row { margin-top: clamp(14px, 1.6vw, 22px); }
+.phead__kicker { margin-bottom: 14px; }
+.make__statement { margin-bottom: clamp(28px, 3.5vw, 48px); }
+.story-band__text { gap: 18px; }
+.case { gap: clamp(18px, 2vw, 28px); }
+
+/* photo count as a cream tag stuck on the corner of each product photo */
+.pcat__card .fig__frame { position: relative; }
+.pcat__tag {
+  position: absolute; right: 22px; bottom: 22px; z-index: 2; display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 12px 8px; background: #f4f0e8; color: #1d3550; transform: rotate(-2.5deg);
+  font: italic 400 15px/1 var(--f-label); font-variant-numeric: oldstyle-nums;
+  box-shadow: 0 3px 10px rgba(4, 18, 36, .3);
+  transition: transform 1.2s cubic-bezier(.25, .46, .45, .94) .12s;
+}
+.pcat__tag .arr { width: 14px; height: 9px; color: var(--red); transition: transform 1.2s cubic-bezier(.25, .46, .45, .94) .12s; }
+.pcat__card:hover .pcat__tag { transform: rotate(0deg) translateY(-2px); }
+.pcat__card:hover .pcat__tag .arr { transform: translateX(3px); }

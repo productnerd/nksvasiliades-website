@@ -5,18 +5,27 @@ import Arrow from './Arrow.astro';
 import { products, ui } from '../data/site.js';
 import { href, caps, img, pad } from '../lib/site.js';
 const { lang, cols = 2, heading: H = 'h3' } = Astro.props;
+// one photo per card, never the same photo twice: the old site filed some photos under several
+// categories, so a photo already used (same size and colour) is skipped for the next one in that gallery
+const seen = new Set();
+const key = (im) => `${im.w}x${im.h}${im.c}`;
+const cover = Object.fromEntries(products.map((p) => {
+  const pick = img[`products/${p.slug}`].slice(1).find((im) => !seen.has(key(im))) ?? img[`products/${p.slug}`][1];
+  seen.add(key(pick));
+  return [p.slug, pick];
+}));
 ---
 <ul class:list={['pcat', `pcat--${cols}`]}>
   {products.map((p, i) => (
     <li data-reveal style={`--i:${i % cols}`}>
       <a class="pcat__card" href={href(`products/${p.slug}/`, lang)}>
         <div class="fig__frame">
-          <Img im={img[`products/${p.slug}`][1]} alt={p[lang]} ratio="4 / 3" sizes={cols === 3 ? '(max-width: 760px) 92vw, 31vw' : '(max-width: 760px) 92vw, 46vw'} />
+          <span class="pcat__tag">{pad(img[`products/${p.slug}`].length - 1)} {ui.photos[lang]} <Arrow /></span>
+          <Img im={cover[p.slug]} alt={p[lang]} ratio="4 / 3" sizes={cols === 3 ? '(max-width: 760px) 92vw, 31vw' : '(max-width: 760px) 92vw, 46vw'} />
         </div>
         <div class="pcat__meta">
           <span class="mono pcat__no">{pad(i + 1)}</span>
           <H class="h3">{caps(p[lang], lang)}</H>
-          <span class="mono pcat__count">{pad(img[`products/${p.slug}`].length - 1)} {ui.photos[lang]} <Arrow /></span>
           <p class="pcat__blurb">{p.blurb[lang]}</p>
         </div>
       </a>
