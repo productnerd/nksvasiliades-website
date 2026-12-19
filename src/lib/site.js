@@ -19,7 +19,7 @@ export const imgSrc = (im, w = im.sizes.at(-1)) => `${BASE}img/${im.src}-${w}.we
 export const imgSrcset = (im) => im.sizes.map((w) => `${imgSrc(im, w)} ${w}w`).join(', ');
 
 /** Page index used for the drawing-sheet numbers in headers and the footer title block. */
-export const SHEETS = ['', 'products/', 'projects/', 'about/', 'clients/', 'somfy/', 'contact/', 'privacy/'];
+export const SHEETS = ['', 'products/', 'projects/', 'about/', 'somfy/', 'contact/', 'privacy/'];
 export const sheetOf = (path) => {
   const i = SHEETS.findLastIndex((p) => path.startsWith(p));
   return String(i + 1).padStart(2, '0');

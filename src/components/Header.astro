@@ -2,7 +2,7 @@
 import { ui, company } from '../data/site.js';
 import { href, asset, caps, pad } from '../lib/site.js';
 const { lang, path } = Astro.props;
-const items = ['products', 'about', 'clients'].map((k) => ({
+const items = ['products', 'about'].map((k) => ({
   key: k, text: ui.nav[k][lang], href: href(`${k}/`, lang), current: path.startsWith(`${k}/`),
 }));
 ---

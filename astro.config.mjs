@@ -4,7 +4,7 @@ import { defineConfig } from 'astro/config';
 const old = {
   en: {
     '': '', 'services': 'products', 'about-us': 'about', 'about-us/our-premises': 'about', 'portfolio-2': 'products/#projects',
-    'products': 'products', 'clients': 'clients', 'associates': 'clients', 'somfy': 'somfy', 'privacy-policy': 'privacy',
+    'products': 'products', 'clients': '#clients', 'associates': '#clients', 'somfy': 'somfy', 'privacy-policy': 'privacy',
     'contacts': 'contact', 'disclaimer': 'privacy', 'sitemap': '',
     'products-view/handrail': 'products/handrails', 'products-view/doors': 'products/doors',
     'products-view/bases-tables-furniture': 'products/furniture', 'products-view/metal-rails': 'products/metal-railings',
@@ -18,7 +18,7 @@ const old = {
   },
   el: {
     'υπηρεσίες': 'products', 'η-εταιρεία': 'about', 'η-εταιρεία/τα-γραφεια-μασ': 'about', 'portfolio-gr': 'products/#projects',
-    'προϊόντα': 'products', 'πελάτες-2': 'clients', 'συνεργάτες-2': 'clients', 'somfy-2': 'somfy',
+    'προϊόντα': 'products', 'πελάτες-2': '#clients', 'συνεργάτες-2': '#clients', 'somfy-2': 'somfy',
     'πολιτική-προστασίας-δεδομένων': 'privacy', 'επικοινωνία': 'contact', 'αποποίηση': 'privacy', 'χάρτης-σελίδας': '',
     'products-view/χειρολαβεσ': 'products/handrails', 'products-view/πορτεσ': 'products/doors',
     'products-view/βασεισ-τραπεζια-επιπλα': 'products/furniture', 'products-view/καγγελα-μεταλλικα': 'products/metal-railings',
@@ -39,6 +39,8 @@ const redirects = Object.fromEntries([
   // projects now live on the products page
   ['/projects/', `${base}/products/#projects`],
   ['/el/projects/', `${base}/el/products/#projects`],
+  ['/clients/', `${base}/#clients`],
+  ['/el/clients/', `${base}/el/#clients`],
 ]);
 
 // SITE_URL and BASE_PATH let the same build run at the domain root or under a GitHub Pages project path.

@@ -28,7 +28,7 @@ ${home.artPlaces.map((p) => `- ${p.en}`).join('\n')}
 ## Pages
 - [Home](${siteUrl('', 'en')}) · [Αρχική](${siteUrl('', 'el')})
 - [About](${siteUrl('about/', 'en')}): ${about.description.en}
-- [Clients and partners](${siteUrl('clients/', 'en')})
+- [Clients and partners](${siteUrl('#clients', 'en')})
 - [Somfy gate motors, catalogues and data sheets](${siteUrl('somfy/', 'en')})
 - [Contact](${siteUrl('contact/', 'en')})
 `;

@@ -100,7 +100,6 @@ export const home = {
   sections: {
     make: { en: 'What we make', el: 'Τι κατασκευάζουμε' },
     makeLink: { en: 'All 11 product lines', el: 'Και οι 11 κατηγορίες' },
-    clientsLink: { en: 'All clients and partners', el: 'Όλοι οι πελάτες και συνεργάτες' },
     projects: { en: 'Selected projects', el: 'Επιλεγμένα έργα' },
     art: { en: 'Works of art', el: 'Έργα τέχνης' },
     clients: { en: 'Trusted by', el: 'Μας εμπιστεύονται' },
@@ -238,17 +237,6 @@ export const about = {
   },
   workshopTitle: { en: 'The workshop', el: 'Το εργαστήριο' },
   workshop: { en: 'Our offices and workshop in Limassol: where every piece is cut, bent, welded and finished.', el: 'Τα γραφεία και το εργαστήριό μας στη Λεμεσό: εκεί όπου κάθε κομμάτι κόβεται, λυγίζει, συγκολλάται και φινιρίζεται.' },
-};
-
-export const clientsPage = {
-  title: { en: 'Clients & partners', el: 'Πελάτες & συνεργάτες' },
-  description: { en: 'Clients and partners of N.K.S. Vassiliades: hotels, banks, developers, architects and contractors across Cyprus.', el: 'Πελάτες και συνεργάτες της Ν.Κ.Σ Βασιλειάδη: ξενοδοχεία, τράπεζες, αρχιτέκτονες και εργολάβοι σε όλη την Κύπρο.' },
-  intro: { en: 'Our clients span many different sectors. Below are some of them.', el: 'Οι πελάτες μας προέρχονται από πολλούς διαφορετικούς τομείς. Μερικοί από αυτούς:' },
-  partnersTitle: { en: 'Partners', el: 'Συνεργάτες' },
-  partnersIntro: {
-    en: 'We work with a number of reputable companies to make sure the final result is of excellent quality. Some of our partners:',
-    el: 'Συνεργαζόμαστε με μια σειρά από αξιόπιστες εταιρείες, ώστε να διασφαλίζεται το τελικό αποτέλεσμα σε άριστη ποιότητα. Μερικοί από τους συνεργάτες μας:',
-  },
 };
 
 // logo file names refer to archive/media/clients (processed into public/img/clients)
