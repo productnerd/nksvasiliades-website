@@ -100,7 +100,39 @@ if (stack) {
     }
   }).observe(stack, { attributes: true, attributeFilter: ['class'] });
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; run(); }).observe(stack);
+  // a click flips to the next print straight away, then the slow shuffle carries on
+  let busy = false;
+  stack.addEventListener('click', () => {
+    if (busy || !stack.classList.contains('is-dealt')) return;
+    busy = true;
+    cycle();
+    run();
+    setTimeout(() => { busy = false; }, 900);
+  });
   document.addEventListener('visibilitychange', run);
+}
+
+/* ── typeface switcher (only shown while choosing a font) ── */
+const tpick = $('[data-tpick]');
+if (tpick) {
+  const mark = () => {
+    const cur = html.getAttribute('data-type') || 'literata';
+    $$('[data-type-set]', tpick).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.typeSet === cur)));
+  };
+  tpick.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-type-set]');
+    if (b) {
+      const t = b.dataset.typeSet;
+      if (t === 'literata') html.removeAttribute('data-type'); else html.setAttribute('data-type', t);
+      try { sessionStorage.setItem('nks-type', t); } catch {}
+      mark();
+    }
+    if (e.target.closest('[data-tpick-close]')) {
+      html.classList.remove('picker-on');
+      try { sessionStorage.removeItem('nks-picker'); } catch {}
+    }
+  });
+  mark();
 }
 
 /* ── mobile drawer ────────────────────────────────────────── */

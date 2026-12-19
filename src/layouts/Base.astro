@@ -15,6 +15,7 @@ import Intro from '../components/Intro.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Lightbox from '../components/Lightbox.astro';
+import TypePicker from '../components/TypePicker.astro';
 import { company, ui } from '../data/site.js';
 import { href, asset, img, imgSrc } from '../lib/site.js';
 
@@ -59,6 +60,8 @@ const indexable = process.env.INDEX === '1';
           if (t) sessionStorage.setItem('nks-type', t);
           t = t || sessionStorage.getItem('nks-type');
           if (t && t !== 'literata') h.setAttribute('data-type', t);
+          if (q.indexOf('picker') > -1) sessionStorage.setItem('nks-picker', '1');
+          if (sessionStorage.getItem('nks-picker')) h.className += ' picker-on';
           var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
           if (!rm && !nomo && (q.indexOf('intro') > -1 || !sessionStorage.getItem('nks-intro'))) h.className += ' intro-on';
         } catch (e) {}
@@ -74,6 +77,7 @@ const indexable = process.env.INDEX === '1';
     </main>
     <Footer lang={lang} path={path} />
     <Lightbox lang={lang} />
+    <TypePicker />
     <div class="grain" aria-hidden="true" style={`background-image:url(${asset('grain.png')})`}></div>
     <div class="guides" aria-hidden="true"></div>
     <script>
