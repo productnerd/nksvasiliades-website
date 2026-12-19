@@ -24,7 +24,7 @@ const L = (en, el) => (lang === 'el' ? el : en);
   <PageHead lang={lang} sheet="03" crumbs={[{ href: href('', lang), text: 'N.K.S.' }, { href: href('projects/', lang), text: T(projectsPage.title) }, { text: p.place[lang] }]}
     lines={[C(p.place[lang])]} kicker={C(p.title[lang])}>
     <figure class="phead__cover fig" data-reveal>
-      <div class="fig__frame"><Img class="img--now" im={set[0]} alt={`${p.title[lang]}, ${p.place[lang]}`} sizes="(max-width: 760px) 92vw, 44vw" eager style={`view-transition-name:pr-${p.slug}`} /></div>
+      <div class="fig__frame"><Img im={set[0]} alt={`${p.title[lang]}, ${p.place[lang]}`} sizes="(max-width: 760px) 92vw, 44vw" eager /></div>
     </figure>
   </PageHead>
   <section class="wrap pad-sm project">

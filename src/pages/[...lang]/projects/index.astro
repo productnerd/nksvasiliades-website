@@ -20,7 +20,7 @@ const C = (s) => caps(s, lang);
       {projects.map((p, i) => (
         <li class:list={['pline', i % 2 && 'pline--flip']}>
           <a href={href(`projects/${p.slug}/`, lang)} class="pline__img fig" data-reveal>
-            <div class="fig__frame"><Img im={img[`projects/${p.slug}`][0]} alt={`${p.title[lang]}, ${p.place[lang]}`} sizes="(max-width: 860px) 92vw, 52vw" style={`view-transition-name:pr-${p.slug}`} /></div>
+            <div class="fig__frame"><Img im={img[`projects/${p.slug}`][0]} alt={`${p.title[lang]}, ${p.place[lang]}`} sizes="(max-width: 860px) 92vw, 52vw" /></div>
           </a>
           <div class="pline__text" data-reveal style="--i:1">
             <span class="mono pline__no">{pad(i + 1)} / {pad(projects.length)}</span>

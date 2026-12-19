@@ -1,0 +1,25 @@
+---
+// The 11 product lines as photo cards. Used on the home page (3 columns) and the products page (2 columns).
+import Img from './Img.astro';
+import Arrow from './Arrow.astro';
+import { products, ui } from '../data/site.js';
+import { href, caps, img, pad } from '../lib/site.js';
+const { lang, cols = 2, heading: H = 'h3' } = Astro.props;
+---
+<ul class:list={['pcat', `pcat--${cols}`]}>
+  {products.map((p, i) => (
+    <li data-reveal style={`--i:${i % cols}`}>
+      <a class="pcat__card" href={href(`products/${p.slug}/`, lang)}>
+        <div class="fig__frame">
+          <Img im={img[`products/${p.slug}`][0]} alt={p[lang]} sizes={cols === 3 ? '(max-width: 760px) 92vw, 31vw' : '(max-width: 760px) 92vw, 46vw'} />
+        </div>
+        <div class="pcat__meta">
+          <span class="mono pcat__no">{pad(i + 1)}</span>
+          <H class="h3">{caps(p[lang], lang)}</H>
+          <span class="mono pcat__count">{pad(img[`products/${p.slug}`].length - 1)} {ui.photos[lang]} <Arrow /></span>
+          <p class="pcat__blurb">{p.blurb[lang]}</p>
+        </div>
+      </a>
+    </li>
+  ))}
+</ul>

@@ -1,13 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
-import Img from '../../components/Img.astro';
 import Figure from '../../components/Figure.astro';
-import Arrow from '../../components/Arrow.astro';
+import Gallery from '../../components/Gallery.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import CTA from '../../components/CTA.astro';
 import { about, home, products, ui } from '../../data/site.js';
-import { langPaths, langOf, href, caps, img, imgSrc, pad } from '../../lib/site.js';
+import { langPaths, langOf, href, caps, img, pad } from '../../lib/site.js';
 
 export const getStaticPaths = langPaths;
 const lang = langOf(Astro.params.lang);
@@ -45,27 +44,13 @@ const L = (en, el) => (lang === 'el' ? el : en);
     </div>
   </section>
 
-  <section class="pad-sm workshop" data-rail>
+
+  <section class="pad-sm">
     <div class="wrap">
       <SectionHead no="02" title={C(T(about.workshopTitle))} />
-      <div class="workshop__head">
-        <p class="lede" data-reveal>{T(about.workshop)}</p>
-        <div class="rail__btns" data-reveal>
-          <button class="lb__btn" type="button" data-rail-prev aria-label={T(ui.lightbox.prev)}><Arrow dir="left" /></button>
-          <button class="lb__btn" type="button" data-rail-next aria-label={T(ui.lightbox.next)}><Arrow /></button>
-        </div>
-      </div>
+      <p class="lede workshop__lede" data-reveal>{T(about.workshop)}</p>
+      <Gallery items={shop} lang={lang} label={T(about.workshopTitle)} />
     </div>
-    <ul class="rail" data-rail-track data-gallery data-label={T(about.workshopTitle)}>
-      {shop.map((im, i) => (
-        <li data-reveal style={`--i:${Math.min(i, 3)}`}>
-          <button type="button" data-full={imgSrc(im)} data-w={im.w} data-h={im.h} aria-label={`${T(ui.lightbox.open)} ${i + 1} / ${shop.length}`}>
-            <Img im={im} alt={`${T(about.workshopTitle)}, ${i + 1}`} sizes="(max-width: 760px) 84vw, 40vw" ratio="16 / 10" />
-          </button>
-          <span class="mono">{ui.fig[lang]} {pad(i + 1)}</span>
-        </li>
-      ))}
-    </ul>
   </section>
 
   <section class="pad">

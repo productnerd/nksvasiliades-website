@@ -1,11 +1,10 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
-import Img from '../../../components/Img.astro';
-import Arrow from '../../../components/Arrow.astro';
+import ProductGrid from '../../../components/ProductGrid.astro';
 import CTA from '../../../components/CTA.astro';
-import { products, productsPage, ui } from '../../../data/site.js';
-import { langPaths, langOf, href, caps, img, pad } from '../../../lib/site.js';
+import { products, productsPage } from '../../../data/site.js';
+import { langPaths, langOf, href, caps, pad } from '../../../lib/site.js';
 
 export const getStaticPaths = langPaths;
 const lang = langOf(Astro.params.lang);
@@ -27,23 +26,7 @@ const C = (s) => caps(s, lang);
   </section>
 
   <section class="pad wrap">
-    <ul class="pcat">
-      {products.map((p, i) => (
-        <li data-reveal style={`--i:${i % 2}`}>
-          <a class="pcat__card" href={href(`products/${p.slug}/`, lang)}>
-            <div class="fig__frame">
-              <Img im={img[`products/${p.slug}`][0]} alt={p[lang]} sizes="(max-width: 760px) 92vw, 46vw" style={`view-transition-name:p-${p.slug}`} />
-            </div>
-            <div class="pcat__meta">
-              <span class="mono pcat__no">{pad(i + 1)}</span>
-              <h2 class="h3">{C(p[lang])}</h2>
-              <span class="mono pcat__count">{pad(img[`products/${p.slug}`].length - 1)} {T(ui.photos)} <Arrow /></span>
-              <p class="pcat__blurb">{p.blurb[lang]}</p>
-            </div>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <ProductGrid lang={lang} heading="h2" />
   </section>
   <CTA lang={lang} />
 </Base>

@@ -15,28 +15,10 @@ for (const img of $$('.img img')) {
   }
 }
 
-/* ── counters (start from zero when their block is revealed) ─ */
-function countUp(el) {
-  if (reduce || el.dataset.counted) return;
-  el.dataset.counted = '1';
-  const to = +el.dataset.count, w = +(el.dataset.pad || 0), suffix = el.dataset.suffix || '';
-  const t0 = performance.now(), D = 1500;
-  const step = (now) => {
-    const k = Math.min(1, (now - t0) / D);
-    el.textContent = pad(Math.round(to * (1 - (1 - k) ** 3)), w) + suffix;
-    if (k < 1) requestAnimationFrame(step);
-  };
-  el.textContent = pad(0, w) + suffix;
-  requestAnimationFrame(step);
-}
-
 /* ── scroll reveals ───────────────────────────────────────── */
 function startReveals() {
   const targets = $$('[data-reveal], [data-lines]');
-  const show = (el) => {
-    el.classList.add('is-in');
-    $$('[data-count]', el).forEach(countUp);
-  };
+  const show = (el) => el.classList.add('is-in');
   if (reduce || !('IntersectionObserver' in window)) return targets.forEach((el) => el.classList.add('is-in'));
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
@@ -87,45 +69,12 @@ function runIntro() {
 
 runIntro().then(startReveals);
 
-/* ── header: solid after the top, hides on the way down, red progress seam ─ */
-const head = $('[data-head]');
-const bar = $('[data-progress]');
-const parallaxEls = $$('[data-parallax]');
-let lastY = scrollY, ticking = false;
-
-function parallax() {
-  if (reduce) return;
-  const vh = innerHeight;
-  for (const el of parallaxEls) {
-    const r = el.parentElement.getBoundingClientRect();
-    if (r.bottom < -200 || r.top > vh + 200) continue;
-    const c = (r.top + r.height / 2 - vh / 2) / vh;
-    el.style.transform = `translate3d(0, ${(c * -120 * +el.dataset.parallax).toFixed(1)}px, 0)`;
-  }
-}
-function onScroll() {
-  ticking = false;
-  const y = scrollY;
-  head.classList.toggle('is-solid', y > 8);
-  if (!html.classList.contains('menu-open') && Math.abs(y - lastY) > 4) {
-    head.classList.toggle('is-hidden', y > lastY && y > 260);
-    lastY = y;
-  }
-  const max = html.scrollHeight - innerHeight;
-  bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max).toFixed(4) : 0})`;
-  parallax();
-}
-addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-addEventListener('resize', onScroll, { passive: true });
-onScroll();
-
 /* ── mobile drawer ────────────────────────────────────────── */
 const burger = $('[data-burger]');
 const setMenu = (open) => {
   html.classList.toggle('menu-open', open);
   burger.setAttribute('aria-expanded', String(open));
   document.body.style.overflow = open ? 'hidden' : '';
-  if (open) head.classList.remove('is-hidden');
 };
 burger?.addEventListener('click', () => setMenu(!html.classList.contains('menu-open')));
 $$('[data-drawer] a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
@@ -186,37 +135,6 @@ if (lb) {
     if (swiped) { swiped = false; return; }
     if (e.target === lb || e.target === stage) lb.close();
   });
-}
-
-/* ── product list: a preview that follows the cursor ──────── */
-const plist = $('[data-plist]'), box = $('[data-preview-box]');
-if (plist && box && !reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  const frames = $$('.img', box);
-  let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
-  const aim = (e) => {
-    const w = box.offsetWidth, h = box.offsetHeight;
-    tx = e.clientX + 32 + w > innerWidth ? e.clientX - 32 - w : e.clientX + 32;
-    ty = Math.max(8, Math.min(innerHeight - h - 8, e.clientY - h / 2));
-  };
-  const loop = () => {
-    x += (tx - x) * 0.18; y += (ty - y) * 0.18;
-    box.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-    raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.4 ? requestAnimationFrame(loop) : 0;
-  };
-  plist.addEventListener('pointerenter', (e) => { aim(e); x = tx; y = ty; loop(); box.classList.add('is-on'); });
-  plist.addEventListener('pointerleave', () => box.classList.remove('is-on'));
-  plist.addEventListener('pointermove', (e) => { aim(e); if (!raf) raf = requestAnimationFrame(loop); });
-  $$('[data-preview]', plist).forEach((a) => a.addEventListener('pointerenter', () => {
-    frames.forEach((f, i) => f.classList.toggle('is-active', i === +a.dataset.preview));
-  }));
-}
-
-/* ── rails: previous / next buttons ───────────────────────── */
-for (const rail of $$('[data-rail]')) {
-  const track = $('[data-rail-track]', rail);
-  const step = () => (track.firstElementChild?.getBoundingClientRect().width || 300) + 16;
-  $('[data-rail-prev]', rail)?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }));
-  $('[data-rail-next]', rail)?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }));
 }
 
 /* ── map: Google Maps loads only when asked (it sets cookies) ─ */

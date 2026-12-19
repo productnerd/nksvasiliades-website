@@ -24,7 +24,7 @@ const photos = set.slice(1);
   <PageHead lang={lang} sheet="02" crumbs={[{ href: href('', lang), text: 'N.K.S.' }, { href: href('products/', lang), text: T(productsPage.title) }, { text: p[lang] }]}
     lines={[C(p[lang])]} lede={p.blurb[lang]}>
     <figure class="phead__cover fig" data-reveal>
-      <div class="fig__frame"><Img class="img--now" im={set[0]} alt="" sizes="(max-width: 760px) 92vw, 44vw" eager style={`view-transition-name:p-${p.slug}`} /></div>
+      <div class="fig__frame"><Img im={set[0]} alt="" sizes="(max-width: 760px) 92vw, 44vw" eager /></div>
       <figcaption class="mono"><span>{ui.fig[lang]} {pad(i + 1)} · <b>{pad(photos.length)} {T(ui.photos)}</b></span></figcaption>
     </figure>
   </PageHead>

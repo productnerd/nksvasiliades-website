@@ -5,6 +5,7 @@ import Figure from '../../components/Figure.astro';
 import Arrow from '../../components/Arrow.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import CTA from '../../components/CTA.astro';
+import ProductGrid from '../../components/ProductGrid.astro';
 import { home, products, projects, clients, company, ui } from '../../data/site.js';
 import { langPaths, langOf, href, caps, img, pad } from '../../lib/site.js';
 
@@ -12,7 +13,6 @@ export const getStaticPaths = langPaths;
 const lang = langOf(Astro.params.lang);
 const T = (o) => o[lang];
 const C = (s) => caps(s, lang);
-const photos = (slug) => img[`products/${slug}`].length - 1;
 const art = img['products/works-of-art'];
 // a dozen of the best-known names for the home page; the full list is on /clients/
 const FEATURED = ['Louis Hotels', 'Amathina Luxury Hotels', 'Aphrodite Hills', 'Hellenic Bank', 'Barclays Bank', 'McDonald’s',
@@ -50,17 +50,13 @@ const jsonld = {
     </div>
     <div class="wrap">
       <dl class="specs">
-        {home.specs.map((s, i) => {
-          const n = parseInt(s.value, 10);
-          const isYear = n > 1900;
-          return (
-            <div class="specs__cell" data-reveal style={`--i:${i}`}>
-              <dt class="mono">{pad(i + 1)}</dt>
-              <dd class="specs__v" {...(!isYear && { 'data-count': n, 'data-pad': s.value.length - (s.value.endsWith('+') ? 1 : 0), 'data-suffix': s.value.endsWith('+') ? '+' : '' })}>{s.value}</dd>
-              <dd class="mono specs__l">{T(s.label)}</dd>
-            </div>
-          );
-        })}
+        {home.specs.map((s, i) => (
+          <div class="specs__cell" data-reveal style={`--i:${i}`}>
+            <dt class="mono">{pad(i + 1)}</dt>
+            <dd class="specs__v">{s.value}</dd>
+            <dd class="mono specs__l">{T(s.label)}</dd>
+          </div>
+        ))}
       </dl>
     </div>
   </section>
@@ -77,23 +73,7 @@ const jsonld = {
       <div class="make__intro">
         <p class="big" data-reveal>{T(home.statement)}</p>
       </div>
-      <ol class="plist" data-plist>
-        {products.map((p, i) => (
-          <li data-reveal style={`--i:${i % 4}`}>
-            <a class="plist__row" href={href(`products/${p.slug}/`, lang)} data-preview={i}>
-              <span class="mono plist__no">{pad(i + 1)}</span>
-              <span class="plist__name">{C(p[lang])}</span>
-              <span class="plist__blurb">{p.blurb[lang]}</span>
-              <span class="mono plist__count">{pad(photos(p.slug))} {T(ui.photos)}</span>
-              <span class="plist__go"><Arrow /></span>
-              <Img class="plist__thumb" im={img[`products/${p.slug}`][0]} alt="" sizes="92vw" />
-            </a>
-          </li>
-        ))}
-      </ol>
-      <div class="plist__preview" aria-hidden="true" data-preview-box>
-        {products.map((p) => <Img im={img[`products/${p.slug}`][0]} alt="" sizes="380px" clean />)}
-      </div>
+      <ProductGrid lang={lang} cols={3} />
     </div>
   </section>
 
@@ -104,7 +84,7 @@ const jsonld = {
         {projects.map((p, i) => (
           <a class:list={['pcard', i < 2 ? 'pcard--half' : 'pcard--third']} href={href(`projects/${p.slug}/`, lang)} data-reveal style={`--i:${i % 3}`}>
             <div class="fig__frame">
-              <Img im={img[`projects/${p.slug}`][0]} alt={`${p.title[lang]}, ${p.place[lang]}`} sizes="(max-width: 760px) 92vw, 46vw" style={`view-transition-name:pr-${p.slug}`} />
+              <Img im={img[`projects/${p.slug}`][0]} alt={`${p.title[lang]}, ${p.place[lang]}`} sizes="(max-width: 760px) 92vw, 46vw" />
             </div>
             <div class="pcard__meta">
               <span class="mono">{pad(i + 1)} · {C(p.place[lang])}</span>
@@ -129,9 +109,9 @@ const jsonld = {
         </ol>
         <a class="link" href={href('products/works-of-art/', lang)} data-reveal>{C(T(ui.view))}: {C(products[9][lang])} <Arrow /></a>
       </div>
-      <div class="art__collage">
-        <div class="art__a"><div data-parallax="0.18"><Figure im={art[3]} lang={lang} no="02" caption={lang === 'el' ? 'Γλυπτό δίπλα στη θάλασσα' : 'Sculpture by the sea'} sizes="(max-width: 860px) 70vw, 30vw" /></div></div>
-        <div class="art__b"><div data-parallax="-0.12"><Figure im={art[14]} lang={lang} no="03" caption={lang === 'el' ? 'Αεροδρόμιο Πάφου' : 'Paphos airport'} sizes="(max-width: 860px) 80vw, 28vw" /></div></div>
+      <div class="art__imgs">
+        <Figure im={art[3]} lang={lang} no="02" caption={lang === 'el' ? 'Γλυπτό δίπλα στη θάλασσα' : 'Sculpture by the sea'} ratio="3 / 4" sizes="(max-width: 860px) 46vw, 24vw" />
+        <Figure im={art[14]} lang={lang} no="03" caption={lang === 'el' ? 'Αεροδρόμιο Πάφου' : 'Paphos airport'} ratio="3 / 4" sizes="(max-width: 860px) 46vw, 24vw" />
       </div>
     </div>
   </section>
