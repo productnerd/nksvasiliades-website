@@ -122,7 +122,10 @@ const examples = [
           <li class="example" data-reveal style={`--i:${i}`}>
             {ex.im
               ? <PhotoPrint im={ex.im} r={i % 2 ? 2.5 : -2.5} ratio="4 / 5" sizes="(max-width: 760px) 46vw, 23vw" alt={ex.place[lang]} />
-              : <figure class="pprint example__logo" style={`--r:${i % 2 ? 2.5 : -2.5}deg`}><div class="print__paper"><Img im={img.artLogos[ex.place.logo]} alt="" contain clean ratio="4 / 5" sizes="240px" /></div></figure>}
+              : <figure class="pprint example__logo example__todo" style={`--r:${i % 2 ? 2.5 : -2.5}deg`}>
+                  {/* PLACEHOLDER: photo of the work at this place still to come from the client */}
+                  <div class="print__paper"><Img im={img.artLogos[ex.place.logo]} alt="" contain clean ratio="4 / 5" sizes="240px" /><span class="example__soon">{L('Photo coming soon', 'Φωτογραφία σύντομα')}</span></div>
+                </figure>}
             <p class="example__name"><span class="mono">{pad(i + 1)}</span>{ex.place[lang]}</p>
           </li>
         ))}

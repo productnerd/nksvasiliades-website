@@ -1071,3 +1071,6 @@ main { overflow-x: clip; }
 }
 @media (max-width: 760px) { .woa-prints { columns: 2; } }
 .woa-plate__name { text-transform: uppercase; }
+/* placeholder prints: dashed frame and a small note until the real photo arrives */
+.example__todo .print__paper { position: relative; outline: 2px dashed rgba(44, 53, 64, .35); outline-offset: -8px; }
+.example__soon { position: absolute; left: 0; right: 0; bottom: 14%; text-align: center; font: italic 400 14px/1 var(--f-label); color: #5b6573; }

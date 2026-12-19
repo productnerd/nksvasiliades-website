@@ -10,6 +10,7 @@
 - [x] Redirects from all old WordPress URLs
 - [ ] Client to confirm: family details on the About page, new privacy text, final contact form route
 - [ ] Ask the client for a vector logo, original high-res photos and projects since 2016
+- [ ] Photos of the works of art at the Cyprus Sport Organisation and the Hellenic Bank headquarters (placeholders on Our Story, marked PLACEHOLDER in about.astro)
 - [ ] Publish a preview, then move to the real domain
 
 ## Review (16 Dec 2026)
