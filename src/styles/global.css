@@ -872,3 +872,29 @@ section { position: relative; }
   .pcat--3 > li { grid-column: span 2; }
   .pcat--3 > li:nth-child(3n + 1):nth-last-child(2), .pcat--3 > li:nth-child(3n + 2):nth-last-child(1) { grid-column: span 3; }
 }
+
+/* ── calmer hovers: a short pause, then a slow, soft movement; frames fade in rather than snap ── */
+@property --m { syntax: '<color>'; inherits: true; initial-value: rgba(214, 230, 247, .36); }
+.fig__frame::before { transition: --m .8s ease .12s, transform 1.4s cubic-bezier(.25, .46, .45, .94) .12s; }
+.pcat__card .img img, .pcard .img img, .case__photos .img img, .gallery .img img, .art__photos .img img {
+  transition: opacity .9s ease, transform 1.9s cubic-bezier(.25, .46, .45, .94) .12s;
+}
+.pcat__card:hover .img img, .pcard:hover .img img, .case__photos button:hover .img img,
+.gallery button:hover .img img, .art__photos button:hover .img img { transform: scale(1.025); }
+.case__photos .img, .art__photos .img { outline: 2px solid transparent; outline-offset: 4px; transition: outline-color .8s ease .12s; }
+.art-print button { transition: box-shadow .8s ease .12s; }
+.pcat__card .h3, .pcard__meta .h3 { text-decoration: underline 2px transparent; text-underline-offset: 6px; transition: text-decoration-color .7s ease .12s; }
+.pcat__card:hover .h3, .pcard:hover .pcard__meta .h3 { text-decoration-color: var(--red); }
+/* once revealed, prints move slowly on hover (no leftover reveal delay) */
+.js .art-print[data-reveal].is-in, .js .founder-print[data-reveal].is-in {
+  transition: opacity .8s ease, transform 1.6s cubic-bezier(.25, .46, .45, .94) .12s;
+}
+.js .art-print[data-reveal].is-in:hover { transform: translate(var(--dx, 0px), -4px) rotate(calc(var(--r, 0deg) * .3)) scale(1.015); }
+
+/* works-of-art places: two by two */
+.art__places { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--gap) * 2); }
+@media (max-width: 760px) { .art__places { grid-template-columns: 1fr; } }
+/* must outrank the reveal rule (.js [data-reveal].is-in .img img) so hovers keep the slow, delayed ease */
+html.js :is(.pcat__card, .pcard, .case__photos, .gallery, .art__photos) .img.is-loaded img {
+  transition: opacity .9s ease, transform 1.9s cubic-bezier(.25, .46, .45, .94) .12s;
+}

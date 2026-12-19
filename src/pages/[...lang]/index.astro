@@ -165,7 +165,6 @@ const jsonld = {
   <section class="pad clients-sec">
     <div class="wrap">
       <SectionHead no="04" title={C(T(home.sections.clients))} />
-      <p class="lede" data-reveal>{T(home.clients)}</p>
       <ul class="logo-grid">
         {logos.map((c, i) => <li class="logo-tile" data-reveal style={`--i:${i % 6}`}><Img im={c.im} alt={c.name} sizes="220px" contain clean ratio="16 / 9" /></li>)}
       </ul>
