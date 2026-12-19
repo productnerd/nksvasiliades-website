@@ -4437,50 +4437,6 @@
     2000
    ]
   },
-  "floating-stair": {
-   "src": "features/floating-stair",
-   "w": 2048,
-   "h": 1536,
-   "c": "#b8c8d8",
-   "sizes": [
-    800,
-    1400,
-    2000
-   ]
-  },
-  "perforated-facade": {
-   "src": "features/perforated-facade",
-   "w": 5312,
-   "h": 2988,
-   "c": "#080808",
-   "sizes": [
-    800,
-    1400,
-    2000
-   ]
-  },
-  "column-stair": {
-   "src": "features/column-stair",
-   "w": 2988,
-   "h": 5312,
-   "c": "#686868",
-   "sizes": [
-    800,
-    1400,
-    2000
-   ]
-  },
-  "glass-entrance": {
-   "src": "features/glass-entrance",
-   "w": 5312,
-   "h": 2988,
-   "c": "#080808",
-   "sizes": [
-    800,
-    1400,
-    2000
-   ]
-  },
   "ornate-stair": {
    "src": "features/ornate-stair",
    "w": 5312,
@@ -4492,17 +4448,6 @@
     2000
    ]
   },
-  "steel-stair": {
-   "src": "features/steel-stair",
-   "w": 1836,
-   "h": 3264,
-   "c": "#b8b8b8",
-   "sizes": [
-    800,
-    1400,
-    1836
-   ]
-  },
   "black-gate": {
    "src": "features/black-gate",
    "w": 1836,
@@ -4512,6 +4457,39 @@
     800,
     1400,
     1836
+   ]
+  },
+  "hotel-canopies": {
+   "src": "features/hotel-canopies",
+   "w": 5312,
+   "h": 2988,
+   "c": "#d8e8e8",
+   "sizes": [
+    800,
+    1400,
+    2000
+   ]
+  },
+  "coffee-table": {
+   "src": "features/coffee-table",
+   "w": 5312,
+   "h": 2988,
+   "c": "#c8b8a8",
+   "sizes": [
+    800,
+    1400,
+    2000
+   ]
+  },
+  "outdoor-kitchen": {
+   "src": "features/outdoor-kitchen",
+   "w": 5312,
+   "h": 2988,
+   "c": "#a8a8a8",
+   "sizes": [
+    800,
+    1400,
+    2000
    ]
   }
  },

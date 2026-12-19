@@ -925,3 +925,7 @@ html.js :is(.pcat__card, .pcard, .case__photos, .gallery, .art__photos) .img.is-
 @media (max-width: 1080px) { .logo-grid > li { width: calc((100% - 3 * 14px) / 4); } }
 @media (max-width: 760px) { .logo-grid > li { width: calc((100% - 14px) / 2); } }
 .products-top { padding-bottom: clamp(64px, 8vw, 120px); }
+/* project heads: title full width, the text under it (long Greek place names need the room) */
+.case__head .h2 { grid-column: 1 / -1; }
+.case__text, .case__tags { grid-column: 1 / span 8; }
+@media (max-width: 860px) { .case__text, .case__tags { grid-column: 1 / -1; } }

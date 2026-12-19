@@ -21,14 +21,14 @@ const artPicks = [3, 23, 32, 30, 46].map((i) => art[i]); // five, so the collage
 const logos = clients.map((c) => ({ ...c, im: img.clients[c.logo] }));
 const materials = T(home.materials);
 // the stack of prints beside the title, top print first
-// portrait and landscape prints mixed, like a real pile of photos
+// one strong photo of each kind of work, landscape-led, top print first
 const prints = [
-  { im: img.features['spiral-stair'], land: false, caption: { en: 'Spiral staircase', el: 'Ελικοειδής σκάλα' } },
-  { im: img.features['ornate-stair'], land: true, caption: { en: 'Curved staircase with wrought railing', el: 'Καμπύλη σκάλα με σφυρήλατο κάγκελο' } },
+  { im: img['projects/anthoupoli'][2], land: true, caption: { en: 'Glass bridge and railings, Anthoupoli', el: 'Γυάλινη γέφυρα και κάγκελα, Ανθούπολη' } },
+  { im: img.features['hotel-canopies'], land: true, caption: { en: 'Beach canopies for a hotel', el: 'Στέγαστρα παραλίας για ξενοδοχείο' } },
   { im: img.features['black-gate'], land: false, caption: { en: 'Metal gate', el: 'Μεταλλική καγκελόπορτα' } },
-  { im: img.features['floating-stair'], land: true, caption: { en: 'Outdoor staircase', el: 'Εξωτερική σκάλα' } },
-  { im: img.features['steel-stair'], land: false, caption: { en: 'Steel staircase with timber treads', el: 'Μεταλλική σκάλα με ξύλινα σκαλοπάτια' } },
-  { im: img.features['perforated-facade'], land: true, caption: { en: 'Perforated metal facade', el: 'Διάτρητη μεταλλική πρόσοψη' } },
+  { im: img.features['coffee-table'], land: true, caption: { en: 'Glass and steel coffee table', el: 'Τραπεζάκι από γυαλί και ατσάλι' } },
+  { im: img.features['ornate-stair'], land: true, caption: { en: 'Curved staircase with wrought railing', el: 'Καμπύλη σκάλα με σφυρήλατο κάγκελο' } },
+  { im: img.features['outdoor-kitchen'], land: true, caption: { en: 'Stainless steel outdoor kitchen', el: 'Εξωτερική κουζίνα από ανοξείδωτο' } },
 ].map((p) => ({ im: p.im, land: p.land, caption: p.caption[lang] }));
 
 const jsonld = {

@@ -32,13 +32,11 @@ const PROJECTS = {
 // Hand-picked high-res shots for the large moments (hero, feature bands).
 const FEATURES = {
   'spiral-stair': `${UNUSED}/20150604_183905.jpg`,
-  'floating-stair': `${UNUSED}/Φωτογραφία0309.jpg`,
-  'perforated-facade': `${UNUSED}/20150326_151503.jpg`,
-  'column-stair': `${SRC}/products/staircase/01-20160906_170234.jpg`,
-  'glass-entrance': `${UNUSED}/20150421_195038.jpg`,
   'ornate-stair': `${UNUSED}/20150911_160003.jpg`,
-  'steel-stair': `${UNUSED}/20131107_104508.jpg`,
   'black-gate': `${SRC}/products/metal-rails/02-20131107_104024.jpg`,
+  'hotel-canopies': `${UNUSED}/20150429_180023.jpg`,
+  'coffee-table': `${UNUSED}/20160208_193701.jpg`,
+  'outdoor-kitchen': `${UNUSED}/20150401_122815.jpg`,
 };
 
 const data = {};

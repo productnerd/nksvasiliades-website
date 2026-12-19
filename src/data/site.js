@@ -65,11 +65,11 @@ export const home = {
   eyebrow: { en: 'Metal & stainless steel · Limassol, Cyprus', el: 'Μεταλλικές & ανοξείδωτες κατασκευές · Λεμεσός' },
   headline: { en: ['Stainless steel,', 'shaped by hand.'], el: ['Ανοξείδωτο ατσάλι,', 'με μεράκι.'] },
   lede: {
-    en: 'A family workshop in Limassol, run by a man who has worked since he was twelve. Railings, staircases, doors, furniture and works of art, made to measure with meraki and philotimo.',
-    el: 'Οικογενειακό εργαστήριο στη Λεμεσό, με επικεφαλής έναν άνθρωπο που δουλεύει από τα δώδεκά του. Κάγκελα, σκάλες, πόρτες, έπιπλα και έργα τέχνης, στα μέτρα σας, με μεράκι και φιλότιμο.',
+    en: 'A family workshop in Limassol, run by a man who has worked since he was twelve. Railings, staircases, doors, furniture and works of art, made to measure.',
+    el: 'Οικογενειακό εργαστήριο στη Λεμεσό, με επικεφαλής έναν άνθρωπο που δουλεύει από τα δώδεκά του. Κάγκελα, σκάλες, πόρτες, έπιπλα και έργα τέχνης, στα μέτρα σας.',
   },
   story: {
-    title: { en: 'Meraki and philotimo', el: 'Μεράκι και φιλότιμο' },
+    title: { en: 'A family affair', el: 'Οικογενειακή υπόθεση' },
     text: {
       en: [
         'At twelve, Kyriakos Vassiliades left his village, Agia Marina Kelokedaron in Paphos, to look for work in Limassol. He started with odd jobs, with his mind and eyes always open. By eighteen he was one of three partners running S.K.S. Vassiliades Ltd, and in 2001 he founded N.K.S. Vassiliades.',
