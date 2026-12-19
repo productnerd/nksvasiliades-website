@@ -4347,6 +4347,44 @@
    ]
   }
  },
+ "artLogos": {
+  "cyprus-sport-organisation.jpg": {
+   "src": "art-logos/cyprus-sport-organisation",
+   "w": 1024,
+   "h": 430,
+   "c": "#f8f8f8",
+   "sizes": [
+    320
+   ]
+  },
+  "hellenic-bank.jpg": {
+   "src": "art-logos/hellenic-bank",
+   "w": 270,
+   "h": 138,
+   "c": "#083878",
+   "sizes": [
+    270
+   ]
+  },
+  "hermes-airports.png": {
+   "src": "art-logos/hermes-airports",
+   "w": 483,
+   "h": 240,
+   "c": "#080808",
+   "sizes": [
+    320
+   ]
+  },
+  "limassol-municipality.png": {
+   "src": "art-logos/limassol-municipality",
+   "w": 555,
+   "h": 133,
+   "c": "#f8f8f8",
+   "sizes": [
+    320
+   ]
+  }
+ },
  "features": {
   "spiral-stair": {
    "src": "features/spiral-stair",

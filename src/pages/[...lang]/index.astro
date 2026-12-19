@@ -77,8 +77,8 @@ const jsonld = {
   </section>
 
   <div class="wrap">
-    <ul class="materials" data-reveal="fade">
-      {materials.map((m) => <li>{C(m)}</li>)}
+    <ul class="materials">
+      {materials.map((m, i) => <li data-reveal style={`--i:${i}`}>{C(m)}</li>)}
     </ul>
   </div>
 
@@ -119,14 +119,14 @@ const jsonld = {
         <p class="big" data-reveal>{T(home.art)}</p>
         <ol class="art__places">
           {home.artPlaces.map((pl, i) => (
-            <li data-reveal style={`--i:${i}`}><span class="mono">{pad(i + 1)}</span><span class="art__place">{pl[lang]}</span>{pl.logo && <span class="logo-tile art__logo"><Img im={img.clients[pl.logo]} alt="" sizes="120px" contain clean ratio="16 / 9" /></span>}</li>
+            <li data-reveal style={`--i:${i}`}><span class="mono">{pad(i + 1)}</span><span class="art__place">{pl[lang]}</span>{pl.logo && <span class="logo-tile art__logo"><Img im={img.artLogos[pl.logo]} alt="" sizes="120px" contain clean ratio="16 / 9" /></span>}</li>
           ))}
         </ol>
       </div>
     </div>
     <ul class="wrap art__photos" data-gallery data-label={T(home.sections.art)}>
       {artPicks.map((im, i) => (
-        <li class="art-print" data-reveal style={`--i:${i % 3}`}>
+        <li class="art-print" data-reveal style={`--i:${i}`}>
           <button type="button" data-full={imgSrc(im)} data-w={im.w} data-h={im.h} aria-label={`${T(ui.lightbox.open)} ${i + 1} / ${artPicks.length}: ${T(home.sections.art)}`}>
             <Img im={im} alt={`${T(home.sections.art)}, ${i + 1}`} sizes="(max-width: 760px) 46vw, 40vw" clean />
           </button>

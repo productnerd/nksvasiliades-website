@@ -29,7 +29,7 @@ export const ui = {
   nav: {
     products: { en: 'Products', el: 'Προϊόντα' },
     projects: { en: 'Projects', el: 'Έργα' },
-    about: { en: 'About', el: 'Η Εταιρεία' },
+    about: { en: 'Our story', el: 'Η ιστορία μας' },
     clients: { en: 'Clients', el: 'Πελάτες' },
     somfy: { en: 'Somfy', el: 'Somfy' },
     contact: { en: 'Contact', el: 'Επικοινωνία' },
@@ -95,10 +95,10 @@ export const home = {
     el: 'Έργα μας στέκονται σε δημόσιους χώρους: στον Μώλο της Λεμεσού, στο αεροδρόμιο Πάφου, στα γραφεία του Κυπριακού Οργανισμού Αθλητισμού και στα κεντρικά γραφεία της Ελληνικής Τράπεζας.',
   },
   artPlaces: [
-    { en: 'Limassol Molos', el: 'Μώλος Λεμεσού' },
-    { en: 'Paphos International Airport', el: 'Διεθνές Αεροδρόμιο Πάφου' },
-    { en: 'Cyprus Sport Organisation', el: 'Κυπριακός Οργανισμός Αθλητισμού' },
-    { en: 'Hellenic Bank headquarters', el: 'Κεντρικά γραφεία Ελληνικής Τράπεζας', logo: 'Hellenic-Bank.jpg' },
+    { en: 'Limassol Molos', el: 'Μώλος Λεμεσού', logo: 'limassol-municipality.png' },
+    { en: 'Paphos International Airport', el: 'Διεθνές Αεροδρόμιο Πάφου', logo: 'hermes-airports.png' },
+    { en: 'Cyprus Sport Organisation', el: 'Κυπριακός Οργανισμός Αθλητισμού', logo: 'cyprus-sport-organisation.jpg' },
+    { en: 'Hellenic Bank headquarters', el: 'Κεντρικά γραφεία Ελληνικής Τράπεζας', logo: 'hellenic-bank.jpg' },
   ],
   clients: {
     en: 'Hotels, banks, developers, shops and restaurants across Cyprus.',
@@ -188,9 +188,8 @@ export const projectsPage = {
 };
 
 export const about = {
-  title: { en: 'About', el: 'Η Εταιρεία' },
+  title: { en: 'Our story', el: 'Η ιστορία μας' },
   description: { en: 'The story of N.K.S. Vassiliades Ltd, a family metalwork business in Limassol founded by Kyriakos Vassiliades.', el: 'Η ιστορία της Ν.Κ.Σ Βασιλειάδη Λτδ, οικογενειακής επιχείρησης μεταλλικών κατασκευών στη Λεμεσό, που ίδρυσε ο Κυριάκος Βασιλειάδης.' },
-  kicker: { en: 'Our story', el: 'Η ιστορία μας' },
   opening: { en: 'It all started with a twelve-year-old boy.', el: 'Όλα ξεκίνησαν από ένα αγόρι δώδεκα χρόνων.' },
   story: {
     en: [

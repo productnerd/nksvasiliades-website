@@ -75,6 +75,9 @@ await group('about', `${SRC}/about`, ['about-us-image.jpg'], [640]);
 // client logos keep their names so the client list can refer to them
 data.clients = {};
 for (const f of await ls(`${SRC}/clients`)) data.clients[f] = await make(`${SRC}/clients/${f}`, `clients/${f.replace(/\.\w+$/, '').toLowerCase()}`, [320]);
+// logos of the places where the works of art stand (downloaded from each organisation's own website)
+data.artLogos = {};
+for (const f of await ls(`${SRC}/art-logos`)) data.artLogos[f] = await make(`${SRC}/art-logos/${f}`, `art-logos/${f.replace(/\.\w+$/, '')}`, [320]);
 data.features = {};
 for (const [k, f] of Object.entries(FEATURES)) data.features[k] = await make(f, `features/${k}`, [800, 1400, 2000]);
 

@@ -17,7 +17,7 @@ const L = (en, el) => (lang === 'el' ? el : en);
 ---
 <Base lang={lang} path="about/" title={T(about.title)} description={T(about.description)} image={shop[1]}>
   <PageHead lang={lang} sheet="04" crumbs={[{ href: href('', lang), text: 'N.K.S.' }, { text: T(about.title) }]}
-    kicker={C(T(about.kicker))} lines={[C(T(about.opening))]} />
+    lines={[C(T(about.opening))]} />
 
   <section class="wrap pad-sm story">
     <div class="prose story__prose" data-reveal>{T(about.story).map((p) => <p>{p}</p>)}</div>

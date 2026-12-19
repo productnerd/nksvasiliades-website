@@ -92,11 +92,11 @@ if (stack) {
   let timer = 0, onScreen = true;
   const run = () => {
     clearInterval(timer);
-    if (!reduce && onScreen && !document.hidden && stack.classList.contains('is-dealt')) timer = setInterval(cycle, 4200);
+    if (!reduce && onScreen && !document.hidden && stack.classList.contains('is-dealt')) timer = setInterval(cycle, 5000);
   };
   new MutationObserver(() => {
     if (stack.classList.contains('is-in') && !stack.classList.contains('is-dealt')) {
-      setTimeout(() => { stack.classList.add('is-dealt'); run(); }, 1700);
+      setTimeout(() => { stack.classList.add('is-dealt'); run(); }, 700 + 4 * 1100 + 1700); // after the last print lands
     }
   }).observe(stack, { attributes: true, attributeFilter: ['class'] });
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; run(); }).observe(stack);
