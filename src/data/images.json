@@ -4448,17 +4448,6 @@
     2000
    ]
   },
-  "pergola": {
-   "src": "features/pergola",
-   "w": 5312,
-   "h": 2988,
-   "c": "#f8f8f8",
-   "sizes": [
-    800,
-    1400,
-    2000
-   ]
-  },
   "perforated-facade": {
    "src": "features/perforated-facade",
    "w": 5312,
@@ -4492,15 +4481,26 @@
     2000
    ]
   },
-  "shop-display": {
-   "src": "features/shop-display",
-   "w": 2988,
-   "h": 5312,
-   "c": "#080808",
+  "ornate-stair": {
+   "src": "features/ornate-stair",
+   "w": 5312,
+   "h": 2988,
+   "c": "#b8a8a8",
    "sizes": [
     800,
     1400,
     2000
+   ]
+  },
+  "steel-stair": {
+   "src": "features/steel-stair",
+   "w": 1836,
+   "h": 3264,
+   "c": "#b8b8b8",
+   "sizes": [
+    800,
+    1400,
+    1836
    ]
   },
   "black-gate": {

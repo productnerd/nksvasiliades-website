@@ -6,7 +6,7 @@ import WaIcon from '../../components/WaIcon.astro';
 import HeroStack from '../../components/HeroStack.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import ProductGrid from '../../components/ProductGrid.astro';
-import { home, products, projects, clients, company, ui } from '../../data/site.js';
+import { home, products, projects, clients, partners, company, ui } from '../../data/site.js';
 import { langPaths, langOf, href, caps, img, imgSrc, pad, waHref } from '../../lib/site.js';
 
 export const getStaticPaths = langPaths;
@@ -18,19 +18,16 @@ const heritage = img.heritage; // old film scans of the workshop and early jobs
 // different works of art (no photo repeats the hero's): seafront sculpture, lobby wall piece,
 // branch sculpture, Paphos airport figures, frames in a park
 const artPicks = [3, 23, 32, 30, 46].map((i) => art[i]); // five, so the collage sits in two lines
-// a dozen of the best-known names for the home page; the full list is on /clients/
-const FEATURED = ['Louis Hotels', 'Amathina Luxury Hotels', 'Aphrodite Hills', 'Hellenic Bank', 'Barclays Bank', 'McDonald’s',
-  'Cybarco', 'Lanitis Aristophanous', 'Interlink', 'GCC General Construction Company', 'Iacovou Bros', 'Pantheo Eye Center'];
-const logos = FEATURED.map((n) => clients.find((c) => c.name === n)).map((c) => ({ ...c, im: img.clients[c.logo] }));
+const logos = clients.map((c) => ({ ...c, im: img.clients[c.logo] }));
 const materials = T(home.materials);
 // the stack of prints beside the title, top print first
 // portrait and landscape prints mixed, like a real pile of photos
 const prints = [
   { im: img.features['spiral-stair'], land: false, caption: { en: 'Spiral staircase', el: 'Ελικοειδής σκάλα' } },
-  { im: img.features['pergola'], land: true, caption: { en: 'Pergola', el: 'Πέργκολα' } },
+  { im: img.features['ornate-stair'], land: true, caption: { en: 'Curved staircase with wrought railing', el: 'Καμπύλη σκάλα με σφυρήλατο κάγκελο' } },
   { im: img.features['black-gate'], land: false, caption: { en: 'Metal gate', el: 'Μεταλλική καγκελόπορτα' } },
   { im: img.features['floating-stair'], land: true, caption: { en: 'Outdoor staircase', el: 'Εξωτερική σκάλα' } },
-  { im: img.features['shop-display'], land: false, caption: { en: 'Shop display', el: 'Βιτρίνα καταστήματος' } },
+  { im: img.features['steel-stair'], land: false, caption: { en: 'Steel staircase with timber treads', el: 'Μεταλλική σκάλα με ξύλινα σκαλοπάτια' } },
   { im: img.features['perforated-facade'], land: true, caption: { en: 'Perforated metal facade', el: 'Διάτρητη μεταλλική πρόσοψη' } },
 ].map((p) => ({ im: p.im, land: p.land, caption: p.caption[lang] }));
 
@@ -165,10 +162,17 @@ const jsonld = {
   <section class="pad clients-sec">
     <div class="wrap">
       <SectionHead no="04" title={C(T(home.sections.clients))} />
-      <ul class="logo-grid">
-        {logos.map((c, i) => <li class="logo-tile" data-reveal style={`--i:${i % 6}`}><Img im={c.im} alt={c.name} sizes="220px" contain clean ratio="16 / 9" /></li>)}
+      <ul class="logo-grid" data-reveal="seq">
+        {logos.map((c, i) => <li class="logo-tile" style={`--i:${i}`}><Img im={c.im} alt={c.name} sizes="220px" contain clean ratio="16 / 9" eager /></li>)}
       </ul>
-      <a class="link sec-more" href={href('clients/', lang)}>{C(T(home.sections.clientsLink))} <Arrow /></a>
+      <div class="partners home-partners" data-reveal>
+        {partners.map((g) => (
+          <div class="partners__group">
+            <h3 class="label">{C(g.group[lang])}</h3>
+            <ul>{g.names.map((n) => <li>{n[lang]}</li>)}</ul>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 

@@ -33,11 +33,11 @@ const PROJECTS = {
 const FEATURES = {
   'spiral-stair': `${UNUSED}/20150604_183905.jpg`,
   'floating-stair': `${UNUSED}/Φωτογραφία0309.jpg`,
-  pergola: `${UNUSED}/20150302_115018.jpg`,
   'perforated-facade': `${UNUSED}/20150326_151503.jpg`,
   'column-stair': `${SRC}/products/staircase/01-20160906_170234.jpg`,
   'glass-entrance': `${UNUSED}/20150421_195038.jpg`,
-  'shop-display': `${UNUSED}/20150228_160134.jpg`,
+  'ornate-stair': `${UNUSED}/20150911_160003.jpg`,
+  'steel-stair': `${UNUSED}/20131107_104508.jpg`,
   'black-gate': `${SRC}/products/metal-rails/02-20131107_104024.jpg`,
 };
 
