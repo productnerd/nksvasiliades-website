@@ -11,11 +11,10 @@ const SLOTS = [[0, 0, -2], [20, -16, 3.5], [-18, -26, -5.5], [28, -36, 6.5], [-8
     {prints.map((p, i) => {
       const [x, y, r] = SLOTS[i];
       return (
-        <figure class="print" data-print style={`--k:${i};--x:${x}px;--y:${y}px;--r:${r}deg;z-index:${prints.length - i}`}>
+        <figure class="print" data-print aria-label={p.caption} style={`--k:${i};--x:${x}px;--y:${y}px;--r:${r}deg;z-index:${prints.length - i}`}>
           <span class="print__shadow" aria-hidden="true"></span>
           <div class="print__paper">
-            <Img im={p.im} alt="" ratio="4 / 5" sizes="(max-width: 860px) 72vw, 30vw" eager={i < 2} clean />
-            <figcaption>{p.caption}</figcaption>
+            <Img im={p.im} alt="" ratio="4 / 5" sizes="(max-width: 860px) 86vw, 36vw" eager={i < 2} clean />
           </div>
         </figure>
       );

@@ -46,6 +46,7 @@ const indexable = process.env.INDEX === '1';
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#22507f" />
     <link rel="icon" type="image/png" href={asset('favicon.png')} />
+    <link rel="sitemap" href={asset('sitemap.xml')} />
     <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
     {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
     <script is:inline>

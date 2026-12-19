@@ -1,20 +1,21 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Img from '../../components/Img.astro';
-import Figure from '../../components/Figure.astro';
 import Arrow from '../../components/Arrow.astro';
 import WaIcon from '../../components/WaIcon.astro';
 import HeroStack from '../../components/HeroStack.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import ProductGrid from '../../components/ProductGrid.astro';
 import { home, products, projects, clients, company, ui } from '../../data/site.js';
-import { langPaths, langOf, href, caps, img, pad, waHref } from '../../lib/site.js';
+import { langPaths, langOf, href, caps, img, imgSrc, pad, waHref } from '../../lib/site.js';
 
 export const getStaticPaths = langPaths;
 const lang = langOf(Astro.params.lang);
 const T = (o) => o[lang];
 const C = (s) => caps(s, lang);
 const art = img['products/works-of-art'];
+// six works of art for the home page: the seafront sculpture, Paphos airport, lobby pieces, figures in the workshop
+const artPicks = [3, 14, 1, 16, 2, 9].map((i) => art[i]);
 // a dozen of the best-known names for the home page; the full list is on /clients/
 const FEATURED = ['Louis Hotels', 'Amathina Luxury Hotels', 'Aphrodite Hills', 'Hellenic Bank', 'Barclays Bank', 'McDonald’s',
   'Cybarco', 'Lanitis Aristophanous', 'Interlink', 'GCC General Construction Company', 'Iacovou Bros', 'Pantheo Eye Center'];
@@ -37,20 +38,26 @@ const jsonld = {
   address: { '@type': 'PostalAddress', streetAddress: 'Isaia 10, Agios Spyridonas', postalCode: '3048', addressLocality: 'Limassol', addressCountry: 'CY' },
   geo: { '@type': 'GeoCoordinates', latitude: company.geo.lat, longitude: company.geo.lng },
   foundingDate: '2001', url: Astro.site?.href,
+  founder: { '@type': 'Person', name: 'Kyriakos Vassiliades' },
+  areaServed: { '@type': 'Country', name: 'Cyprus' },
+  knowsLanguage: ['en', 'el'],
+  description: home.description.en,
+  logo: new URL(`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}img/brand/logo.png`, Astro.site).href,
+  contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: '+35799652187', availableLanguage: ['English', 'Greek'] },
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Stainless steel and metal constructions',
+    itemListElement: products.map((p) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: p.en, alternateName: p.el, description: p.blurb.en } })) },
 };
 ---
 <Base lang={lang} path="" title={T(home.title)} description={T(home.description)} jsonld={jsonld}>
   <section class="hero">
     <div class="wrap hero__grid">
       <div class="hero__text">
-        <p class="label" data-reveal>{C(T(home.eyebrow))}</p>
         <h1 class="display hero__title" data-lines>
           {T(home.headline).map((l, i, all) => <span class="ln" style={`--i:${i}`}><span>{C(i === all.length - 1 ? l.replace(/\.$/, '') : l)}</span></span>)}
         </h1>
         <p class="lede" data-reveal style="--i:3">{T(home.lede)}</p>
         <div class="hero__ctas" data-reveal style="--i:4">
           <a class="btn" href={waHref(lang)} target="_blank" rel="noopener"><WaIcon /> {C(T(ui.whatsapp))}</a>
-          <a class="btn btn--ghost" href={href('projects/', lang)}>{C(T(home.ctaWork))} <Arrow /></a>
         </div>
       </div>
       <HeroStack prints={prints} label={T(home.heroStack)} />
@@ -114,13 +121,18 @@ const jsonld = {
             <li data-reveal style={`--i:${i}`}><span class="mono">{pad(i + 1)}</span>{pl[lang]}</li>
           ))}
         </ol>
-        <a class="link" href={href('products/works-of-art/', lang)} data-reveal>{C(T(ui.view))}: {C(products[9][lang])} <Arrow /></a>
-      </div>
-      <div class="art__imgs">
-        <Figure im={art[3]} lang={lang} no="02" caption={lang === 'el' ? 'Γλυπτό δίπλα στη θάλασσα' : 'Sculpture by the sea'} ratio="3 / 4" sizes="(max-width: 860px) 46vw, 24vw" />
-        <Figure im={art[14]} lang={lang} no="03" caption={lang === 'el' ? 'Αεροδρόμιο Πάφου' : 'Paphos airport'} ratio="3 / 4" sizes="(max-width: 860px) 46vw, 24vw" />
       </div>
     </div>
+    <ul class="wrap art__photos" data-gallery data-label={T(home.sections.art)}>
+      {artPicks.map((im, i) => (
+        <li class="art-print" data-reveal style={`--i:${i % 3}`}>
+          <button type="button" data-full={imgSrc(im)} data-w={im.w} data-h={im.h} aria-label={`${T(ui.lightbox.open)} ${i + 1} / ${artPicks.length}: ${T(home.sections.art)}`}>
+            <Img im={im} alt={`${T(home.sections.art)}, ${i + 1}`} sizes="(max-width: 760px) 46vw, 40vw" clean />
+          </button>
+        </li>
+      ))}
+    </ul>
+    <div class="wrap"><a class="link sec-more" href={href('products/works-of-art/', lang)}>{C(T(ui.view))}: {C(products[9][lang])} <Arrow /></a></div>
   </section>
 
   <section class="pad clients-sec">
