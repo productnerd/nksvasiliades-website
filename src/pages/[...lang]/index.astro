@@ -15,6 +15,7 @@ const lang = langOf(Astro.params.lang);
 const T = (o) => o[lang];
 const C = (s) => caps(s, lang);
 const art = img['products/works-of-art'];
+const heritage = img.heritage; // old film scans of the workshop and early jobs
 // six different works of art (no photo repeats the hero's): seafront sculpture, Paphos airport figures,
 // lobby wall piece, branch sculpture, stainless star, frames in a park
 const artPicks = [3, 30, 23, 32, 44, 46].map((i) => art[i]);
@@ -92,6 +93,18 @@ const jsonld = {
         <a class="link" href={href('about/', lang)} data-reveal>{C(T(home.story.link))} <Arrow /></a>
       </div>
     </div>
+    <div class="wrap heritage">
+      <p class="label heritage__label" data-reveal>{C(T(home.story.archive))}</p>
+      <ul class="heritage__prints" data-gallery data-label={T(home.story.archive)}>
+        {heritage.map((im, i) => (
+          <li class="art-print heritage__print" data-reveal style={`--i:${i}`}>
+            <button type="button" data-full={imgSrc(im)} data-w={im.w} data-h={im.h} aria-label={`${T(ui.lightbox.open)} ${i + 1} / ${heritage.length}: ${T(home.story.archive)}`}>
+              <Img im={im} alt={`${T(home.story.archive)}, ${i + 1}`} sizes="(max-width: 760px) 46vw, 26vw" clean />
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
   </section>
 
   <section class="pad">
@@ -108,7 +121,7 @@ const jsonld = {
       <SectionHead no="02" title={C(T(home.sections.projects))} />
       <div class="pgrid">
         {projects.map((p, i) => (
-          <a class:list={['pcard', i < 2 ? 'pcard--half' : 'pcard--third']} href={href(`projects/#${p.slug}`, lang)} data-reveal style={`--i:${i % 3}`}>
+          <a class:list={['pcard', i < 2 ? 'pcard--half' : 'pcard--third']} href={href(`products/#${p.slug}`, lang)} data-reveal style={`--i:${i % 3}`}>
             <div class="fig__frame">
               <Img im={img[`projects/${p.slug}`][0]} alt={`${p.title[lang]}, ${p.place[lang]}`} sizes="(max-width: 760px) 92vw, 46vw" />
             </div>
@@ -120,7 +133,7 @@ const jsonld = {
           </a>
         ))}
       </div>
-      <a class="link sec-more" href={href('projects/', lang)}>{C(T(ui.allProjects))} <Arrow /></a>
+      <a class="link sec-more" href={href('products/#projects', lang)}>{C(T(ui.allProjects))} <Arrow /></a>
     </div>
   </section>
 

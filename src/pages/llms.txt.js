@@ -20,7 +20,7 @@ export function GET() {
 ${products.map((p) => `- [${p.en}](${siteUrl(`products/${p.slug}/`, 'en')}): ${p.blurb.en}`).join('\n')}
 
 ## Projects
-${projects.map((p) => `- [${p.title.en}, ${p.place.en}](${siteUrl(`projects/#${p.slug}`, 'en')}): ${p.text.en}`).join('\n')}
+${projects.map((p) => `- [${p.title.en}, ${p.place.en}](${siteUrl(`products/#${p.slug}`, 'en')}): ${p.text.en}`).join('\n')}
 
 ## Works of art
 ${home.artPlaces.map((p) => `- ${p.en}`).join('\n')}

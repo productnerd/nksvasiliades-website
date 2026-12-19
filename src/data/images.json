@@ -4385,6 +4385,46 @@
    ]
   }
  },
+ "heritage": [
+  {
+   "src": "heritage/00",
+   "w": 800,
+   "h": 600,
+   "c": "#f8e8d8",
+   "sizes": [
+    640,
+    800
+   ]
+  },
+  {
+   "src": "heritage/01",
+   "w": 800,
+   "h": 600,
+   "c": "#181818",
+   "sizes": [
+    640,
+    800
+   ]
+  },
+  {
+   "src": "heritage/02",
+   "w": 450,
+   "h": 600,
+   "c": "#d8e8d8",
+   "sizes": [
+    450
+   ]
+  },
+  {
+   "src": "heritage/03",
+   "w": 450,
+   "h": 600,
+   "c": "#f8e8d8",
+   "sizes": [
+    450
+   ]
+  }
+ ],
  "features": {
   "spiral-stair": {
    "src": "features/spiral-stair",

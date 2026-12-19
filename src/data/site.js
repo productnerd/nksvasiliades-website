@@ -27,7 +27,7 @@ export const company = {
 
 export const ui = {
   nav: {
-    products: { en: 'Products', el: 'Προϊόντα' },
+    products: { en: 'Products & projects', el: 'Προϊόντα & έργα' },
     projects: { en: 'Projects', el: 'Έργα' },
     about: { en: 'Our story', el: 'Η ιστορία μας' },
     clients: { en: 'Clients', el: 'Πελάτες' },
@@ -82,6 +82,7 @@ export const home = {
     },
     link: { en: 'Read our story', el: 'Η ιστορία μας' },
     caption: { en: 'Kyriakos Vassiliades', el: 'Κυριάκος Βασιλειάδης' },
+    archive: { en: 'From the family archive', el: 'Από το οικογενειακό αρχείο' },
   },
   ctaWork: { en: 'See our work', el: 'Δείτε τη δουλειά μας' },
   heroStack: { en: 'Photos of our work', el: 'Φωτογραφίες από τη δουλειά μας' },

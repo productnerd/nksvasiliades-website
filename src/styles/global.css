@@ -705,8 +705,10 @@ section { position: relative; }
 
 /* ── typeface options (preview only, see /type/) ── */
 [data-type='garamond'] { --f-display: 'EB Garamond Variable', Garamond, serif; --f-label: 'EB Garamond Variable', Garamond, serif; }
-[data-type='noto'] { --f-display: 'Noto Serif Display Variable', Georgia, serif; --f-label: 'Noto Serif Display Variable', Georgia, serif; }
-[data-type='alegreya'] { --f-display: 'Alegreya Variable', Georgia, serif; --f-label: 'Alegreya Variable', Georgia, serif; }
+[data-type='source'] { --f-display: 'Source Serif 4 Variable', Georgia, serif; --f-label: 'Source Serif 4 Variable', Georgia, serif; }
+/* slender modern: Commissioner (by the Greek designer Kostas Bartsokas) at a lighter weight, contact details stay in Literata italic */
+[data-type='commissioner'] { --f-display: 'Commissioner Variable', system-ui, sans-serif; }
+[data-type='commissioner'] :is(.display, .h1, .h2, .h3, .specs__v, .ruler__when, .map__addr, .tpick__opt) { font-weight: 500; letter-spacing: .03em; }
 [data-type='slab'] { --f-display: 'Roboto Slab Variable', Rockwell, serif; }
 .hero { overflow-x: clip; }
 .btn { height: auto; min-height: 54px; padding-block: 12px; line-height: 1.25; }
@@ -822,3 +824,42 @@ section { position: relative; }
   .story-band__fig { grid-column: 1 / span 8; }
   .story-band__text { grid-column: 1 / -1; }
 }
+
+/* heritage prints under the story: old film scans laid on the mat */
+.heritage { margin-top: clamp(48px, 6vw, 88px); }
+.heritage__label { margin-bottom: 18px; }
+.heritage__prints { display: grid; grid-template-columns: 1.3fr 1.3fr 1fr 1fr; gap: 0 4px; align-items: start; }
+.heritage__print:nth-child(1) { --r: -2.2deg; --dx: 6px; --w: 100%; margin-top: 18px; }
+.heritage__print:nth-child(2) { --r: 1.8deg; --dx: -10px; --w: 96%; margin-top: 0; }
+.heritage__print:nth-child(3) { --r: -1.4deg; --dx: -14px; --w: 100%; margin-top: 30px; }
+.heritage__print:nth-child(4) { --r: 2.6deg; --dx: -20px; --w: 100%; margin-top: -4px; }
+@media (max-width: 760px) { .heritage__prints { grid-template-columns: 1fr 1fr; gap: 14px 6px; } }
+.heritage__print:nth-child(n) { grid-column: auto; }
+.cases > div:first-child .shead { margin-bottom: 18px; }
+@media (max-width: 760px) {
+  .pcat__meta { grid-template-columns: 36px minmax(0, 1fr); }
+  .pcat__count { grid-column: 2; grid-row: 3; margin-top: 4px; }
+  .pcat__card .h3 { overflow-wrap: anywhere; }
+}
+
+/* heritage prints: one loose row, overlapping like photos dropped on a table */
+.heritage__prints { display: flex; align-items: flex-start; justify-content: center; gap: 0; padding: 20px 0 30px; }
+.heritage__print:nth-child(n) { margin-top: 0; --dx: 0px; }
+.heritage__print { flex: 0 1 auto; position: relative; }
+.heritage__print:nth-child(1) { width: 30%; --r: -3deg; margin-top: 26px; z-index: 1; }
+.heritage__print:nth-child(2) { width: 30%; --r: 2.4deg; margin-left: -4%; z-index: 2; }
+.heritage__print:nth-child(3) { width: 21%; --r: -1.6deg; margin-left: -3%; margin-top: 40px; z-index: 3; }
+.heritage__print:nth-child(4) { width: 21%; --r: 3.4deg; margin-left: -2%; margin-top: 6px; z-index: 2; }
+@media (max-width: 760px) {
+  .heritage__prints { gap: 0; }
+  .heritage__print:nth-child(1), .heritage__print:nth-child(2) { width: 32%; }
+  .heritage__print:nth-child(3), .heritage__print:nth-child(4) { width: 24%; }
+  .heritage__print button { padding: 5px; }
+}
+/* long Greek words in the big "next" title on phones */
+@media (max-width: 760px) { .nextnav__link .h1 { font-size: clamp(28px, 8.4vw, 44px); overflow-wrap: anywhere; } }
+
+/* photo hovers: a cream frame instead of red */
+.case__photos button:hover .img, .art__photos button:hover .img { outline: 2px solid rgba(239, 235, 228, .85); outline-offset: 4px; }
+.art-print button:hover { box-shadow: 0 0 0 2px rgba(239, 235, 228, .85); }
+.pcard:hover .fig__frame::before, .pcat__card:hover .fig__frame::before { --m: rgba(239, 235, 228, .85); }

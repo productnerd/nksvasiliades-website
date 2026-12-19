@@ -78,6 +78,8 @@ for (const f of await ls(`${SRC}/clients`)) data.clients[f] = await make(`${SRC}
 // logos of the places where the works of art stand (downloaded from each organisation's own website)
 data.artLogos = {};
 for (const f of await ls(`${SRC}/art-logos`)) data.artLogos[f] = await make(`${SRC}/art-logos/${f}`, `art-logos/${f.replace(/\.\w+$/, '')}`, [320]);
+// heritage: old film scans of the workshop and early jobs, from the family archive
+await group('heritage', `${UNUSED.replace('2016-09', '2016-02')}`, ['0003.jpg', '0061.jpg', '0050.jpg', '0053.jpg'], [640, 1280]);
 data.features = {};
 for (const [k, f] of Object.entries(FEATURES)) data.features[k] = await make(f, `features/${k}`, [800, 1400, 2000]);
 
