@@ -12,7 +12,7 @@ const L = (en, gr) => (el ? gr : en);
     <div class="tblock">
       <div class="foot__brand">
         <img src={asset('img/brand/logo.png')} width="300" height="171" alt={company[lang]} loading="lazy" />
-        <p class="mono">{L('Metal & stainless steel constructions', 'Μεταλλικές & ανοξείδωτες κατασκευές')}</p>
+        <p class="foot__motto">{L('A family workshop in Limassol, working with meraki and philotimo.', 'Οικογενειακό εργαστήριο στη Λεμεσό, με μεράκι και φιλότιμο.')}</p>
       </div>
       <dl><dt class="mono">{L('Workshop & offices', 'Εργαστήριο & γραφεία')}</dt>
         <dd>{company.address[lang].map((l) => <>{l}<br /></>)}</dd></dl>

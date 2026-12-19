@@ -811,3 +811,14 @@ section { position: relative; }
 .js .art-print[data-reveal] { transform: translate(calc(var(--dx, 0px) + 24px), -70px) rotate(calc(var(--r, 0deg) * 3)); }
 .js .art-print[data-reveal].is-in { transform: translate(var(--dx, 0px), 0) rotate(var(--r, 0deg)); }
 @media (max-width: 760px) { .art-print:nth-child(n) { --dx: 0px; } }
+
+/* the family story on the home page */
+.story-band__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: center; }
+.story-band__fig { grid-column: 1 / span 4; max-width: 360px; }
+.story-band__text { grid-column: 6 / -1; display: grid; gap: 26px; justify-items: start; }
+.story-band__prose { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.65; max-width: 60ch; color: var(--mute-2); }
+.foot__motto { font: italic 400 17px/1.4 var(--f-label); color: var(--paper); max-width: 26ch; }
+@media (max-width: 860px) {
+  .story-band__fig { grid-column: 1 / span 8; }
+  .story-band__text { grid-column: 1 / -1; }
+}

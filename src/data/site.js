@@ -65,8 +65,23 @@ export const home = {
   eyebrow: { en: 'Metal & stainless steel · Limassol, Cyprus', el: 'Μεταλλικές & ανοξείδωτες κατασκευές · Λεμεσός' },
   headline: { en: ['Stainless steel,', 'shaped by hand.'], el: ['Ανοξείδωτο ατσάλι,', 'με μεράκι.'] },
   lede: {
-    en: 'Railings, staircases, doors, furniture and works of art, designed with you and made in our family workshop in Limassol. For homes, shops and public spaces across Cyprus and abroad.',
-    el: 'Κάγκελα, σκάλες, πόρτες, έπιπλα και έργα τέχνης, σχεδιασμένα μαζί σας και κατασκευασμένα στο οικογενειακό μας εργαστήριο στη Λεμεσό. Για σπίτια, καταστήματα και δημόσιους χώρους σε όλη την Κύπρο και στο εξωτερικό.',
+    en: 'A family workshop in Limassol, run by a man who has worked since he was twelve. Railings, staircases, doors, furniture and works of art, made to measure with meraki and philotimo.',
+    el: 'Οικογενειακό εργαστήριο στη Λεμεσό, με επικεφαλής έναν άνθρωπο που δουλεύει από τα δώδεκά του. Κάγκελα, σκάλες, πόρτες, έπιπλα και έργα τέχνης, στα μέτρα σας, με μεράκι και φιλότιμο.',
+  },
+  story: {
+    title: { en: 'Meraki and philotimo', el: 'Μεράκι και φιλότιμο' },
+    text: {
+      en: [
+        'At twelve, Kyriakos Vassiliades left his village, Agia Marina Kelokedaron in Paphos, to look for work in Limassol. He started with odd jobs, with his mind and eyes always open. By eighteen he was one of three partners running S.K.S. Vassiliades Ltd, and in 2001 he founded N.K.S. Vassiliades.',
+        'He is self-taught and tireless, and he still loves the hard jobs. After more than forty years in metal, every railing, staircase and sculpture leaves the family workshop the same way: with meraki, the love of making a thing well, and philotimo, the pride of keeping your word.',
+      ],
+      el: [
+        'Στα δώδεκά του, ο Κυριάκος Βασιλειάδης έφυγε από το χωριό του, την Αγία Μαρίνα Κελοκεδάρων της Πάφου, για να βρει δουλειά στη Λεμεσό. Ξεκίνησε από δουλειές του ποδαριού, με το μυαλό και τα μάτια πάντα ανοιχτά. Στα δεκαοχτώ ήταν ένας από τους τρεις μετόχους της Σ.Κ.Σ Βασιλειάδη Λτδ και το 2001 ίδρυσε τη Ν.Κ.Σ Βασιλειάδη.',
+        'Είναι αυτοδίδακτος και ακούραστος, και του αρέσουν ακόμα οι δύσκολες δουλειές. Μετά από σαράντα και πλέον χρόνια στο μέταλλο, κάθε κάγκελο, κάθε σκάλα και κάθε γλυπτό φεύγει από το οικογενειακό εργαστήριο με τον ίδιο τρόπο: με μεράκι και φιλότιμο.',
+      ],
+    },
+    link: { en: 'Read our story', el: 'Η ιστορία μας' },
+    caption: { en: 'Kyriakos Vassiliades', el: 'Κυριάκος Βασιλειάδης' },
   },
   ctaWork: { en: 'See our work', el: 'Δείτε τη δουλειά μας' },
   heroStack: { en: 'Photos of our work', el: 'Φωτογραφίες από τη δουλειά μας' },

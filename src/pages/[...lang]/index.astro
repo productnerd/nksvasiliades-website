@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Img from '../../components/Img.astro';
+import Figure from '../../components/Figure.astro';
 import Arrow from '../../components/Arrow.astro';
 import WaIcon from '../../components/WaIcon.astro';
 import HeroStack from '../../components/HeroStack.astro';
@@ -81,6 +82,17 @@ const jsonld = {
       {materials.map((m, i) => <li data-reveal style={`--i:${i}`}>{C(m)}</li>)}
     </ul>
   </div>
+
+  <section class="pad story-band">
+    <div class="wrap story-band__in">
+      <Figure class="story-band__fig" im={img.about[0]} lang={lang} no="01" caption={T(home.story.caption)} ratio="338 / 454" sizes="340px" />
+      <div class="story-band__text">
+        <h2 class="h2" data-lines><span class="ln"><span>{C(T(home.story.title))}</span></span></h2>
+        <div class="prose story-band__prose" data-reveal>{T(home.story.text).map((p) => <p>{p}</p>)}</div>
+        <a class="link" href={href('about/', lang)} data-reveal>{C(T(home.story.link))} <Arrow /></a>
+      </div>
+    </div>
+  </section>
 
   <section class="pad">
     <div class="wrap">
