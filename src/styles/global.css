@@ -758,3 +758,7 @@ section { position: relative; }
   .art-print:nth-child(n) { grid-column: auto; margin-top: 0; }
   .art-print:nth-child(even) { margin-top: 28px; }
 }
+
+.art__places li { align-items: center; }
+.art__place { flex: 1; }
+.art__logo { width: 120px; padding: 6px 10px; flex: none; }

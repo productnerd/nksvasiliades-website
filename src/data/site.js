@@ -98,7 +98,7 @@ export const home = {
     { en: 'Limassol Molos', el: 'Μώλος Λεμεσού' },
     { en: 'Paphos International Airport', el: 'Διεθνές Αεροδρόμιο Πάφου' },
     { en: 'Cyprus Sport Organisation', el: 'Κυπριακός Οργανισμός Αθλητισμού' },
-    { en: 'Hellenic Bank headquarters', el: 'Κεντρικά γραφεία Ελληνικής Τράπεζας' },
+    { en: 'Hellenic Bank headquarters', el: 'Κεντρικά γραφεία Ελληνικής Τράπεζας', logo: 'Hellenic-Bank.jpg' },
   ],
   clients: {
     en: 'Hotels, banks, developers, shops and restaurants across Cyprus.',

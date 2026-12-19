@@ -14,8 +14,9 @@ const lang = langOf(Astro.params.lang);
 const T = (o) => o[lang];
 const C = (s) => caps(s, lang);
 const art = img['products/works-of-art'];
-// six works of art for the home page: the seafront sculpture, Paphos airport, lobby pieces, figures in the workshop
-const artPicks = [3, 14, 1, 16, 2, 9].map((i) => art[i]);
+// six different works of art (no photo repeats the hero's): seafront sculpture, Paphos airport figures,
+// lobby wall piece, branch sculpture, stainless star, frames in a park
+const artPicks = [3, 30, 23, 32, 44, 46].map((i) => art[i]);
 // a dozen of the best-known names for the home page; the full list is on /clients/
 const FEATURED = ['Louis Hotels', 'Amathina Luxury Hotels', 'Aphrodite Hills', 'Hellenic Bank', 'Barclays Bank', 'McDonald’s',
   'Cybarco', 'Lanitis Aristophanous', 'Interlink', 'GCC General Construction Company', 'Iacovou Bros', 'Pantheo Eye Center'];
@@ -25,7 +26,7 @@ const somfyPicks = [23, 19, 12].map((i) => img.somfy[i]);
 // the stack of prints beside the title, top print first
 const prints = [
   { im: img.features['spiral-stair'], caption: { en: 'Spiral staircase', el: 'Ελικοειδής σκάλα' } },
-  { im: art[3], caption: { en: 'Sculpture by the sea', el: 'Γλυπτό δίπλα στη θάλασσα' } },
+  { im: img.features['floating-stair'], caption: { en: 'Outdoor staircase', el: 'Εξωτερική σκάλα' } },
   { im: img.features['black-gate'], caption: { en: 'Metal gate', el: 'Μεταλλική καγκελόπορτα' } },
   { im: img.features['shop-display'], caption: { en: 'Shop display', el: 'Βιτρίνα καταστήματος' } },
   { im: img.features['column-stair'], caption: { en: 'Staircase', el: 'Σκάλα' } },
@@ -118,7 +119,7 @@ const jsonld = {
         <p class="big" data-reveal>{T(home.art)}</p>
         <ol class="art__places">
           {home.artPlaces.map((pl, i) => (
-            <li data-reveal style={`--i:${i}`}><span class="mono">{pad(i + 1)}</span>{pl[lang]}</li>
+            <li data-reveal style={`--i:${i}`}><span class="mono">{pad(i + 1)}</span><span class="art__place">{pl[lang]}</span>{pl.logo && <span class="logo-tile art__logo"><Img im={img.clients[pl.logo]} alt="" sizes="120px" contain clean ratio="16 / 9" /></span>}</li>
           ))}
         </ol>
       </div>
