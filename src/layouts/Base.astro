@@ -1,7 +1,7 @@
 ---
-import '@fontsource-variable/sofia-sans-extra-condensed';
+import '@fontsource-variable/literata/opsz.css';
+import '@fontsource-variable/literata/opsz-italic.css';
 import '@fontsource-variable/commissioner';
-import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
 import Intro from '../components/Intro.astro';
 import Header from '../components/Header.astro';
@@ -36,7 +36,7 @@ const indexable = process.env.INDEX === '1';
     <meta property="og:image" content={abs(imgSrc(image))} />
     <meta property="og:locale" content={lang === 'el' ? 'el_GR' : 'en_GB'} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#12110f" />
+    <meta name="theme-color" content="#22507f" />
     <link rel="icon" type="image/png" href={asset('favicon.png')} />
     <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
     {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}

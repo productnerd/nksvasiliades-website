@@ -211,11 +211,6 @@ if (plist && box && !reduce && matchMedia('(hover: hover) and (pointer: fine)').
   }));
 }
 
-/* ── marquees pause off screen ────────────────────────────── */
-for (const m of $$('[data-marquee]')) {
-  new IntersectionObserver(([e]) => m.classList.toggle('is-paused', !e.isIntersecting)).observe(m);
-}
-
 /* ── rails: previous / next buttons ───────────────────────── */
 for (const rail of $$('[data-rail]')) {
   const track = $('[data-rail-track]', rail);

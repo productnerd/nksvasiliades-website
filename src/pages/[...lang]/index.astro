@@ -14,8 +14,10 @@ const T = (o) => o[lang];
 const C = (s) => caps(s, lang);
 const photos = (slug) => img[`products/${slug}`].length - 1;
 const art = img['products/works-of-art'];
-const logos = clients.map((c) => ({ ...c, im: img.clients[c.logo] }));
-const rowA = logos.filter((_, i) => i % 2 === 0), rowB = logos.filter((_, i) => i % 2 === 1);
+// a dozen of the best-known names for the home page; the full list is on /clients/
+const FEATURED = ['Louis Hotels', 'Amathina Luxury Hotels', 'Aphrodite Hills', 'Hellenic Bank', 'Barclays Bank', 'McDonald’s',
+  'Cybarco', 'Lanitis Aristophanous', 'Interlink', 'GCC General Construction Company', 'Iacovou Bros', 'Pantheo Eye Center'];
+const logos = FEATURED.map((n) => clients.find((c) => c.name === n)).map((c) => ({ ...c, im: img.clients[c.logo] }));
 const materials = T(home.materials);
 const somfyPicks = [23, 19, 12].map((i) => img.somfy[i]);
 
@@ -63,12 +65,10 @@ const jsonld = {
     </div>
   </section>
 
-  <div class="marquee" aria-hidden="true" data-marquee>
-    <div class="marquee__track">
-      {[0, 1].map(() => (
-        <div class="marquee__set">{materials.map((m) => <span class="marquee__item">{C(m)}</span>)}</div>
-      ))}
-    </div>
+  <div class="wrap">
+    <ul class="materials" data-reveal="fade">
+      {materials.map((m) => <li>{C(m)}</li>)}
+    </ul>
   </div>
 
   <section class="pad">
@@ -141,17 +141,9 @@ const jsonld = {
       <SectionHead no="04" title={C(T(home.sections.clients))} link={href('clients/', lang)} linkText={C(T(ui.nav.clients))} />
       <p class="lede" data-reveal>{T(home.clients)}</p>
     </div>
-    <div class="logos" data-marquee>
-      {[rowA, rowB].map((row, r) => (
-        <div class:list={['logos__row', r && 'logos__row--rev']}>
-          {[0, 1].map((dup) => (
-            <ul class="logos__set" aria-hidden={dup ? 'true' : undefined}>
-              {row.map((c) => <li class="logo-tile"><Img im={c.im} alt={dup ? '' : c.name} sizes="200px" contain clean ratio="16 / 9" /></li>)}
-            </ul>
-          ))}
-        </div>
-      ))}
-    </div>
+    <ul class="wrap logo-grid">
+      {logos.map((c, i) => <li class="logo-tile" data-reveal style={`--i:${i % 6}`}><Img im={c.im} alt={c.name} sizes="220px" contain clean ratio="16 / 9" /></li>)}
+    </ul>
   </section>
 
   <section class="pad-sm somfy-band">

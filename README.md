@@ -32,9 +32,11 @@ Add `?nomotion=1` to any URL to skip animations, or `?intro=1` to replay the fir
 
 ## Design notes
 
-- Warm graphite, brand red `#b9231b` taken from the logo, static film grain.
+- Background: the matte blue of a workshop cutting mat, with its grid. Brand red `#b9231b` from the logo, static film grain.
+- Titles in brushed stainless steel: a grey metal gradient clipped to the letters.
 - Technical drawing details: crop marks on photos, FIG. captions, sheet numbers, a ruler timeline, and the footer as a drawing title block.
-- Type: Sofia Sans Extra Condensed (display), Commissioner (text), JetBrains Mono (labels). All self-hosted, all with Greek.
+- Type: Literata for titles and labels, its italic for phone numbers, emails and addresses (letterhead style); Commissioner for text. All self-hosted, all with Greek.
+- No moving carousels: the business is traditional, so the page stays still apart from reveals and hover.
 - Motion animates only opacity and transform. Everything respects `prefers-reduced-motion`.
 
 ## Deploy

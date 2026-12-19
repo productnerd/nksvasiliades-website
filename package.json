@@ -10,8 +10,7 @@
   },
   "dependencies": {
     "@fontsource-variable/commissioner": "^5.3.1",
-    "@fontsource-variable/jetbrains-mono": "^5.3.1",
-    "@fontsource-variable/sofia-sans-extra-condensed": "^5.3.1",
+    "@fontsource-variable/literata": "^5.3.1",
     "astro": "^7.3.8",
     "sharp": "^0.35.6"
   }
