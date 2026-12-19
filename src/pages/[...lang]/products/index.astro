@@ -6,7 +6,7 @@ import ProductGrid from '../../../components/ProductGrid.astro';
 import SectionHead from '../../../components/SectionHead.astro';
 import Img from '../../../components/Img.astro';
 import Arrow from '../../../components/Arrow.astro';
-import { products, productsPage, projects, projectsPage, ui, home } from '../../../data/site.js';
+import { productsPage, projects, projectsPage, ui, home } from '../../../data/site.js';
 import { langPaths, langOf, href, caps, img, imgSrc, pad } from '../../../lib/site.js';
 
 export const getStaticPaths = langPaths;
@@ -18,26 +18,15 @@ const somfyPicks = [23, 19, 12].map((i) => img.somfy[i]);
 ---
 <Base lang={lang} path="products/" title={title} description={T(productsPage.description)}>
   <PageHead lang={lang} sheet="02" crumbs={[{ href: href('', lang), text: 'N.K.S.' }, { text: title }]}
-    lines={[C(title)]} lede={T(productsPage.intro)}>
-    <p class="phead__aside mono" data-reveal style="--i:3">{pad(products.length)} {lang === 'el' ? 'κατηγορίες' : 'product lines'} · {pad(projects.length)} {lang === 'el' ? 'έργα' : 'projects'}</p>
-  </PageHead>
+    lines={[C(title)]} lede={T(productsPage.intro)} />
 
-  <section class="wrap services">
-    <ol class="services__list">
-      {T(productsPage.services).map((s, i) => (
-        <li data-reveal style={`--i:${i % 4}`}><span class="mono">{pad(i + 1)}</span>{s}</li>
-      ))}
-    </ol>
-  </section>
-
-  <section class="pad wrap">
-    <SectionHead no="01" title={C(T(productsPage.title))} />
-    <ProductGrid lang={lang} heading="h3" />
+  <section class="wrap products-top">
+    <ProductGrid lang={lang} heading="h2" />
   </section>
 
   <section class="wrap cases" id="projects">
     <div>
-      <SectionHead no="02" title={C(T(projectsPage.title))} />
+      <SectionHead no="01" title={C(T(projectsPage.title))} />
       <p class="lede" data-reveal>{T(projectsPage.intro)}</p>
     </div>
     {projects.map((p, i) => {

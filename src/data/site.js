@@ -158,12 +158,8 @@ export const productsPage = {
     el: 'Κάγκελα, σκάλες, χειρολαβές, πόρτες, κουζίνες, έπιπλα και έργα τέχνης από μέταλλο και ανοξείδωτο, κατασκευασμένα στη Λεμεσό.',
   },
   intro: {
-    en: 'In our workshop we make every kind of metal and stainless steel construction. For example:',
-    el: 'Στην εταιρεία μας γίνονται παντός είδους μεταλλικές και ανοξείδωτες κατασκευές, όπως:',
-  },
-  services: {
-    en: ['Coffee and side tables', 'Kitchen and dining tables', 'Chairs', 'Handles for kitchens, front doors and wardrobes', 'Railings, indoor and outdoor', 'Staircases, indoor and outdoor', 'Kitchen counters', 'Decorative pieces', 'Works of art', 'Pergolas and canopies', 'Steel frames for houses, small and large'],
-    el: ['Τραπεζάκια καθιστικού και βοηθητικά', 'Τραπέζια κουζίνας και τραπεζαρίας', 'Καρέκλες', 'Χερούλια πάγκων, εξωτερικών θυρών και ερμαριών', 'Κάγκελα εσωτερικά και εξωτερικά', 'Σκάλες εσωτερικές και εξωτερικές', 'Πάγκοι κουζίνας', 'Διακοσμητικά', 'Έργα τέχνης', 'Μεταλλικές πέργκολες και στέγαστρα', 'Μεταλλικοί σκελετοί για μικρά και μεγάλα σπίτια'],
+    en: 'In our workshop we make every kind of metal and stainless steel construction, to measure.',
+    el: 'Στο εργαστήριό μας γίνονται παντός είδους μεταλλικές και ανοξείδωτες κατασκευές, στα μέτρα σας.',
   },
 };
 
