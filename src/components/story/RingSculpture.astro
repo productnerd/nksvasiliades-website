@@ -1,0 +1,23 @@
+---
+// Line drawing of the seafront ring sculpture: a steel ring, an open arc, a polished sphere, on rocks.
+---
+<svg class="ring-art" viewBox="0 0 420 420" aria-hidden="true">
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6f7f8" /><stop offset=".45" stop-color="#b9c1c9" /><stop offset=".55" stop-color="#8e98a2" /><stop offset="1" stop-color="#e3e7ea" />
+    </linearGradient>
+    <radialGradient id="ball" cx=".35" cy=".32" r=".75">
+      <stop offset="0" stop-color="#ffffff" /><stop offset=".35" stop-color="#cfd5db" /><stop offset="1" stop-color="#5f6973" />
+    </radialGradient>
+  </defs>
+  <circle cx="210" cy="180" r="138" fill="none" stroke="url(#steel)" stroke-width="12" />
+  <path d="M110 120 A 112 112 0 1 1 132 272" fill="none" stroke="url(#steel)" stroke-width="22" stroke-linecap="round" />
+  <path d="M332 262 L 400 238" stroke="url(#steel)" stroke-width="8" stroke-linecap="round" />
+  <circle cx="176" cy="268" r="40" fill="url(#ball)" />
+  <path d="M120 312 h150 v14 h-150 z" fill="#8e98a2" opacity=".85" />
+  <g fill="none" stroke="rgba(239,235,228,.55)" stroke-width="1.4">
+    <path d="M30 370 l40 -38 l46 10 l30 -24 l52 18 l40 -14 l60 22 l50 -12 l40 34" />
+    <path d="M60 404 l28 -30 l44 8 l38 -20 l58 16 l52 -10 l46 18 l44 -8" />
+    <path d="M0 412 h420" />
+  </g>
+</svg>

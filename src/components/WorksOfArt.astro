@@ -1,0 +1,53 @@
+---
+// The works-of-art page: more playful than the rest. A steel drawing of the seafront sculpture, the places
+// as riveted nameplates, and every photo as a print on the mat with a little steel number tag.
+import Img from './Img.astro';
+import Stamp from './story/Stamp.astro';
+import RingSculpture from './story/RingSculpture.astro';
+import { home, about, ui, products } from '../data/site.js';
+import { href, caps, img, imgSrc, pad } from '../lib/site.js';
+const { lang } = Astro.props;
+const T = (o) => o[lang];
+const C = (s) => caps(s, lang);
+const p = products.find((x) => x.slug === 'works-of-art');
+const photos = img['products/works-of-art'].slice(1);
+const R = [-3, 2.5, -1.5, 3.5, -2.5, 1.5, -4, 2];
+---
+<section class="woa-hero">
+  <div class="wrap woa-hero__grid">
+    <div class="woa-hero__text">
+      <p class="mono phead__crumbs" data-reveal="fade"><a href={href('', lang)}>N.K.S.</a><i> / </i><a href={href('products/', lang)}>{T(ui.nav.products)}</a><i> / </i><span aria-current="page">{p[lang]}</span></p>
+      <h1 class="h1" data-lines><span class="ln"><span>{C(p[lang])}</span></span></h1>
+      <p class="lede woa-hero__lede" data-reveal style="--i:2">{T(home.art)}</p>
+    </div>
+    <div class="woa-hero__art" aria-hidden="true">
+      <div data-reveal="fade"><RingSculpture /></div>
+      <div class="woa-hero__stamp" data-reveal="fade"><Stamp text={T(about.stamp)} /></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap woa-places">
+  <ul class="woa-plates">
+    {home.artPlaces.map((pl, i) => (
+      <li class="woa-plate" data-reveal style={`--i:${i};--r:${R[i]}deg`}>
+        <span class="plate__rivet"></span><span class="plate__rivet"></span><span class="plate__rivet"></span><span class="plate__rivet"></span>
+        <span class="woa-plate__logo"><Img im={img.artLogos[pl.logo]} alt="" contain clean ratio="16 / 9" sizes="160px" /></span>
+        <span class="woa-plate__name">{C(pl[lang])}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<section class="wrap woa-collection">
+  <ul class="woa-prints" data-gallery data-label={p[lang]}>
+    {photos.map((im, i) => (
+      <li class="woa-print" style={`--r:${R[i % R.length]}deg;--i:${i % 4}`} data-reveal>
+        <button type="button" data-full={imgSrc(im)} data-w={im.w} data-h={im.h} aria-label={`${T(ui.lightbox.open)} ${i + 1} / ${photos.length}: ${p[lang]}`}>
+          <span class="print__paper"><Img im={im} alt={`${p[lang]}, ${i + 1}`} sizes="(max-width: 760px) 46vw, 24vw" clean /></span>
+          <span class="woa-tag">Nº {pad(i + 1)}</span>
+        </button>
+      </li>
+    ))}
+  </ul>
+</section>

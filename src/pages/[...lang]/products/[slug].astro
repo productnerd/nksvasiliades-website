@@ -4,6 +4,7 @@ import PageHead from '../../../components/PageHead.astro';
 import Img from '../../../components/Img.astro';
 import Gallery from '../../../components/Gallery.astro';
 import Arrow from '../../../components/Arrow.astro';
+import WorksOfArt from '../../../components/WorksOfArt.astro';
 import { products, productsPage, ui } from '../../../data/site.js';
 import { langOf, href, caps, img, pad } from '../../../lib/site.js';
 
@@ -20,22 +21,26 @@ const set = img[`products/${p.slug}`];
 const photos = set.slice(1);
 ---
 <Base lang={lang} path={`products/${p.slug}/`} title={p[lang]} description={`${p.blurb[lang]} ${T(productsPage.description)}`}>
+  {p.slug === 'works-of-art' ? <WorksOfArt lang={lang} /> : (
+    <>
   <PageHead lang={lang} sheet="02" crumbs={[{ href: href('', lang), text: 'N.K.S.' }, { href: href('products/', lang), text: T(productsPage.title) }, { text: p[lang] }]}
-    lines={[C(p[lang])]} lede={p.blurb[lang]}>
-    <figure class="phead__cover fig" data-reveal>
-      <div class="fig__frame"><Img im={set[0]} alt="" sizes="(max-width: 760px) 92vw, 44vw" eager /></div>
-      <figcaption class="mono"><span>{ui.fig[lang]} {pad(i + 1)} · <b>{pad(photos.length)} {T(ui.photos)}</b></span></figcaption>
-    </figure>
-  </PageHead>
-  <section class="wrap pad-sm">
-    <Gallery items={photos} lang={lang} label={p[lang]} />
-  </section>
-  <nav class="wrap nextnav" aria-label={T(ui.next)}>
-    <a class="nextnav__link" href={href(`products/${next.slug}/`, lang)}>
-      <span class="mono">{T(ui.next)} · {pad(products.indexOf(next) + 1)}</span>
-      <span class="h1">{C(next[lang])}</span>
-      <Arrow />
-    </a>
-    <a class="link" href={href('products/', lang)}>{C(T(ui.allProducts))}</a>
-  </nav>
+      lines={[C(p[lang])]} lede={p.blurb[lang]}>
+      <figure class="phead__cover fig" data-reveal>
+        <div class="fig__frame"><Img im={set[0]} alt="" sizes="(max-width: 760px) 92vw, 44vw" eager /></div>
+        <figcaption class="mono"><span>{ui.fig[lang]} {pad(i + 1)} · <b>{pad(photos.length)} {T(ui.photos)}</b></span></figcaption>
+      </figure>
+    </PageHead>
+    <section class="wrap pad-sm">
+      <Gallery items={photos} lang={lang} label={p[lang]} />
+    </section>
+    <nav class="wrap nextnav" aria-label={T(ui.next)}>
+      <a class="nextnav__link" href={href(`products/${next.slug}/`, lang)}>
+        <span class="mono">{T(ui.next)} · {pad(products.indexOf(next) + 1)}</span>
+        <span class="h1">{C(next[lang])}</span>
+        <Arrow />
+      </a>
+      <a class="link" href={href('products/', lang)}>{C(T(ui.allProducts))}</a>
+    </nav>
+    </>
+  )}
 </Base>

@@ -1021,3 +1021,53 @@ html.js :is(.pcat__card, .pcard, .case__photos, .gallery, .art__photos) .img.is-
 main { overflow-x: clip; }
 .example__logo .img { background: #f4f0e8; padding: 12%; }
 .example__logo .img img { mix-blend-mode: multiply; }
+
+/* ══ WORKS OF ART: playful, steel ══════════════════════════ */
+.woa-hero { padding-top: calc(var(--head-h) + clamp(40px, 6vw, 80px)); padding-bottom: clamp(24px, 3vw, 48px); overflow-x: clip; }
+.woa-hero__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: center; }
+.woa-hero__text { grid-column: 1 / span 7; display: grid; gap: 22px; justify-items: start; }
+.woa-hero__lede { max-width: 52ch; font-size: clamp(18px, 1.6vw, 22px); }
+.woa-hero__art { grid-column: 8 / -1; position: relative; }
+.ring-art { width: 100%; height: auto; display: block; filter: none; }
+.js .woa-hero__art [data-reveal='fade'] { transition-duration: 1.6s; }
+.woa-hero__stamp { position: absolute; right: -2%; top: -4%; width: clamp(96px, 10vw, 140px); color: var(--red); transform: rotate(12deg); }
+
+/* the four places as riveted steel nameplates */
+.woa-places { padding-block: clamp(24px, 3vw, 48px); }
+.woa-plates { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
+.woa-plate {
+  position: relative; display: grid; gap: 14px; justify-items: center; text-align: center; padding: 22px 20px 20px;
+  background: linear-gradient(180deg, #f2f4f6, #c6ccd2 48%, #aeb5bc 52%, #dde1e5); color: #2c3540;
+  box-shadow: 0 10px 24px rgba(4, 18, 36, .35), inset 0 1px 0 rgba(255, 255, 255, .8);
+  transform: rotate(var(--r));
+}
+.js .woa-plate[data-reveal] { opacity: 0; transform: translateY(-40px) rotate(calc(var(--r) * 3)); transition: opacity .8s ease, transform 1.4s cubic-bezier(.22, .9, .3, 1); transition-delay: calc(var(--i) * 180ms); }
+.js .woa-plate[data-reveal].is-in { opacity: 1; transform: rotate(var(--r)); }
+.woa-plate__logo { display: block; width: 72%; background: #f4f0e8; padding: 8px 10px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); }
+.woa-plate__logo img { mix-blend-mode: multiply; }
+.woa-plate__name { font: 700 clamp(14px, 1.2vw, 17px)/1.25 var(--f-display); letter-spacing: .05em; text-shadow: 0 1px 0 rgba(255, 255, 255, .7); }
+
+/* every photo a print on the mat, with a little steel number tag */
+.woa-collection { padding-block: clamp(32px, 4vw, 64px) clamp(72px, 9vw, 140px); }
+.woa-prints { columns: 4 220px; column-gap: 10px; }
+.woa-print { break-inside: avoid; margin-bottom: 4px; transform: rotate(var(--r)); }
+.woa-print button { position: relative; display: block; width: 100%; cursor: zoom-in; }
+.woa-print .print__paper { display: block; padding: 9px; }
+.woa-print .print__paper::after { content: ''; position: absolute; inset: 8% -5% -6% 5%; z-index: -1; transform: translate(8px, 14px);
+  background: radial-gradient(closest-side, rgba(4, 18, 36, .45), rgba(4, 18, 36, 0)); pointer-events: none; }
+.woa-tag {
+  position: absolute; right: 18px; bottom: 18px; padding: 5px 9px 6px; font: 700 12px/1 var(--f-label); letter-spacing: .12em; color: #2c3540;
+  background: linear-gradient(180deg, #f2f4f6, #c6ccd2 48%, #aeb5bc 52%, #dde1e5); box-shadow: 0 2px 6px rgba(4, 18, 36, .35);
+  transform: rotate(-4deg); transition: transform 1.2s cubic-bezier(.25, .46, .45, .94) .12s;
+}
+.js .woa-print[data-reveal] { opacity: 0; transform: translate(16px, -50px) rotate(calc(var(--r) * 3)); transition: opacity .8s ease, transform 1.4s cubic-bezier(.22, .9, .3, 1); transition-delay: calc(var(--i) * 120ms); }
+.js .woa-print[data-reveal].is-in { opacity: 1; transform: rotate(var(--r)); transition: opacity .8s ease, transform 1.6s cubic-bezier(.25, .46, .45, .94) .12s; }
+.js .woa-print[data-reveal].is-in:hover { transform: rotate(0deg) translateY(-4px) scale(1.02); z-index: 3; }
+.woa-print:hover .woa-tag { transform: rotate(0deg); }
+@media (max-width: 860px) {
+  .woa-hero__text, .woa-hero__art { grid-column: 1 / -1; }
+  .woa-hero__art { max-width: 420px; margin-inline: auto; }
+  .woa-plates { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) { .woa-prints { columns: 2; } }
+.woa-plate__name { text-transform: uppercase; }
